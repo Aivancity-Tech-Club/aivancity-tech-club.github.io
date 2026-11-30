@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Figtree:wght@400;700;800&family=Google+Sans+Code:wght@400;700&family=Instrument+Serif:ital@1&display=swap" media="print" onload="this.media=\'all\'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Figtree:wght@400;700;800&family=Google+Sans+Code:wght@400;700&family=Instrument+Serif:ital@1&display=swap"></noscript>
   <link rel="stylesheet" href="/assets/styles.css?v=20261113c">
-  <script src="/assets/i18n.js?v=20261113c"></script>
+  <script src="/assets/i18n.js?v=20261130a"></script>
   <script src="/assets/analytics.js?v=20261113c" defer></script>
   <script src="/assets/halloween.js?v=20261113c" defer></script>
   <style>
@@ -44,6 +44,9 @@
     .stats li { border: var(--stroke) solid var(--line); border-radius: 22px; background: var(--surface); padding: 18px 20px; display: grid; gap: 6px; align-content: start; }
     .stats .n { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--warm-accent); }
     .stats .l { font-size: .98rem; line-height: 1.35; color: var(--ink-soft); }
+    .article figure { margin: 24px 0 28px; }
+    .article figure img { width: 100%; height: auto; display: block; border-radius: 22px; border: var(--stroke) solid var(--line); background: #fff; }
+    .article figcaption { font-size: .92rem; color: var(--ink-soft); margin-top: 8px; }
     .article .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 0; }
     @media (max-width: 640px) { .stats { grid-template-columns: 1fr; } }
   </style>
@@ -76,7 +79,7 @@
             <p class="eyebrow" data-i18n="news.out.eb">Club news · Autumn 2026</p>
             <h1 data-i18n="news.out.h1">How we brought students <b>back to the club</b></h1>
             <p class="lede" data-i18n="news.out.lede">The aivancity Tech Club runs hackathons, coding sessions and tech events. Yet when we asked 100 students about it this autumn, 74 of them either had never heard of the club or didn't know what it does. Only 8 had ever attended an activity.</p>
-            <p class="byline" data-i18n="news.out.by">By Victoria Alajemba and Célian Faucille · 7 November 2026</p>
+            <p class="byline" data-i18n="news.out.by">By Victoria Alajemba and Célian Faucille · 7 November 2026 · updated 30 November 2026</p>
           </div>
         </div>
       </section>
@@ -108,7 +111,13 @@
 
             <h2 data-i18n="news.out.h2c">The results <b>so far</b></h2>
             <p data-i18n="news.out.c1">We asked 10 students to try the new site and fill in a feedback form, most of them inactive or rarely active members. They rated the club's usefulness 7.3 out of 10 on average, and 9 out of 10 said they were satisfied. One tester said it used to be "very hard to know what they were organising", but now it is intuitive.</p>
-            <p data-i18n="news.out.c2">The clearest sign came from registrations. Our last event before the new site had 7 sign-ups. Our next event, on 12 November, already has 19, almost three times as many.</p>
+            <p data-i18n="news.out.c2">The clearest sign came from registrations. Our last event before the new site had 7 sign-ups. Our event on 12 November got 19 sign-ups, almost three times as many.</p>
+            <p data-i18n="news.out.c3">Signing up is not the same as showing up. Only 8 people came on the day, one more than at our first event (7). So the site got students interested, but getting them through the door is still our next job.</p>
+            <p data-i18n="news.out.c4">Because attendance alone hides part of the picture, we now also count people helped: people who attended, plus students who acted on an opportunity we shared, plus students who joined an activity on the website. Between 16 and 29 November, that was 13 people (8 + 3 + 2).</p>
+            <figure>
+              <img src="/assets/news/outreach-traction.png" width="1400" height="728" loading="lazy" alt="Line chart of people at our events and people helped" data-i18n-attr="alt:news.out.fig1">
+              <figcaption><a href="/traction" data-i18n="news.out.live">See the live numbers →</a></figcaption>
+            </figure>
 
             <h2 data-i18n="news.out.h2d">What we <b>learned</b></h2>
             <ul>
@@ -118,7 +127,11 @@
             </ul>
 
             <h2 data-i18n="news.out.h2e">Join <b>us</b></h2>
-            <p data-i18n="news.out.e1">Whether you code every day or have never written a line, there's a place for you in the Tech Club. See what's coming up, register, and come to our event on 12 November.</p>
+            <p data-i18n="news.out.e1">Whether you code every day or have never written a line, there's a place for you in the Tech Club. See what's coming up, register, and come to our next event. This month, one of us even won 2nd place at the Deezer hackathon.</p>
+            <figure>
+              <img src="/assets/news/outreach-hackathon-desks.jpg" width="1200" height="900" loading="lazy" alt="Three students at desks during a hackathon, two with faces covered" data-i18n-attr="alt:news.out.alt2">
+              <figcaption data-i18n="news.out.fig2">Tech Club members at the Deezer hackathon, where Victoria won 2nd place. Faces covered.</figcaption>
+            </figure>
             <p class="actions">
               <a class="btn btn-primary" href="/schedule" data-i18n="news.out.cta1">See the schedule →</a>
               <a class="btn btn-ghost" href="/apply" data-join data-i18n="news.out.cta2">Join the club</a>
