@@ -116,16 +116,13 @@ const SESSIONS = [
     description: "The club is back on Thursday 7 January 2027.",
     title_fr: "Vacances d'hiver",
     description_fr: "Le club reprend le jeudi 7 janvier 2027." },
-  { lang: "both", date: "2026-12-19", format: "hackathon", level: "all", track: "event", type: "Hackathon · with GDG on Campus", title: "Season Finale Hackathon",
-    description: "A one-day hackathon with GDG on Campus aivancity to close the season. Form a team of 2–4, discover the theme on the day, join a hands-on workshop on Google developer tools, build a prototype and demo it. No experience needed, food and drinks provided, prizes to be announced.",
-    time: "Saturday, 9:00 AM – 6:00 PM", room: "aivancity Arena, Villejuif",
-    link: "https://gdg.community.dev/events/details/google-gdg-on-campus-aivancity-villejuif-france-presents-season-finale-hackathon-aivancity-tech-club-x-gdg-on-campus-aivancity/",
-    linkText: "Register (RSVP)",
+  { lang: "both", date: "2026-12-19", format: "hackathon", level: "all", track: "event", type: "Hackathon · with GDG on Campus", title: "Season Finale Hackathon: postponed to January 2027",
+    description: "The Season Finale Hackathon with GDG on Campus aivancity is moving to January 2027, so it doesn't clash with exams and the holidays. The new date will be announced soon. If you had registered, you don't need to do anything: we'll let you know.",
+    time: "New date in January 2027", room: "aivancity, Villejuif",
     type_fr: "Hackathon · avec GDG on Campus",
-    title_fr: "Hackathon de fin de saison",
-    description_fr: "Un hackathon d'une journée avec GDG on Campus aivancity pour clôturer la saison. Formez une équipe de 2 à 4, découvrez le thème le jour J, suivez un atelier pratique sur les outils Google pour développeurs, construisez un prototype et présentez-le. Aucune expérience requise, repas et boissons offerts, prix annoncés bientôt.",
-    time_fr: "Samedi, 9h00 – 18h00",
-    linkText_fr: "S'inscrire (RSVP)" },
+    title_fr: "Hackathon de fin de saison : reporté à janvier 2027",
+    description_fr: "Le hackathon de fin de saison avec GDG on Campus aivancity est reporté à janvier 2027, pour ne pas tomber pendant les examens et les vacances. La nouvelle date sera annoncée bientôt. Si vous étiez inscrit·e, vous n'avez rien à faire : nous vous tiendrons au courant.",
+    time_fr: "Nouvelle date en janvier 2027" },
 ];
 
 /* Ideas not placed yet (not shown on the site):
