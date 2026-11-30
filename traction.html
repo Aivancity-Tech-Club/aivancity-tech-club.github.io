@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Traction · aivancity Tech Club</title>
+  <meta name="description" content="How many people the aivancity Tech Club reaches: attendance by event and people helped, with real dates.">
+  <meta name="theme-color" content="#fbf6ee">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="aivancity Tech Club">
+  <meta property="og:title" content="Traction · aivancity Tech Club">
+  <meta property="og:description" content="How many people the aivancity Tech Club reaches: attendance by event and people helped, with real dates.">
+  <meta property="og:image" content="https://aivancity-tech-club.github.io/assets/tech-club-logo.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-48.png" sizes="48x48" type="image/png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Tech Club">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Figtree:wght@400;700;800&family=Google+Sans+Code:wght@400;700&family=Instrument+Serif:ital@1&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Figtree:wght@400;700;800&family=Google+Sans+Code:wght@400;700&family=Instrument+Serif:ital@1&display=swap"></noscript>
+  <link rel="stylesheet" href="assets/styles.css?v=20261127b">
+  <script src="assets/i18n.js?v=20261127b"></script>
+  <script src="assets/analytics.js?v=20261127b" defer></script>
+  <script src="assets/halloween.js?v=20261127b" defer></script>
+  <style>
+    .tr-lede { font-size: 1.15rem; color: var(--ink-soft); margin: 0; max-width: 60ch; }
+    .tr-sec { padding: 8px 0 56px; }
+    .tr-card { background: var(--surface); border: 2px solid var(--line); border-radius: 24px; padding: 18px 14px 14px; box-shadow: 6px 6px 0 var(--line); }
+    #tr-chart svg { display: block; overflow: visible; }
+    .tr-grid { stroke: var(--line); stroke-opacity: .14; stroke-width: 1; }
+    .tr-ax { fill: var(--ink-soft); font-family: var(--mono); }
+    .tr-date { fill: var(--ink); font-family: var(--mono); font-weight: 700; }
+    .tr-val { fill: var(--ink); font-weight: 800; }
+    .tr-lab { fill: var(--ink); font-weight: 700; }
+    .tr-line { fill: none; stroke: var(--navy); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+    .tr-dash { stroke-dasharray: 3 9; }
+    .tr-dot { fill: var(--navy); stroke: var(--surface); stroke-width: 2; }
+    .tr-reg { fill: var(--surface); stroke: var(--ink); stroke-width: 3; }
+    .tr-reg-line { stroke: var(--ink); stroke-width: 2; stroke-dasharray: 2 5; stroke-linecap: round; }
+    .tr-band { fill: var(--navy); fill-opacity: .08; }
+    .tr-badge.up { fill: #157347; } .tr-badge.down { fill: #b42318; }
+    .tr-badget { fill: #fff; font-weight: 800; }
+    @media (prefers-color-scheme: dark) {
+      .tr-line, .tr-dot { stroke: var(--cyan); } .tr-dot { fill: var(--cyan); stroke: var(--surface); } .tr-band { fill: var(--cyan); fill-opacity: .1; }
+      .tr-badge.up { fill: #1f8a56; } .tr-badge.down { fill: #c8372d; }
+    }
+    .tr-legend { list-style: none; padding: 0; margin: 10px 4px 4px; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: .92rem; color: var(--ink-soft); }
+    .tr-legend .k { display: inline-block; vertical-align: -2px; margin-right: 8px; }
+    .k-att { width: 22px; height: 0; border-top: 4px solid var(--navy); border-radius: 2px; }
+    .k-reg { width: 12px; height: 12px; border: 3px solid var(--ink); border-radius: 50%; }
+    .k-new { width: 22px; height: 0; border-top: 4px dotted var(--navy); }
+    @media (prefers-color-scheme: dark) { .k-att, .k-new { border-top-color: var(--cyan); } }
+    .tr-note { font-size: .85rem; color: var(--ink-soft); margin: 8px 4px 0; }
+    .tr-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin: 24px 0 8px; }
+    .tr-kpi { background: var(--surface); border: 2px solid var(--line); border-radius: 22px; padding: 16px 18px; }
+    .tr-kpi b { display: block; font-size: 2.6rem; line-height: 1; font-weight: 800; }
+    .tr-kpi span { display: block; font-weight: 700; margin-top: 6px; }
+    .tr-kpi small { display: block; color: var(--ink-soft); margin-top: 6px; font-size: .88rem; line-height: 1.4; }
+    .tr-h2 { font-weight: 300; font-size: 1.7rem; margin: 40px 0 14px; } .tr-h2 b { font-weight: 800; }
+    .tr-tablewrap { overflow-x: auto; }
+    .tr-table { width: 100%; border-collapse: collapse; font-size: .98rem; }
+    .tr-table th, .tr-table td { text-align: left; padding: 10px 12px; border-bottom: 1.5px solid var(--line); }
+    .tr-table thead th { font-family: var(--mono); font-size: .8rem; color: var(--ink-soft); }
+    .tr-table tbody th { font-family: var(--mono); font-weight: 700; white-space: nowrap; }
+    @media (max-width: 600px) {
+      .tr-table thead { display: none; }
+      .tr-table, .tr-table tbody, .tr-table tr, .tr-table th, .tr-table td { display: block; }
+      .tr-table tr { padding: 12px 0; border-bottom: 1.5px solid var(--line); }
+      .tr-table th, .tr-table td { border: 0; padding: 2px 0; }
+      .tr-table td[data-l]::before { content: attr(data-l) ": "; color: var(--ink-soft); font-family: var(--mono); font-size: .8rem; }
+      .tr-table td[data-l] { font-weight: 800; }
+      .tr-table td:last-child { color: var(--ink-soft); font-size: .9rem; }
+    }
+    .tr-how { padding-left: 1.2rem; max-width: 70ch; line-height: 1.6; } .tr-how li { margin-bottom: 8px; }
+    .tr-how a { color: var(--navy); font-weight: 700; }
+    @media (prefers-color-scheme: dark) { .tr-how a { color: var(--cyan); } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="aivancity Tech Club, home">
+        <img src="assets/tech-club-logo.svg" alt="">
+        <span>aivancity Tech Club</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="/about" data-i18n="nav.about">About</a>
+        <a href="/schedule" data-i18n="nav.schedule">Schedule</a>
+        <a href="/village" data-member data-i18n="nav.board">Village</a>
+        <a href="/mountain" class="nav-signin" data-join data-i18n="nav.signin">Sign in</a>
+        <a href="/apply" class="nav-cta nav-join" data-join data-i18n="nav.join">Join</a>
+        <a class="nav-cta" href="/mountain" data-member data-i18n="nav.mountain">Mountain</a>
+        <button type="button" class="lang-toggle" aria-label="FR: afficher le site en français" lang="fr">FR</button>
+      </nav>
+    </div>
+  </header>
+
+    <main id="main"><div id="tr-root"><noscript><section class="page-head"><div class="wrap"><h1>Traction</h1><p class="tr-lede">This page needs JavaScript to draw the chart. Numbers: 22 Oct 7 people, 29 Oct 9 people, 12 Nov 8 people (19 signed up), 16–29 Nov 13 people helped.</p></div></section></noscript></div></main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span class="copy">© <span id="yr"></span> aivancity Tech Club · GDG on Campus aivancity</span>
+      <a class="mono" href="https://gdg.community.dev/gdg-on-campus-aivancity-villejuif-france/" target="_blank" rel="noopener" data-i18n="footer.gdg">GDG on Campus chapter ↗</a> <a class="mono" href="/projects" data-i18n="footer.projects">Projects</a> <a class="mono" href="/showcase" data-i18n="footer.showcase">Student apps</a> <a class="mono" href="/rules" data-i18n="footer.rules">Rules</a> <a class="mono" href="/feedback" data-i18n="footer.feedback">Give feedback</a> <a class="mono" href="https://www.instagram.com/aivancity_tech.club/" target="_blank" rel="noopener">Instagram ↗</a> <a class="mono" href="https://www.linkedin.com/company/aivancity-tech-club/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <p class="made"><span data-i18n="footer.love">Built with love by the Tech Club</span> <svg class="heart" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.5 1.1 4.3 2.4.8-1.3 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></p>
+    </div>
+  </footer>
+
+  <script>document.getElementById("yr").textContent = new Date().getFullYear();</script>
+  <script src="assets/traction-data.js?v=20261127b"></script>
+  <script src="assets/traction.js?v=20261127b"></script>
+</body>
+</html>
