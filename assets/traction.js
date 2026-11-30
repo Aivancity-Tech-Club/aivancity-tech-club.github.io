@@ -16,10 +16,10 @@
       chart: 'Line chart of people at each Tech Club event: {list}.',
       legAtt: 'People who attended',
       legReg: 'Online sign-ups',
-      legNew: 'People helped (2 weeks)',
+      legNew: 'People helped (12–29 Nov)',
       toScale: 'Points are events, not evenly spaced in time.',
       signed: '{n} signed up', came: '{n} came',
-      kpiHelped: 'people helped in 2 weeks', kpiHelpedSub: '{a} attended + {o} acted on shared opportunities + {w} joined website activities',
+      kpiHelped: 'people helped, 12–29 Nov', kpiHelpedSub: '{a} attended + {o} acted on shared opportunities + {w} joined website activities',
       kpiCame: 'came out of {r} who signed up', kpiCameSub: 'Event of {d}. A sign-up is not the same as showing up.',
       kpiUse: 'average usefulness, out of 10', kpiUseSub: '{n} testers, mostly inactive members · {s}/{n} satisfied · {m}/{n} felt more involved',
       tableH: 'The numbers, <b>by date</b>',
@@ -44,10 +44,10 @@
       chart: 'Courbe du nombre de personnes à chaque événement du Tech Club : {list}.',
       legAtt: 'Personnes présentes',
       legReg: 'Inscriptions en ligne',
-      legNew: 'Personnes aidées (2 semaines)',
+      legNew: 'Personnes aidées (12–29 nov.)',
       toScale: 'Les points sont des événements, pas espacés régulièrement dans le temps.',
       signed: '{n} inscrits', came: '{n} venus',
-      kpiHelped: 'personnes aidées en 2 semaines', kpiHelpedSub: '{a} présentes + {o} ayant agi sur des opportunités partagées + {w} ayant participé à des activités du site',
+      kpiHelped: 'personnes aidées, 12–29 nov.', kpiHelpedSub: '{a} présentes + {o} ayant agi sur des opportunités partagées + {w} ayant participé à des activités du site',
       kpiCame: 'venus sur {r} inscrits', kpiCameSub: 'Événement du {d}. S’inscrire n’est pas la même chose que venir.',
       kpiUse: 'utilité moyenne, sur 10', kpiUseSub: '{n} testeurs, surtout des membres peu actifs · {s}/{n} satisfaits · {m}/{n} se sont sentis plus impliqués',
       tableH: 'Les chiffres, <b>date par date</b>',
@@ -146,7 +146,7 @@
     });
     // x labels: real dates + event names
     pts.forEach(function (p, i) {
-      var lines = [p.win ? range(w.from, w.to) : fmt(p.e.date)].concat(wrap(p.win ? (lang() === 'fr' ? '2 semaines' : '2 weeks') : label(p.e), W < 480 ? 11 : 16));
+      var lines = [p.win ? range(w.from, w.to) : fmt(p.e.date)].concat(wrap(p.win ? (lang() === 'fr' ? 'personnes aidées' : 'people helped') : label(p.e), W < 480 ? 11 : 16));
       lines.forEach(function (ln, k) {
         s += '<text class="' + (k ? 'tr-ax' : 'tr-date') + '" x="' + xs[i] + '" y="' + (m.t + ph + 22 + k * (f + 3)) + '" text-anchor="middle" font-size="' + f + '">' + esc(ln) + '</text>';
       });

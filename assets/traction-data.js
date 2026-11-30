@@ -18,7 +18,7 @@ window.TRACTION = {
     { date: '2026-11-12', label: 'Thursday event',        label_fr: 'Événement du jeudi',    attended: 8, registered: 19 }
   ],
   window: {
-    from: '2026-11-16', to: '2026-11-29', helped: 13,
+    from: '2026-11-12', to: '2026-11-29', helped: 13,
     attended: 8, opportunities: 3, activities: 2
   },
   impact: {
