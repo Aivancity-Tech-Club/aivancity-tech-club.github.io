@@ -99,7 +99,7 @@ const SHOWCASE_APPS = [
     description: 'A 30-minute gap or two hours between classes often turns into scrolling. MicroTime suggests small things that fit the time you have, and keeps a friendly class leaderboard.',
     description_fr: 'Une demi-heure ou deux heures entre deux cours finissent souvent sur le téléphone. MicroTime propose de petites choses à faire dans le temps dont vous disposez, avec un classement amical par classe.',
     link: 'https://aniikkvora.github.io/microtime/', repo: '',
-    cover: 'microtime.webp', logo: 'microtime-logo.webp', color: '#2f9e64', by: '', season: 'Autumn 2026', season_fr: 'Automne 2026',
+    cover: 'microtime.webp', logo: 'microtime-logo.webp', color: '#2f9e64', by: 'Karan Dholiya & Anik Vora', season: 'Autumn 2026', season_fr: 'Automne 2026',
   },
   {
     id: 'helper', name: 'Helper', category: 'careers', added: '2026-11-25',
@@ -128,7 +128,7 @@ const SHOWCASE_APPS = [
     description: 'Enter your weight, height, age and goal: PhenixFit works out your daily calories and protein, sets up 3 to 6 workouts a week and suggests a matching meal plan. Free, no account, your data stays on your phone.',
     description_fr: 'Indiquez votre poids, votre taille, votre âge et votre objectif : PhenixFit calcule vos calories et protéines quotidiennes, prépare 3 à 6 séances par semaine et propose des repas adaptés. Gratuit, sans compte, vos données restent sur votre téléphone.',
     link: 'https://phenix-fit.vercel.app/', repo: '',
-    cover: 'phenixfit.webp', logo: 'phenixfit-logo.webp', color: '#c2410c', by: '', season: 'Autumn 2026', season_fr: 'Automne 2026',
+    cover: 'phenixfit.webp', logo: 'phenixfit-logo.webp', color: '#c2410c', by: 'Omar Kraiem & Mohamed Benzakour', season: 'Autumn 2026', season_fr: 'Automne 2026',
   },
   {
     id: 'tech-club', name: 'aivancity Tech Club', category: 'community', added: '2026-11-24',
