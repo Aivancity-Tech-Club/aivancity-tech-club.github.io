@@ -108,21 +108,14 @@ const SESSIONS = [
     title_fr: "Systems Design : comment le construiriez-vous ?",
     description_fr: "On choisit un système connu, comme un moteur de recherche, et on le conçoit ensemble au tableau." },
   { lang: "en", date: "2026-12-10", format: "build", level: "all", track: "tech", type: "Build day", title: "Demo Polish Day", planned: true,
-    description: "Polish your projects and demos before the finale.",
+    description: "Polish your projects and demos before the winter break.",
     type_fr: "Journée build",
     title_fr: "Demo Polish Day",
-    description_fr: "On peaufine projets et démos avant la finale." },
+    description_fr: "On peaufine projets et démos avant les vacances d'hiver." },
   { date: "2026-12-18", track: "break", title: "Winter break",
     description: "The club is back on Thursday 7 January 2027.",
     title_fr: "Vacances d'hiver",
     description_fr: "Le club reprend le jeudi 7 janvier 2027." },
-  { lang: "both", date: "2026-12-19", format: "hackathon", level: "all", track: "event", type: "Hackathon · with GDG on Campus", title: "Season Finale Hackathon: postponed to January 2027",
-    description: "The Season Finale Hackathon with GDG on Campus aivancity is moving to January 2027, so it doesn't clash with exams and the holidays. The new date will be announced soon. If you had registered, you don't need to do anything: we'll let you know.",
-    time: "New date in January 2027", room: "aivancity, Villejuif",
-    type_fr: "Hackathon · avec GDG on Campus",
-    title_fr: "Hackathon de fin de saison : reporté à janvier 2027",
-    description_fr: "Le hackathon de fin de saison avec GDG on Campus aivancity est reporté à janvier 2027, pour ne pas tomber pendant les examens et les vacances. La nouvelle date sera annoncée bientôt. Si vous étiez inscrit·e, vous n'avez rien à faire : nous vous tiendrons au courant.",
-    time_fr: "Nouvelle date en janvier 2027" },
 ];
 
 /* Ideas not placed yet (not shown on the site):
