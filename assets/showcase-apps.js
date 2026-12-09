@@ -89,7 +89,7 @@ const SHOWCASE_APPS = [
     tagline_fr: 'Y voir clair dans son argent quand on étudie à l\'étranger',
     description: 'Track your spending, set a monthly budget and see everything in your own currency, with exchange rates explained. There is a demo with sample data if you just want to look around.',
     description_fr: 'Suivez vos dépenses, fixez un budget mensuel et voyez tout dans votre devise, taux de change expliqués. Une démo avec des données d\'exemple permet de faire le tour sans compte.',
-    link: 'https://bespoke-sunshine-2fe34a.netlify.app/', repo: '',
+    link: 'https://abroadly-website-azure.vercel.app/#login', repo: '',
     cover: 'abroadly.webp', logo: 'abroadly-logo.webp', color: '#183a2c', by: '', season: 'Autumn 2026', season_fr: 'Automne 2026',
   },
   {
