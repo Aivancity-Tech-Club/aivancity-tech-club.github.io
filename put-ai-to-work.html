@@ -97,6 +97,11 @@
     .lock-foot { font-size: .92rem; color: color-mix(in srgb, var(--ink,#221d19) 78%, transparent); margin: 16px 0 0; }
     .lock-foot b { color: var(--ink, #221d19); }
 
+    .admin-wrap { margin-top: 12px; }
+    .admin-link { background: none; border: 0; color: color-mix(in srgb, var(--ink, #221d19) 55%, transparent); font: inherit; font-size: .82rem; text-decoration: underline; cursor: pointer; }
+    .admin-form { display: flex; gap: 8px; justify-content: center; margin-top: 10px; }
+    .admin-form input { font: inherit; width: 110px; text-align: center; letter-spacing: .3em; border: 1.5px solid color-mix(in srgb, var(--line, #221d19) 30%, transparent); border-radius: 10px; padding: 8px; background: var(--surface, #fff); color: var(--ink, #221d19); }
+    .shake { animation: paw-shake .32s; } @keyframes paw-shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
     .hide { display: none !important; }
     @media (prefers-reduced-motion: reduce) { .glass { transition: none; } }
   </style>
@@ -217,6 +222,13 @@
         <a class="btn btn-primary" href="https://gdg.community.dev/events/details/google-gdg-on-campus-aivancity-villejuif-france-presents-put-ai-to-work-aivancity-ai-hackathon/" target="_blank" rel="noopener" data-t="register">Register on GDG ↗</a>
       </div>
       <p class="lock-foot"><b data-t="lf1">Already registered?</b> <span data-t="lf2">See you Saturday. The full brief opens at 9:00. You must register and check in on the day to be eligible to win.</span></p>
+      <div class="admin-wrap">
+        <button type="button" class="admin-link" id="adminBtn" data-t="admin">Organiser preview</button>
+        <form class="admin-form hide" id="adminForm" autocomplete="off">
+          <input type="password" id="adminPw" inputmode="numeric" maxlength="8" aria-label="Organiser password" placeholder="••••">
+          <button type="submit" class="btn btn-primary" id="adminGo">OK</button>
+        </form>
+      </div>
     </div>
   </div>
 
@@ -228,9 +240,13 @@
     const glass = document.getElementById('glass');
     const pad = (n) => String(n).padStart(2, '0');
 
+    const ADMIN = '5501';
+    if (new URLSearchParams(location.search).get('admin') === ADMIN) { try { localStorage.setItem('paw-admin', '1'); } catch (e) {} }
+    const adminOK = () => { try { return localStorage.getItem('paw-admin') === '1'; } catch (e) { return false; } };
     function unlocked() {
+      if (q === 'locked') return false;   // explicit test override wins, even for organisers
       if (q === 'open') return true;
-      if (q === 'locked') return false;
+      if (adminOK()) return true;         // organiser preview (password 5501)
       return Date.now() >= TARGET;
     }
     function reveal() { glass.classList.add('clear'); setTimeout(() => glass.classList.add('hide'), 1100); }
@@ -250,6 +266,15 @@
     }
     if (unlocked()) { glass.classList.add('clear', 'hide'); }
     else { tick(); timer = setInterval(tick, 1000); }
+
+    // ---- organiser preview (password) ----
+    const adminBtn = document.getElementById('adminBtn'), adminForm = document.getElementById('adminForm'), adminPw = document.getElementById('adminPw');
+    adminBtn.addEventListener('click', () => { adminForm.classList.toggle('hide'); if (!adminForm.classList.contains('hide')) adminPw.focus(); });
+    adminForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (adminPw.value.trim() === ADMIN) { try { localStorage.setItem('paw-admin', '1'); } catch (x) {} if (timer) clearInterval(timer); reveal(); }
+      else { adminForm.classList.add('shake'); adminPw.value = ''; setTimeout(() => adminForm.classList.remove('shake'), 350); }
+    });
 
     // ---- FR / EN toggle ----
     const FR = {
@@ -280,7 +305,7 @@
       h_before: "Avant le <b>jour J</b>",
       p_before: "Les inscriptions sont ouvertes sur notre page d'événement GDG. Une fois inscrit, rejoignez le groupe WhatsApp du Tech Club, où vous pouvez former une équipe avant le jour J et où nous partageons toute information supplémentaire.",
       org: "Organisé par le Tech Club aivancity & GDG on Campus aivancity · Victoria Alajemba & Chris Tahan",
-      home: "← aivancity Tech Club",
+      home: "← aivancity Tech Club", admin: "Aperçu organisateur",
       locksub: "aivancity AI Hackathon · Samedi 30 janvier 2027",
       lockedtill: "Verrouillé jusqu'au sam. 30 janv., 9h00",
       u_days: "jours", u_hrs: "h", u_min: "min", u_sec: "s",
