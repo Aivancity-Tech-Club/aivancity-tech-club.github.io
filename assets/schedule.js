@@ -111,6 +111,17 @@ const SESSIONS = [
     description: "The club is back on Thursday 7 January 2027.",
     title_fr: "Vacances d'hiver",
     description_fr: "Le club reprend le jeudi 7 janvier 2027." },
+
+  // ---------- January 2027: the hackathon ----------
+  { lang: "both", date: "2027-01-30", format: "hackathon", level: "all", track: "event", type: "Hackathon · In person", title: "Put AI to Work: aivancity AI Hackathon",
+    time: "9:00 AM – 7:00 PM", room: "aivancity, Villejuif", noRsvp: true,
+    description: "A one-day AI hackathon: student teams build a working AI agent that does a real job for a business. Register on GDG; check in on the day.",
+    link: "/put-ai-to-work", linkText: "Open the hackathon page",
+    type_fr: "Hackathon · En présentiel",
+    title_fr: "L'IA au travail : hackathon IA aivancity",
+    time_fr: "9h00 – 19h00",
+    description_fr: "Un hackathon IA d'une journée : des équipes d'étudiants construisent un agent IA qui fait un vrai travail pour une entreprise. Inscription sur GDG, check-in le jour même.",
+    linkText_fr: "Ouvrir la page du hackathon" },
 ];
 
 /* Ideas not placed yet (not shown on the site):

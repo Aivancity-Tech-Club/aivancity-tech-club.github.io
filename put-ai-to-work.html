@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Put AI to Work · aivancity AI Hackathon</title>
+  <meta name="description" content="Put AI to Work: a one-day AI hackathon at aivancity, Saturday 30 January 2027. Student teams build a working AI agent in a day. Organised by the Tech Club and GDG on Campus aivancity.">
+  <meta name="theme-color" content="#2b3767">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-48.png" sizes="48x48" type="image/png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Figtree:wght@400;700;800&family=Google+Sans+Code:wght@400;700&family=Instrument+Serif:ital@1&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Figtree:wght@400;700;800&family=Google+Sans+Code:wght@400;700&family=Instrument+Serif:ital@1&display=swap"></noscript>
+  <link rel="stylesheet" href="assets/styles.css?v=20261222b">
+  <style>
+    /* ---- Put AI to Work: self-contained event page ---- */
+    .paw { --edge: var(--line, #221d19); --card: var(--surface, #fff); }
+    .paw-header { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg, #fbf6ee) 86%, transparent); backdrop-filter: blur(8px); border-bottom: var(--stroke, 2px) solid var(--edge); }
+    .paw-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; }
+    .paw-brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; color: var(--ink, #221d19); text-decoration: none; }
+    .paw-brand img { width: 30px; height: 30px; }
+    .paw-top-actions { display: inline-flex; gap: 8px; align-items: center; }
+    .paw-lang { font: inherit; font-weight: 700; cursor: pointer; border: var(--stroke, 2px) solid var(--edge); background: var(--card); color: var(--ink, #221d19); border-radius: 999px; min-height: 40px; padding: 0 14px; }
+
+    main.paw { max-width: 920px; margin: 0 auto; padding: 0 20px 80px; }
+
+    .paw-hero { padding: 40px 0 8px; }
+    .paw-kicker { font-family: "Caveat", cursive; font-size: 1.5rem; color: var(--teal-ink, #17708c); margin: 0 0 6px; }
+    .paw-hero h1 { font-size: clamp(2.4rem, 7vw, 4.2rem); line-height: 1.02; margin: 0 0 6px; letter-spacing: -.01em; }
+    .paw-hero h1 b { font-style: italic; font-weight: 400; font-family: "Instrument Serif", serif; color: var(--teal-ink, #17708c); }
+    .paw-hero .sub { font-size: 1.2rem; font-weight: 700; margin: 0 0 20px; }
+    .paw-facts { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 0 0 22px; padding: 0; list-style: none; font-size: 1.02rem; }
+    .paw-facts li { display: inline-flex; align-items: center; gap: 8px; }
+    .paw-facts b { font-family: "Google Sans Code", monospace; }
+    .paw-cta-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+    .gdg-dots { display: inline-flex; gap: 6px; }
+    .gdg-dots i { width: 11px; height: 11px; border-radius: 999px; display: inline-block; }
+    .gdg-dots i:nth-child(1){ background:#4285F4;} .gdg-dots i:nth-child(2){ background:#EA4335;}
+    .gdg-dots i:nth-child(3){ background:#FBBC04;} .gdg-dots i:nth-child(4){ background:#34A853;}
+
+    .paw section.block { margin-top: 44px; }
+    .paw h2 { font-size: 1.7rem; margin: 0 0 12px; }
+    .paw h2 b { font-weight: 800; }
+    .paw p { line-height: 1.6; }
+    .paw .lead { font-size: 1.1rem; }
+
+    .task-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+    .task-chips li { border: var(--stroke, 2px) solid var(--edge); border-radius: 999px; padding: 7px 14px; font-weight: 700; font-size: .95rem; background: var(--card); }
+
+    .paw-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 1rem; }
+    .paw-table th, .paw-table td { text-align: left; padding: 11px 12px; border-bottom: 1.5px solid color-mix(in srgb, var(--edge) 22%, transparent); vertical-align: top; }
+    .paw-table th { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--teal-ink, #17708c); }
+    .paw-table td.t { font-family: "Google Sans Code", monospace; font-weight: 700; white-space: nowrap; }
+    .paw-table td.d { font-family: "Google Sans Code", monospace; color: color-mix(in srgb, var(--ink,#221d19) 60%, transparent); white-space: nowrap; }
+    .paw-table tr.key td { background: color-mix(in srgb, var(--cyan, #55c9ea) 16%, transparent); }
+
+    .cards { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); margin-top: 8px; }
+    .card-b { border: var(--stroke, 2px) solid var(--edge); border-radius: 18px; padding: 16px 18px; background: var(--card); }
+    .card-b h3 { margin: 0 0 4px; font-size: 1.05rem; display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+    .card-b .w { font-family: "Google Sans Code", monospace; color: var(--teal-ink, #17708c); font-weight: 700; }
+    .card-b p { margin: 0; font-size: .97rem; color: color-mix(in srgb, var(--ink,#221d19) 82%, transparent); }
+
+    .note { border-left: 4px solid var(--cyan, #55c9ea); background: color-mix(in srgb, var(--cyan, #55c9ea) 10%, transparent); border-radius: 0 14px 14px 0; padding: 14px 16px; margin-top: 14px; }
+    .note b { font-weight: 800; }
+
+    .paw-foot { margin-top: 56px; padding-top: 22px; border-top: var(--stroke, 2px) solid var(--edge); font-size: .95rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+    .paw-foot a { color: var(--navy, #2b3767); }
+
+    /* ---- the steamed-glass lock ---- */
+    .glass { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 24px;
+      background: linear-gradient(135deg, rgba(232,244,255,.62), rgba(255,255,255,.52) 55%, rgba(236,248,246,.62));
+      -webkit-backdrop-filter: blur(17px) saturate(1.08) brightness(1.05);
+      backdrop-filter: blur(17px) saturate(1.08) brightness(1.05);
+      transition: opacity 1s ease, -webkit-backdrop-filter 1s ease, backdrop-filter 1s ease; }
+    .glass::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .55;
+      background-image:
+        radial-gradient(9px 9px at 18% 30%, rgba(255,255,255,.9), rgba(255,255,255,0) 60%),
+        radial-gradient(6px 6px at 32% 62%, rgba(255,255,255,.85), rgba(255,255,255,0) 60%),
+        radial-gradient(12px 12px at 70% 24%, rgba(255,255,255,.8), rgba(255,255,255,0) 60%),
+        radial-gradient(7px 7px at 82% 70%, rgba(255,255,255,.85), rgba(255,255,255,0) 60%),
+        radial-gradient(5px 5px at 54% 44%, rgba(255,255,255,.8), rgba(255,255,255,0) 60%),
+        radial-gradient(8px 8px at 46% 82%, rgba(255,255,255,.8), rgba(255,255,255,0) 60%); }
+    .glass.clear { opacity: 0; -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0); pointer-events: none; }
+    .lock-card { position: relative; width: min(520px, 100%); background: var(--surface, #fff); border: var(--stroke, 2px) solid var(--line, #221d19);
+      border-radius: 26px; padding: 30px 26px 26px; text-align: center; box-shadow: 10px 12px 0 rgba(43,55,103,.18); }
+    .lock-card .paw-kicker { font-size: 1.3rem; }
+    .lock-card h1 { font-size: clamp(2.2rem, 8vw, 3rem); margin: 2px 0 2px; }
+    .lock-card h1 b { font-style: italic; font-weight: 400; font-family: "Instrument Serif", serif; color: var(--teal-ink, #17708c); }
+    .lock-card .ls { font-weight: 700; margin: 0 0 18px; }
+    .lock-badge { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; background: var(--navy, #2b3767); color: #fff; border-radius: 999px; padding: 9px 16px; font-size: .98rem; }
+    .countdown { display: flex; justify-content: center; gap: 10px; margin: 20px 0 22px; }
+    .cd-unit { min-width: 66px; background: color-mix(in srgb, var(--cyan, #55c9ea) 16%, var(--surface, #fff)); border: 1.5px solid color-mix(in srgb, var(--line,#221d19) 30%, transparent); border-radius: 14px; padding: 10px 6px; }
+    .cd-unit b { display: block; font-family: "Google Sans Code", monospace; font-size: 1.9rem; line-height: 1; }
+    .cd-unit span { font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: color-mix(in srgb, var(--ink,#221d19) 60%, transparent); }
+    .lock-foot { font-size: .92rem; color: color-mix(in srgb, var(--ink,#221d19) 78%, transparent); margin: 16px 0 0; }
+    .lock-foot b { color: var(--ink, #221d19); }
+
+    .hide { display: none !important; }
+    @media (prefers-reduced-motion: reduce) { .glass { transition: none; } }
+  </style>
+</head>
+<body class="paw">
+  <a class="skip" href="#brief">Skip to content</a>
+
+  <header class="paw-header">
+    <div class="wrap">
+      <a class="paw-brand" href="/"><img src="assets/tech-club-logo.svg" alt=""> <span>aivancity Tech Club</span></a>
+      <div class="paw-top-actions">
+        <button type="button" class="paw-lang" id="lang" aria-label="Afficher en français">FR</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="paw" id="brief">
+    <section class="paw-hero">
+      <p class="paw-kicker" data-t="kicker">GDG on Campus aivancity × Tech Club</p>
+      <h1 data-t="title">Put AI <b>to Work</b></h1>
+      <p class="sub" data-t="sub">A one-day AI hackathon. From a blank screen to a working AI agent, in a day.</p>
+      <ul class="paw-facts">
+        <li>📅 <b data-t="f_date">Sat 30 Jan 2027</b></li>
+        <li>🕘 <b>9:00 – 19:00</b></li>
+        <li>📍 <span data-t="f_loc">aivancity, Villejuif</span></li>
+        <li>👥 <span data-t="f_team">Teams of 3–4</span></li>
+      </ul>
+      <div class="paw-cta-row">
+        <a class="btn btn-primary" href="https://gdg.community.dev/events/details/google-gdg-on-campus-aivancity-villejuif-france-presents-put-ai-to-work-aivancity-ai-hackathon/" target="_blank" rel="noopener" data-t="register">Register on GDG ↗</a>
+        <span class="gdg-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2 data-t="h_about">The <b>idea</b></h2>
+      <p class="lead" data-t="p_about">Teams build an AI agent that finishes a real task from start to end for a business or an organisation. You pick from a short list of task briefs, or a partner company brings a real problem of its own. Every team must have at least one aivancity student or alum, and every project must use at least one Google tool. Any AI tools are allowed.</p>
+      <ul class="task-chips" aria-label="Example task briefs">
+        <li data-t="chip1">Answer customer emails</li>
+        <li data-t="chip2">Book appointments</li>
+        <li data-t="chip3">Chase invoices</li>
+        <li data-t="chip4">Sort CVs</li>
+        <li data-t="chip5">Answer questions</li>
+      </ul>
+    </section>
+
+    <section class="block">
+      <h2 data-t="h_day">The <b>day</b></h2>
+      <table class="paw-table">
+        <thead><tr><th data-t="th_time">Time</th><th data-t="th_act">What happens</th><th data-t="th_dur">Length</th></tr></thead>
+        <tbody>
+          <tr><td class="t">9:00</td><td data-t="a1">Doors open and check-in</td><td class="d">1h</td></tr>
+          <tr><td class="t">10:00</td><td data-t="a2">Opening: welcome, rules, theme, tools, how judging works</td><td class="d">20 min</td></tr>
+          <tr class="key"><td class="t">10:20</td><td data-t="a3">Credits setup: everyone redeems Google Cloud credits and checks access</td><td class="d">20 min</td></tr>
+          <tr><td class="t">10:40</td><td data-t="a4">Workshop</td><td class="d">45 min</td></tr>
+          <tr><td class="t">11:25</td><td data-t="a5">Building, phase 1</td><td class="d">1h 45</td></tr>
+          <tr><td class="t">13:10</td><td data-t="a6">Lunch &amp; networking</td><td class="d">1h</td></tr>
+          <tr><td class="t">14:10</td><td data-t="a7">Building, phase 2</td><td class="d">2h 35</td></tr>
+          <tr><td class="t">16:45</td><td data-t="a8">Building freeze. Teams get ready to demo</td><td class="d">30 min</td></tr>
+          <tr><td class="t">17:15</td><td data-t="a9">Demos to the judges</td><td class="d">1h 10</td></tr>
+          <tr><td class="t">18:25</td><td data-t="a10">Judges vote</td><td class="d">15 min</td></tr>
+          <tr><td class="t">18:40</td><td data-t="a11">Winners, prizes, photos</td><td class="d">20 min</td></tr>
+          <tr><td class="t">19:00</td><td data-t="a12">Event ends</td><td class="d"></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="block">
+      <h2 data-t="h_judge">How you're <b>judged</b></h2>
+      <p data-t="p_judge">Every team that has finished demos its product: 3 minutes, then 2 minutes of questions. The judges vote and the winners are announced on stage. Judges and mentors are announced in January.</p>
+      <div class="cards">
+        <div class="card-b"><h3><span data-t="j1">Technical execution</span> <span class="w">30%</span></h3><p data-t="j1d">Does it work? Bonus if it is deployed live.</p></div>
+        <div class="card-b"><h3><span data-t="j2">Innovation &amp; creativity</span> <span class="w">20%</span></h3><p data-t="j2d">Is the idea original?</p></div>
+        <div class="card-b"><h3><span data-t="j3">Use of the tools</span> <span class="w">20%</span></h3><p data-t="j3d">Good use of the tools provided.</p></div>
+        <div class="card-b"><h3><span data-t="j4">Presentation</span> <span class="w">20%</span></h3><p data-t="j4d">Clear pitch and demo.</p></div>
+        <div class="card-b"><h3><span data-t="j5">User impact</span> <span class="w">10%</span></h3><p data-t="j5d">Would someone really use it?</p></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2 data-t="h_prizes">Prizes</h2>
+      <p data-t="p_prizes">Prizes for the top 3 teams. A partner track can have its own prize. Prize details are announced before the event.</p>
+    </section>
+
+    <section class="block">
+      <h2 data-t="h_credits">Your Google Cloud <b>credit</b></h2>
+      <p data-t="p_credits">Google is backing the event with Google Cloud credits, one per participant. You get your claim link at check-in and at the Credits setup slot at 10:20, so you can use Google tools while you build. The claim window is open during the event only.</p>
+      <div class="note"><b data-t="elig_t">To be eligible to win:</b> <span data-t="elig">you must register on GDG and check in on the day. If you did not register and did not check in, your team can't win. Check-in is how we know you took part.</span></div>
+    </section>
+
+    <section class="block">
+      <h2 data-t="h_before">Before the <b>day</b></h2>
+      <p data-t="p_before">Registration is open on our GDG event page. Once you register, join the Tech Club WhatsApp group, where you can form a team before the day and where we share any extra information.</p>
+      <div class="paw-cta-row" style="margin-top:14px">
+        <a class="btn btn-primary" href="https://gdg.community.dev/events/details/google-gdg-on-campus-aivancity-villejuif-france-presents-put-ai-to-work-aivancity-ai-hackathon/" target="_blank" rel="noopener" data-t="register2">Register on GDG ↗</a>
+      </div>
+    </section>
+
+    <div class="paw-foot">
+      <span data-t="org">Organised by the Tech Club aivancity &amp; GDG on Campus aivancity · Victoria Alajemba &amp; Chris Tahan</span>
+      <a href="/" data-t="home">← aivancity Tech Club</a>
+    </div>
+  </main>
+
+  <!-- the steamed-glass lock -->
+  <div class="glass" id="glass" role="dialog" aria-label="Locked until the hackathon starts">
+    <div class="lock-card">
+      <p class="paw-kicker" data-t="kicker">GDG on Campus aivancity × Tech Club</p>
+      <h1 data-t="title">Put AI <b>to Work</b></h1>
+      <p class="ls" data-t="locksub">aivancity AI Hackathon · Saturday 30 January 2027</p>
+      <span class="lock-badge">🔒 <span data-t="lockedtill">Locked until Sat 30 Jan, 9:00 AM</span></span>
+      <div class="countdown" id="cd" aria-live="off">
+        <div class="cd-unit"><b id="cd-d">00</b><span data-t="u_days">days</span></div>
+        <div class="cd-unit"><b id="cd-h">00</b><span data-t="u_hrs">hrs</span></div>
+        <div class="cd-unit"><b id="cd-m">00</b><span data-t="u_min">min</span></div>
+        <div class="cd-unit"><b id="cd-s">00</b><span data-t="u_sec">sec</span></div>
+      </div>
+      <div class="paw-cta-row" style="justify-content:center">
+        <a class="btn btn-primary" href="https://gdg.community.dev/events/details/google-gdg-on-campus-aivancity-villejuif-france-presents-put-ai-to-work-aivancity-ai-hackathon/" target="_blank" rel="noopener" data-t="register">Register on GDG ↗</a>
+      </div>
+      <p class="lock-foot"><b data-t="lf1">Already registered?</b> <span data-t="lf2">See you Saturday. The full brief opens at 9:00. You must register and check in on the day to be eligible to win.</span></p>
+    </div>
+  </div>
+
+  <script>
+  (() => {
+    // unlock moment: 30 January 2027, 09:00, Paris (UTC+1 in winter)
+    const TARGET = new Date('2027-01-30T09:00:00+01:00').getTime();
+    const q = new URLSearchParams(location.search).get('preview'); // 'open' | 'locked' | null
+    const glass = document.getElementById('glass');
+    const pad = (n) => String(n).padStart(2, '0');
+
+    function unlocked() {
+      if (q === 'open') return true;
+      if (q === 'locked') return false;
+      return Date.now() >= TARGET;
+    }
+    function reveal() { glass.classList.add('clear'); setTimeout(() => glass.classList.add('hide'), 1100); }
+
+    let timer = null;
+    function tick() {
+      if (unlocked()) { if (timer) clearInterval(timer); reveal(); return; }
+      let left = Math.max(0, TARGET - Date.now());
+      const d = Math.floor(left / 86400000); left -= d * 86400000;
+      const h = Math.floor(left / 3600000); left -= h * 3600000;
+      const m = Math.floor(left / 60000); left -= m * 60000;
+      const s = Math.floor(left / 1000);
+      document.getElementById('cd-d').textContent = pad(d);
+      document.getElementById('cd-h').textContent = pad(h);
+      document.getElementById('cd-m').textContent = pad(m);
+      document.getElementById('cd-s').textContent = pad(s);
+    }
+    if (unlocked()) { glass.classList.add('clear', 'hide'); }
+    else { tick(); timer = setInterval(tick, 1000); }
+
+    // ---- FR / EN toggle ----
+    const FR = {
+      kicker: "GDG on Campus aivancity × Tech Club",
+      title: "L'IA <b>au travail</b>",
+      sub: "Un hackathon IA d'une journée. D'un écran blanc à un agent IA qui marche, en un jour.",
+      f_date: "Sam. 30 janv. 2027", f_loc: "aivancity, Villejuif", f_team: "Équipes de 3 à 4",
+      register: "S'inscrire sur GDG ↗", register2: "S'inscrire sur GDG ↗",
+      h_about: "L'<b>idée</b>",
+      p_about: "Les équipes construisent un agent IA qui réalise une vraie tâche du début à la fin pour une entreprise ou une organisation. Vous choisissez parmi une courte liste de sujets, ou une entreprise partenaire apporte son propre problème. Chaque équipe doit compter au moins un étudiant ou ancien d'aivancity, et chaque projet doit utiliser au moins un outil Google. Tous les outils d'IA sont autorisés.",
+      chip1: "Répondre aux emails clients", chip2: "Prendre des rendez-vous", chip3: "Relancer les factures", chip4: "Trier les CV", chip5: "Répondre aux questions",
+      h_day: "La <b>journée</b>", th_time: "Heure", th_act: "Au programme", th_dur: "Durée",
+      a1: "Ouverture des portes et accueil", a2: "Ouverture : accueil, règles, thème, outils, déroulé du jury",
+      a3: "Mise en route des crédits : chacun récupère ses crédits Google Cloud et vérifie ses accès",
+      a4: "Atelier", a5: "Construction, phase 1", a6: "Déjeuner & networking", a7: "Construction, phase 2",
+      a8: "Gel du code. Les équipes préparent leur démo", a9: "Démos devant le jury", a10: "Vote du jury", a11: "Gagnants, prix, photos", a12: "Fin de l'événement",
+      h_judge: "Comment vous êtes <b>jugés</b>",
+      p_judge: "Chaque équipe qui a terminé présente son produit : 3 minutes, puis 2 minutes de questions. Le jury vote et les gagnants sont annoncés sur scène. Le jury et les mentors sont annoncés en janvier.",
+      j1: "Exécution technique", j1d: "Est-ce que ça marche ? Bonus si c'est déployé en ligne.",
+      j2: "Innovation & créativité", j2d: "L'idée est-elle originale ?",
+      j3: "Usage des outils", j3d: "Bon usage des outils fournis.",
+      j4: "Présentation", j4d: "Un pitch et une démo clairs.",
+      j5: "Impact utilisateur", j5d: "Quelqu'un l'utiliserait-il vraiment ?",
+      h_prizes: "Prix", p_prizes: "Des prix pour les 3 meilleures équipes. Un parcours partenaire peut avoir son propre prix. Les détails des prix sont annoncés avant l'événement.",
+      h_credits: "Votre crédit Google <b>Cloud</b>",
+      p_credits: "Google soutient l'événement avec des crédits Google Cloud, un par participant. Vous recevez votre lien de récupération à l'accueil et au créneau « Mise en route des crédits » à 10h20, pour utiliser les outils Google pendant que vous construisez. La fenêtre de récupération n'est ouverte que pendant l'événement.",
+      elig_t: "Pour pouvoir gagner :", elig: "vous devez vous inscrire sur GDG et faire le check-in le jour même. Sans inscription et sans check-in, votre équipe ne peut pas gagner. Le check-in, c'est ainsi qu'on sait que vous avez participé.",
+      h_before: "Avant le <b>jour J</b>",
+      p_before: "Les inscriptions sont ouvertes sur notre page d'événement GDG. Une fois inscrit, rejoignez le groupe WhatsApp du Tech Club, où vous pouvez former une équipe avant le jour J et où nous partageons toute information supplémentaire.",
+      org: "Organisé par le Tech Club aivancity & GDG on Campus aivancity · Victoria Alajemba & Chris Tahan",
+      home: "← aivancity Tech Club",
+      locksub: "aivancity AI Hackathon · Samedi 30 janvier 2027",
+      lockedtill: "Verrouillé jusqu'au sam. 30 janv., 9h00",
+      u_days: "jours", u_hrs: "h", u_min: "min", u_sec: "s",
+      lf1: "Déjà inscrit ?", lf2: "À samedi. Le programme complet s'ouvre à 9h00. Vous devez vous inscrire et faire le check-in le jour même pour pouvoir gagner."
+    };
+    const EN = {}; // English is the markup default
+    document.querySelectorAll('[data-t]').forEach(el => EN[el.dataset.t] = el.innerHTML);
+    let lang = (navigator.language || 'en').toLowerCase().startsWith('fr') ? 'fr' : 'en';
+    const btn = document.getElementById('lang');
+    function apply() {
+      const dict = lang === 'fr' ? FR : EN;
+      document.querySelectorAll('[data-t]').forEach(el => { const v = dict[el.dataset.t]; if (v != null) el.innerHTML = v; });
+      document.documentElement.lang = lang;
+      btn.textContent = lang === 'fr' ? 'EN' : 'FR';
+      btn.setAttribute('aria-label', lang === 'fr' ? 'Show in English' : 'Afficher en français');
+    }
+    btn.addEventListener('click', () => { lang = lang === 'fr' ? 'en' : 'fr'; apply(); });
+    if (lang === 'fr') apply();
+  })();
+  </script>
+</body>
+</html>

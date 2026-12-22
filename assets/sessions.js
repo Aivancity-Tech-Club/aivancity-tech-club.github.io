@@ -42,7 +42,7 @@ const eventHref = (s) => (s.id ? "/event?id=" + encodeURIComponent(s.id) : "/eve
 function sorted() { return allSessions().filter(s => s.date).map(s => ({ ...s, _d: parseDate(s.date) })).sort((a, b) => a._d - b._d); }
 /* One "I'm going" for every session (registrations). Visitors: it opens the session at the sign-up step.
    Members: one tap here (filled in by fillLive). Who else is going, and how many, only organizers see. */
-function regOpen(s) { const t = today0(); return s.track !== "break" && s._d >= t && (!s.deadline || parseDate(s.deadline) >= t); }
+function regOpen(s) { const t = today0(); return !s.noRsvp && s.track !== "break" && s._d >= t && (!s.deadline || parseDate(s.deadline) >= t); }   // noRsvp: sign-up happens elsewhere (e.g. GDG), so no on-site "I'm going"
 function regHTML(s) {
   return `<p class="reg-row" data-going-row="${esc(regKey(s))}"><a class="btn btn-primary" data-reg-open href="${esc(eventHref(s))}#register">${esc(L("rsvp.btn"))}</a></p>`;
 }

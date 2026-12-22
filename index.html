@@ -23,12 +23,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Figtree:wght@400;700;800&family=Google+Sans+Code:wght@400;700&family=Instrument+Serif:ital@1&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Figtree:wght@400;700;800&family=Google+Sans+Code:wght@400;700&family=Instrument+Serif:ital@1&display=swap"></noscript>
-  <link rel="stylesheet" href="assets/styles.css?v=20261209b">
-  <link rel="stylesheet" href="assets/showcase.css?v=20261209b">
-  <link rel="stylesheet" href="assets/schedule.css?v=20261209b">
-  <script src="assets/i18n.js?v=20261209b"></script>
-  <script src="assets/analytics.js?v=20261209b" defer></script>
-  <script src="assets/halloween.js?v=20261209b"></script>
+  <link rel="stylesheet" href="assets/styles.css?v=20261222b">
+  <link rel="stylesheet" href="assets/showcase.css?v=20261222b">
+  <link rel="stylesheet" href="assets/schedule.css?v=20261222b">
+  <script src="assets/i18n.js?v=20261222b"></script>
+  <script src="assets/analytics.js?v=20261222b" defer></script>
+  <script src="assets/halloween.js?v=20261222b"></script>
 </head>
 <body>
   <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -80,6 +80,38 @@
             <span data-i18n="meet.hosts">Say hi to Victoria &amp; Chris</span>
           </a>
         </aside>
+      </div>
+    </section>
+
+    <!-- featured: the January AI hackathon -->
+    <style>
+      .hack-banner { margin: 20px 0 0; }
+      .hack-card { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; justify-content: space-between;
+        border: var(--stroke, 2px) solid var(--line); border-radius: 22px; padding: 20px 22px;
+        background: linear-gradient(120deg, color-mix(in srgb, var(--cyan, #55c9ea) 18%, var(--surface, #fff)), var(--surface, #fff));
+        box-shadow: 7px 8px 0 rgba(43, 55, 103, .16); }
+      .hack-card .ht { display: flex; align-items: center; gap: 10px; }
+      .hack-tag { font-family: "Google Sans Code", monospace; font-weight: 700; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase;
+        background: var(--navy, #2b3767); color: #fff; border-radius: 999px; padding: 5px 11px; }
+      .hack-gdg { display: inline-flex; gap: 5px; } .hack-gdg i { width: 9px; height: 9px; border-radius: 999px; display: inline-block; }
+      .hack-gdg i:nth-child(1){background:#4285F4;} .hack-gdg i:nth-child(2){background:#EA4335;} .hack-gdg i:nth-child(3){background:#FBBC04;} .hack-gdg i:nth-child(4){background:#34A853;}
+      .hack-card h2 { margin: 9px 0 3px; font-size: 1.5rem; }
+      .hack-card h2 b { font-style: italic; font-weight: 400; font-family: "Instrument Serif", serif; color: var(--teal-ink, #17708c); }
+      .hack-card p { margin: 0; max-width: 48ch; }
+      .hack-card .when { font-family: "Google Sans Code", monospace; font-size: .9rem; color: color-mix(in srgb, var(--ink, #221d19) 65%, transparent); margin-top: 6px; }
+      .hack-card .hb-cta { flex: 0 0 auto; }
+    </style>
+    <section class="hack-banner" aria-labelledby="hackH">
+      <div class="wrap">
+        <div class="hack-card">
+          <div>
+            <div class="ht"><span class="hack-tag" data-i18n="home.hack.tag">Hackathon</span> <span class="hack-gdg" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+            <h2 id="hackH" data-i18n="home.hack.h">Put AI <b>to Work</b></h2>
+            <p data-i18n="home.hack.p">Our one-day AI hackathon. Build a working AI agent, pitch it, and win. Open to all; register on GDG.</p>
+            <p class="when" data-i18n="home.hack.when">Sat 30 Jan 2027 · aivancity, Villejuif</p>
+          </div>
+          <a class="btn btn-primary hb-cta" href="/put-ai-to-work" data-i18n="home.hack.cta">Open the hackathon page →</a>
+        </div>
       </div>
     </section>
 
@@ -147,13 +179,13 @@
     </div>
   </footer>
 
-  <script src="assets/schedule.js?v=20261209b"></script>
+  <script src="assets/schedule.js?v=20261222b"></script>
 
-  <script src="assets/sessions.js?v=20261209b"></script>
-  <script src="assets/platform/config.js?v=20261209b"></script>
-  <script src="assets/showcase-apps.js?v=20261209b"></script>
-  <script src="assets/showcase.js?v=20261209b"></script>
-  <script src="assets/platform/live.js?v=20261209b"></script>
+  <script src="assets/sessions.js?v=20261222b"></script>
+  <script src="assets/platform/config.js?v=20261222b"></script>
+  <script src="assets/showcase-apps.js?v=20261222b"></script>
+  <script src="assets/showcase.js?v=20261222b"></script>
+  <script src="assets/platform/live.js?v=20261222b"></script>
   <script>
     const draw = () => {
       renderSchedule(document.getElementById("upcoming-list"), { limit: 3 });
