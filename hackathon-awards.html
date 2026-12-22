@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Awards · Put AI to Work</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b0c12">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700;800&family=Google+Sans+Code:wght@400;700&family=Instrument+Serif:ital@1&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700;800&family=Google+Sans+Code:wght@400;700&family=Instrument+Serif:ital@1&display=swap"></noscript>
+  <style>
+    :root { --bg: #0b0c12; --ink: #f4f1ea; --dim: #9aa0b0; --line: #262935; --card: #14161f;
+            --gold: #ffd257; --silver: #d6dce6; --bronze: #e39b5b; --cyan: #55c9ea; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--ink); font: 16px/1.5 "Figtree", system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+    body { min-height: 100dvh; }
+    h1, h2, h3 { margin: 0; }
+    .btn { font: inherit; font-weight: 800; cursor: pointer; border-radius: 999px; padding: 12px 20px; border: 2px solid var(--ink); background: var(--ink); color: var(--bg); }
+    .btn.ghost { background: transparent; color: var(--ink); }
+    .btn:disabled { opacity: .45; cursor: default; }
+    input { font: inherit; color: var(--ink); background: #0e1017; border: 1.5px solid var(--line); border-radius: 10px; padding: 11px 13px; width: 100%; }
+    input:focus { outline: 2px solid var(--cyan); outline-offset: 1px; }
+    .hide { display: none !important; }
+    .lang { position: fixed; top: 14px; right: 16px; z-index: 30; }
+    .lang button { font: inherit; font-weight: 700; cursor: pointer; background: transparent; color: var(--dim); border: 1.5px solid var(--line); border-radius: 999px; padding: 7px 13px; }
+
+    /* ---------- gate ---------- */
+    .gate { min-height: 100dvh; display: grid; place-items: center; padding: 24px; }
+    .gate form { width: min(340px, 100%); text-align: center; display: grid; gap: 12px; }
+    .gate h1 { font-size: 1.3rem; }
+    .gate input { text-align: center; letter-spacing: .3em; }
+    .shake { animation: sh .3s; } @keyframes sh { 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+
+    /* ---------- setup ---------- */
+    .setup { max-width: 720px; margin: 0 auto; padding: 40px 20px 80px; }
+    .eyebrow { font-family: "Google Sans Code", monospace; letter-spacing: .14em; text-transform: uppercase; font-size: .72rem; color: var(--cyan); margin: 0 0 6px; }
+    .setup h1 { font-size: 2.1rem; margin: 0 0 6px; }
+    .setup h1 b { font-style: italic; font-weight: 400; font-family: "Instrument Serif", serif; color: var(--cyan); }
+    .setup .lede { color: var(--dim); margin: 0 0 26px; }
+    .fld { margin-bottom: 22px; }
+    .fld > label { display: block; font-weight: 700; margin-bottom: 6px; }
+    .sec-h { font-size: 1.15rem; margin: 30px 0 12px; display: flex; align-items: center; gap: 8px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; align-items: center; margin-bottom: 10px; }
+    .row .x { background: transparent; border: 1.5px solid var(--line); color: var(--dim); border-radius: 10px; width: 42px; height: 42px; cursor: pointer; font-size: 1.1rem; }
+    .prow { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; margin-bottom: 10px; }
+    .medal { font-size: 1.7rem; width: 2.2rem; text-align: center; }
+    .plabel { font-weight: 800; }
+    .add { background: transparent; border: 1.5px dashed var(--line); color: var(--ink); border-radius: 12px; padding: 10px 14px; cursor: pointer; font: inherit; font-weight: 700; }
+    .start-row { margin-top: 30px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .warn { color: #ff8a8a; font-size: .9rem; }
+    .tip { color: var(--dim); font-size: .86rem; margin-top: 8px; }
+
+    /* ---------- stage ---------- */
+    .stage { position: fixed; inset: 0; display: none; place-items: center; text-align: center; padding: 24px; overflow: hidden; }
+    .stage.on { display: grid; }
+    .stage::before { content: ""; position: absolute; inset: 0; background: radial-gradient(1200px 600px at 50% 18%, rgba(85,201,234,.12), transparent 60%); pointer-events: none; }
+    #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 5; }
+    .scene { position: relative; z-index: 2; width: min(1100px, 100%); }
+    .cat { opacity: 0; transform: translateY(14px); animation: rise .5s forwards; }
+    .cat .emoji { font-size: clamp(3rem, 10vw, 6rem); line-height: 1; }
+    .cat .label { font-size: clamp(1.8rem, 6vw, 3.6rem); font-weight: 800; margin: 8px 0 0; letter-spacing: -.01em; }
+    .cat .sub { color: var(--dim); font-size: clamp(1rem, 2.6vw, 1.5rem); margin: 14px 0 0; font-style: italic; font-family: "Instrument Serif", serif; }
+    .winner { opacity: 0; transform: scale(.9); animation: pop .55s cubic-bezier(.2,1.3,.4,1) forwards; margin-top: 10px; }
+    .winner .team { font-size: clamp(2.6rem, 9vw, 7rem); font-weight: 800; line-height: 1.02; letter-spacing: -.02em;
+      background: linear-gradient(180deg, #fff, #ffe9b8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .stage.p1 .winner .team { background: linear-gradient(180deg, #fff, var(--gold)); -webkit-background-clip: text; background-clip: text; }
+    .stage.p2 .winner .team { background: linear-gradient(180deg, #fff, var(--silver)); -webkit-background-clip: text; background-clip: text; }
+    .stage.p3 .winner .team { background: linear-gradient(180deg, #fff, var(--bronze)); -webkit-background-clip: text; background-clip: text; }
+    .countbig { position: relative; z-index: 3; font-family: "Google Sans Code", monospace; font-weight: 700; font-size: clamp(8rem, 34vw, 26rem); line-height: 1; }
+    .pulse { animation: cpop .78s ease; }
+    @keyframes cpop { 0%{ transform: scale(.4); opacity: 0 } 25%{ transform: scale(1.05); opacity: 1 } 80%{ transform: scale(1); opacity: 1 } 100%{ opacity: .15 } }
+    @keyframes rise { to { opacity: 1; transform: none } }
+    @keyframes pop { to { opacity: 1; transform: none } }
+    .hint { position: fixed; bottom: 16px; left: 0; right: 0; z-index: 6; text-align: center; color: var(--dim); font-size: .85rem; }
+    .progress { position: fixed; top: 16px; left: 16px; z-index: 6; color: var(--dim); font-family: "Google Sans Code", monospace; font-size: .85rem; }
+    .end .emoji { font-size: clamp(3rem, 10vw, 6rem); }
+    .end h2 { font-size: clamp(2rem, 7vw, 4rem); margin: 10px 0 0; }
+    .end p { color: var(--dim); font-size: clamp(1rem, 2.6vw, 1.4rem); }
+    @media (prefers-reduced-motion: reduce) { .cat, .winner, .pulse { animation: none; opacity: 1; transform: none; } }
+  </style>
+</head>
+<body>
+  <div class="lang"><button type="button" id="lang" aria-label="Afficher en français">FR</button></div>
+
+  <!-- gate -->
+  <section class="gate" id="gate">
+    <form id="gateForm">
+      <h1 data-t="gate">Organiser access</h1>
+      <input type="password" id="gatePw" inputmode="numeric" maxlength="8" placeholder="••••" aria-label="Organiser password" autocomplete="off">
+      <button class="btn" type="submit">OK</button>
+    </form>
+  </section>
+
+  <!-- setup -->
+  <main class="setup hide" id="setup">
+    <p class="eyebrow" data-t="eyebrow">GDG on Campus aivancity × Tech Club</p>
+    <h1 data-t="setup_title">Awards <b>ceremony</b></h1>
+    <p class="lede" data-t="setup_lede">Fill in the winners, then start the show. Everything saves on this device, so you can set it up early.</p>
+
+    <div class="fld">
+      <label for="evtitle" data-t="f_title">Event title</label>
+      <input id="evtitle" placeholder="Put AI to Work">
+    </div>
+
+    <h2 class="sec-h">🏆 <span data-t="cats_h">Special categories</span></h2>
+    <div id="cats"></div>
+    <button type="button" class="add" id="addCat" data-t="add_cat">+ Add a category</button>
+
+    <h2 class="sec-h">🏅 <span data-t="podium_h">Podium</span></h2>
+    <div class="prow"><span class="medal">🥉</span><input id="p3" data-t-ph="team_ph" placeholder="Winning team"></div>
+    <div class="prow"><span class="medal">🥈</span><input id="p2" data-t-ph="team_ph" placeholder="Winning team"></div>
+    <div class="prow"><span class="medal">🥇</span><input id="p1" data-t-ph="team_ph" placeholder="Winning team"></div>
+
+    <div class="start-row">
+      <button type="button" class="btn" id="start" data-t="start">Start the ceremony →</button>
+      <span class="warn hide" id="warn" data-t="empty_warn">Add at least one winner.</span>
+    </div>
+    <p class="tip" data-t="tip">Shown in order: special categories first, then 3rd → 2nd → 1st. On the day, press Space or tap to reveal each one.</p>
+  </main>
+
+  <!-- stage -->
+  <section class="stage" id="stage" aria-live="polite">
+    <div class="progress" id="prog"></div>
+    <div class="scene" id="scene"></div>
+    <div class="countbig hide" id="count"></div>
+    <p class="hint" id="hint" data-t="hint">Space or tap to reveal · ← back · F full screen · Esc exit</p>
+  </section>
+  <canvas id="confetti" class="hide"></canvas>
+
+  <script>
+  (() => {
+    const $ = (id) => document.getElementById(id);
+    const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+    const LS = 'paw-awards', ADMIN = '5501';
+
+    // ---- strings ----
+    const EN = {
+      gate: "Organiser access", eyebrow: "GDG on Campus aivancity × Tech Club",
+      setup_title: "Awards <b>ceremony</b>",
+      setup_lede: "Fill in the winners, then start the show. Everything saves on this device, so you can set it up early.",
+      f_title: "Event title", cats_h: "Special categories", podium_h: "Podium",
+      add_cat: "+ Add a category", start: "Start the ceremony →", empty_warn: "Add at least one winner.",
+      cat_label_ph: "Category (e.g. Best use of Google tools)", team_ph: "Winning team",
+      tip: "Shown in order: special categories first, then 3rd → 2nd → 1st. On the day, press Space or tap to reveal each one.",
+      hint: "Space or tap to reveal · ← back · F full screen · Esc exit",
+      and_winner: "and the winner is…", p1: "1st place", p2: "2nd place", p3: "3rd place",
+      end_h: "That's a wrap!", end_p: "Congratulations to every team. Time for photos 📸", reset: "← Edit winners"
+    };
+    const FR = {
+      gate: "Accès organisateur", eyebrow: "GDG on Campus aivancity × Tech Club",
+      setup_title: "Cérémonie <b>des prix</b>",
+      setup_lede: "Renseignez les gagnants, puis lancez le show. Tout est enregistré sur cet appareil, vous pouvez préparer à l'avance.",
+      f_title: "Titre de l'événement", cats_h: "Catégories spéciales", podium_h: "Podium",
+      add_cat: "+ Ajouter une catégorie", start: "Lancer la cérémonie →", empty_warn: "Ajoutez au moins un gagnant.",
+      cat_label_ph: "Catégorie (ex. Meilleur usage des outils Google)", team_ph: "Équipe gagnante",
+      tip: "Ordre d'affichage : catégories spéciales d'abord, puis 3e → 2e → 1re. Le jour J, appuyez sur Espace ou touchez pour révéler.",
+      hint: "Espace ou clic pour révéler · ← retour · F plein écran · Échap quitter",
+      and_winner: "et le gagnant est…", p1: "1re place", p2: "2e place", p3: "3e place",
+      end_h: "C'est terminé !", end_p: "Bravo à toutes les équipes. Place aux photos 📸", reset: "← Modifier les gagnants"
+    };
+    let lang = (navigator.language || 'en').toLowerCase().startsWith('fr') ? 'fr' : 'en';
+    const T = (k) => (lang === 'fr' ? FR : EN)[k] ?? EN[k] ?? k;
+    function applyLang() {
+      document.querySelectorAll('[data-t]').forEach(el => { const v = T(el.dataset.t); if (v != null) el.innerHTML = v; });
+      document.querySelectorAll('[data-t-ph]').forEach(el => { const v = T(el.dataset.tPh); if (v != null) el.placeholder = v; });
+      document.documentElement.lang = lang; $('lang').textContent = lang === 'fr' ? 'EN' : 'FR';
+      renderCats(); // category placeholders
+    }
+    $('lang').addEventListener('click', () => { lang = lang === 'fr' ? 'en' : 'fr'; applyLang(); });
+
+    // ---- data ----
+    const def = () => ({ title: 'Put AI to Work', cats: [{ label: '', team: '' }, { label: '', team: '' }], podium: { 1: '', 2: '', 3: '' } });
+    let data; try { data = JSON.parse(localStorage.getItem(LS)) || def(); } catch (e) { data = def(); }
+    if (!data.cats) data.cats = []; if (!data.podium) data.podium = { 1: '', 2: '', 3: '' };
+    const save = () => { try { localStorage.setItem(LS, JSON.stringify(data)); } catch (e) {} };
+
+    // ---- gate ----
+    const adminOK = () => { try { return localStorage.getItem('paw-admin') === '1'; } catch (e) { return false; } };
+    if (new URLSearchParams(location.search).get('admin') === ADMIN) { try { localStorage.setItem('paw-admin', '1'); } catch (e) {} }
+    function openSetup() { $('gate').classList.add('hide'); $('setup').classList.remove('hide'); fillSetup(); }
+    if (adminOK()) openSetup();
+    $('gateForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if ($('gatePw').value.trim() === ADMIN) { try { localStorage.setItem('paw-admin', '1'); } catch (x) {} openSetup(); }
+      else { const f = $('gateForm'); f.classList.add('shake'); $('gatePw').value = ''; setTimeout(() => f.classList.remove('shake'), 320); }
+    });
+
+    // ---- setup ----
+    function fillSetup() {
+      $('evtitle').value = data.title || '';
+      $('p1').value = data.podium[1] || ''; $('p2').value = data.podium[2] || ''; $('p3').value = data.podium[3] || '';
+      renderCats();
+    }
+    function renderCats() {
+      const wrap = $('cats'); if (!wrap) return; wrap.innerHTML = '';
+      data.cats.forEach((c, idx) => {
+        const row = document.createElement('div'); row.className = 'row';
+        const l = document.createElement('input'); l.value = c.label; l.placeholder = T('cat_label_ph');
+        const t = document.createElement('input'); t.value = c.team; t.placeholder = T('team_ph');
+        const x = document.createElement('button'); x.type = 'button'; x.className = 'x'; x.textContent = '×'; x.setAttribute('aria-label', 'Remove');
+        l.addEventListener('input', () => { data.cats[idx].label = l.value; save(); });
+        t.addEventListener('input', () => { data.cats[idx].team = t.value; save(); });
+        x.addEventListener('click', () => { data.cats.splice(idx, 1); save(); renderCats(); });
+        row.append(l, t, x); wrap.append(row);
+      });
+    }
+    $('addCat').addEventListener('click', () => { data.cats.push({ label: '', team: '' }); save(); renderCats(); });
+    $('evtitle').addEventListener('input', () => { data.title = $('evtitle').value; save(); });
+    [1, 2, 3].forEach(p => $('p' + p).addEventListener('input', () => { data.podium[p] = $('p' + p).value; save(); }));
+
+    // ---- build the running order ----
+    function steps() {
+      const s = [];
+      data.cats.forEach(c => { if (c.team.trim()) s.push({ emoji: '🏆', label: c.label.trim() || T('cats_h'), team: c.team.trim(), kind: 'cat' }); });
+      [{ p: 3, e: '🥉' }, { p: 2, e: '🥈' }, { p: 1, e: '🥇' }].forEach(o => {
+        if (data.podium[o.p].trim()) s.push({ emoji: o.e, label: T('p' + o.p), team: data.podium[o.p].trim(), kind: 'podium', place: o.p });
+      });
+      return s;
+    }
+
+    // ---- stage ----
+    let ST = [], i = 0, phase = 'intro';
+    const stage = $('stage'), scene = $('scene');
+    function startShow() {
+      ST = steps();
+      if (!ST.length) { $('warn').classList.remove('hide'); setTimeout(() => $('warn').classList.add('hide'), 2500); return; }
+      i = 0; phase = 'intro';
+      $('setup').classList.add('hide'); stage.classList.add('on');
+      try { if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen(); } catch (e) {}
+      render();
+    }
+    $('start').addEventListener('click', startShow);
+
+    function setPlaceClass() { stage.classList.remove('p1', 'p2', 'p3'); const a = ST[i]; if (a && a.place) stage.classList.add('p' + a.place); }
+    function render() {
+      setPlaceClass();
+      if (i >= ST.length) {
+        scene.innerHTML = `<div class="end cat"><div class="emoji">🎉</div><h2>${T('end_h')}</h2><p>${esc(data.title)} · ${T('end_p')}</p></div>`;
+        $('prog').textContent = ''; $('hint').textContent = T('reset'); return;
+      }
+      const a = ST[i];
+      $('prog').textContent = (i + 1) + ' / ' + ST.length;
+      $('hint').textContent = T('hint');
+      const winner = phase === 'revealed' ? `<div class="winner"><div class="team">${esc(a.team)}</div></div>` : '';
+      scene.innerHTML = `<div class="cat"><div class="emoji">${a.emoji}</div><h2 class="label">${esc(a.label)}</h2>${phase === 'intro' ? `<p class="sub">${T('and_winner')}</p>` : ''}</div>${winner}`;
+    }
+    async function reveal() {
+      phase = 'counting'; const cd = $('count'); cd.classList.remove('hide');
+      for (const n of ['3', '2', '1']) { cd.textContent = n; cd.classList.remove('pulse'); void cd.offsetWidth; cd.classList.add('pulse'); await sleep(820); }
+      cd.classList.add('hide'); phase = 'revealed'; render(); burst();
+    }
+    function next() {
+      if (!stage.classList.contains('on')) return;
+      if (i >= ST.length) { endShow(); return; }       // from the final slide → back to setup
+      if (phase === 'counting') return;
+      if (phase === 'intro') { reveal(); return; }
+      i++; phase = 'intro'; if (i >= ST.length) render(); else render();   // revealed → next intro (or end slide)
+    }
+    function prev() {
+      if (!stage.classList.contains('on') || phase === 'counting') return;
+      if (phase === 'revealed') { phase = 'intro'; render(); }
+      else if (i > 0) { i--; phase = 'revealed'; render(); }
+    }
+    function endShow() { stage.classList.remove('on', 'p1', 'p2', 'p3'); $('setup').classList.remove('hide'); try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {} }
+
+    stage.addEventListener('click', (e) => { if (e.target.id !== 'lang') next(); });
+    addEventListener('keydown', (e) => {
+      if (!stage.classList.contains('on')) return;
+      if (e.key === ' ' || e.key === 'ArrowRight' || e.key === 'Enter') { e.preventDefault(); next(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
+      else if (e.key === 'Escape') { endShow(); }
+      else if (e.key === 'f' || e.key === 'F') { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); } catch (x) {} }
+    });
+
+    function esc(s) { return String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+
+    // ---- confetti ----
+    function burst() {
+      const c = $('confetti'); c.classList.remove('hide'); const x = c.getContext('2d');
+      c.width = innerWidth; c.height = innerHeight;
+      const cols = ['#4285F4', '#EA4335', '#FBBC04', '#34A853', '#55c9ea', '#ffffff'];
+      const cx = innerWidth / 2, cy = innerHeight * 0.42;
+      const P = Array.from({ length: 160 }, () => ({ x: cx + (Math.random() - .5) * 120, y: cy, vx: (Math.random() - .5) * 16, vy: -Math.random() * 17 - 5, g: .42, s: 6 + Math.random() * 7, c: cols[Math.random() * cols.length | 0], r: Math.random() * 6, vr: (Math.random() - .5) * .5, a: 1 }));
+      let f = 0;
+      (function loop() {
+        x.clearRect(0, 0, c.width, c.height); let alive = false;
+        P.forEach(p => { p.vy += p.g; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.a -= .007;
+          if (p.a > 0 && p.y < c.height + 24) { alive = true; x.save(); x.globalAlpha = Math.max(0, p.a); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * .6); x.restore(); } });
+        f++; if (alive && f < 240) requestAnimationFrame(loop); else { x.clearRect(0, 0, c.width, c.height); c.classList.add('hide'); }
+      })();
+    }
+
+    applyLang();
+  })();
+  </script>
+</body>
+</html>

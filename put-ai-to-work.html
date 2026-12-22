@@ -102,6 +102,7 @@
     .admin-form { display: flex; gap: 8px; justify-content: center; margin-top: 10px; }
     .admin-form input { font: inherit; width: 110px; text-align: center; letter-spacing: .3em; border: 1.5px solid color-mix(in srgb, var(--line, #221d19) 30%, transparent); border-radius: 10px; padding: 8px; background: var(--surface, #fff); color: var(--ink, #221d19); }
     .shake { animation: paw-shake .32s; } @keyframes paw-shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+    .org-bar { position: fixed; right: 14px; bottom: 14px; z-index: 40; display: inline-flex; align-items: center; gap: 7px; font-weight: 800; font-size: .9rem; text-decoration: none; background: var(--navy, #2b3767); color: #fff; border: 2px solid var(--line, #221d19); border-radius: 999px; padding: 9px 15px; box-shadow: 4px 5px 0 rgba(43, 55, 103, .2); }
     .hide { display: none !important; }
     @media (prefers-reduced-motion: reduce) { .glass { transition: none; } }
   </style>
@@ -205,6 +206,8 @@
     </div>
   </main>
 
+  <a class="org-bar hide" id="orgBar" href="/hackathon-awards">🏆 <span data-t="awards_link">Awards ceremony</span></a>
+
   <!-- the steamed-glass lock -->
   <div class="glass" id="glass" role="dialog" aria-label="Locked until the hackathon starts">
     <div class="lock-card">
@@ -272,9 +275,11 @@
     adminBtn.addEventListener('click', () => { adminForm.classList.toggle('hide'); if (!adminForm.classList.contains('hide')) adminPw.focus(); });
     adminForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      if (adminPw.value.trim() === ADMIN) { try { localStorage.setItem('paw-admin', '1'); } catch (x) {} if (timer) clearInterval(timer); reveal(); }
+      if (adminPw.value.trim() === ADMIN) { try { localStorage.setItem('paw-admin', '1'); } catch (x) {} if (timer) clearInterval(timer); reveal(); showOrg(); }
       else { adminForm.classList.add('shake'); adminPw.value = ''; setTimeout(() => adminForm.classList.remove('shake'), 350); }
     });
+    function showOrg() { const b = document.getElementById('orgBar'); if (b && adminOK()) b.classList.remove('hide'); }
+    showOrg();
 
     // ---- FR / EN toggle ----
     const FR = {
@@ -305,7 +310,7 @@
       h_before: "Avant le <b>jour J</b>",
       p_before: "Les inscriptions sont ouvertes sur notre page d'événement GDG. Une fois inscrit, rejoignez le groupe WhatsApp du Tech Club, où vous pouvez former une équipe avant le jour J et où nous partageons toute information supplémentaire.",
       org: "Organisé par le Tech Club aivancity & GDG on Campus aivancity · Victoria Alajemba & Chris Tahan",
-      home: "← aivancity Tech Club", admin: "Aperçu organisateur",
+      home: "← aivancity Tech Club", admin: "Aperçu organisateur", awards_link: "Cérémonie des prix",
       locksub: "aivancity AI Hackathon · Samedi 30 janvier 2027",
       lockedtill: "Verrouillé jusqu'au sam. 30 janv., 9h00",
       u_days: "jours", u_hrs: "h", u_min: "min", u_sec: "s",
