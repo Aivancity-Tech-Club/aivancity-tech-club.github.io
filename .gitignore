@@ -30,3 +30,4 @@ node_modules/
 *.zip
 test.html
 *.log
+hackathon-day.local.json

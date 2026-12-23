@@ -1,605 +1,407 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Put AI to Work · aivancity AI Hackathon</title>
-  <meta name="description" content="Put AI to Work: a one-day AI hackathon at aivancity, Saturday 30 January 2027. Student teams build a working AI agent in a day. Organised by the Tech Club and GDG on Campus aivancity.">
+  <meta name="description" content="Put AI to Work: a one-day AI hackathon at aivancity, Saturday 30 January 2027. Student teams build a working AI agent in a day. Free Lovable and Google Cloud credits, and 29 Google learning paths for registered participants. Organised by the Tech Club and GDG on Campus aivancity.">
   <meta name="theme-color" content="#2b3767">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/favicon-48.png" sizes="48x48" type="image/png">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Figtree:wght@400;700;800&family=Google+Sans+Code:wght@400;700&family=Instrument+Serif:ital@1&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Figtree:wght@400;700;800&family=Google+Sans+Code:wght@400;700&family=Instrument+Serif:ital@1&display=swap"></noscript>
-  <link rel="stylesheet" href="assets/styles.css?v=20261222b">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&display=swap">
+  <script>document.documentElement.className='js'</script>
   <style>
-    /* ---- Put AI to Work: self-contained event page ---- */
-    .paw { --edge: var(--line, #221d19); --card: var(--surface, #fff); }
-    .paw-header { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg, #fbf6ee) 86%, transparent); backdrop-filter: blur(8px); border-bottom: var(--stroke, 2px) solid var(--edge); }
-    .paw-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; }
-    .paw-brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; color: var(--ink, #221d19); text-decoration: none; }
-    .paw-brand img { width: 30px; height: 30px; }
-    .paw-top-actions { display: inline-flex; gap: 8px; align-items: center; }
-    .paw-lang { font: inherit; font-weight: 700; cursor: pointer; border: var(--stroke, 2px) solid var(--edge); background: var(--card); color: var(--ink, #221d19); border-radius: 999px; min-height: 40px; padding: 0 14px; }
+/* The flyer's world: warm black, a dotted grid, white Google Sans, and the four GDG colours used one at a time. */
+:root{color-scheme:dark;--bg:#1c1c1c;--card:#282828;--up:#343434;--line:#444;--ink:#fff;--soft:#c9ccca;--y:#fbbc04;--b:#4285f4;--r:#ea4335;--g:#34a853;--k:#1c1c1c;
+--sans:"Google Sans","Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;--pad:clamp(18px,4vw,72px);--edge:max(var(--pad),calc((100vw - 1560px)/2 + var(--pad)))}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;color:var(--ink);font:400 17px/1.55 var(--sans);-webkit-font-smoothing:antialiased;background:var(--bg) radial-gradient(circle at 3px 3px,#292929 2.2px,transparent 2.7px) 0 0/44px 44px}
+h1,h2,h3,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}button{font:inherit;color:inherit;cursor:pointer}a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}
+b{font-weight:600}:focus-visible{outline:3px solid var(--y);outline-offset:3px;border-radius:8px}.panel:focus{outline:0}
+.skip{position:absolute;left:16px;top:-80px;z-index:50;background:#fff;color:var(--k);padding:10px 16px;border-radius:8px;font-weight:600}.skip:focus{top:12px}
+.top{position:sticky;top:0;z-index:20;background:var(--bg);display:flex;align-items:center;gap:20px;padding:14px var(--edge)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:500;text-decoration:none;font-size:1rem;white-space:nowrap}.brand img{width:38px;height:auto;display:block}
+.nav{margin:0 auto}.nav ul{display:flex;gap:2px}.nav a{display:block;padding:9px 16px;border-radius:99px;text-decoration:none;font-weight:500;color:var(--soft);white-space:nowrap}.nav a:hover{color:#fff;background:var(--card)}.nav a[aria-current]{background:#fff;color:var(--k)}
+.right{display:flex;align-items:center;gap:12px}.clock{font-weight:600;font-size:.95rem;line-height:1.25;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.clock small{display:block;font-weight:400;font-size:.84rem;color:var(--soft)}
+.lang{background:none;border:0;min-width:44px;min-height:44px;font-weight:500;border-radius:99px}.lang:hover{background:var(--card)}
+.cta{display:inline-flex;align-items:center;min-height:54px;padding:0 28px;border-radius:99px;background:var(--y);color:var(--k);font-weight:600;font-size:1.1rem;text-decoration:none;white-space:nowrap;transition:background .15s}.cta:hover{background:#ffd04a}.cta.sm{min-height:44px;padding:0 20px;font-size:1rem;background:none;border:1px solid #8a8d8b;color:#fff}.cta.sm:hover{background:var(--card)}
+main{flex:1;display:flex;flex-direction:column}
+.panel{scroll-margin-top:300px;flex:1;display:flex;flex-direction:column;padding:clamp(18px,4vh,48px) var(--pad) 0;width:100%;max-width:1560px;margin:0 auto}
+.sub{scroll-margin-top:600px}.js .panel:not(.on),.js .sub:not(.on){display:none}.no-js .needs-js{display:none!important}
+/* first screen */
+.hero{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:30px clamp(36px,5vw,96px);align-items:center}
+.poster{font-weight:700;font-size:clamp(3.6rem,min(8vw,17vh),9rem);line-height:1.04;letter-spacing:-.025em}
+mark{display:inline-block;background:var(--y);color:var(--k);border-radius:.17em;padding:0 .2em .07em;transform:rotate(-2.4deg);margin:.06em 0 0 -.06em}
+.lede{font-size:clamp(1.12rem,1.45vw,1.36rem);line-height:1.45;max-width:44ch;color:var(--soft);text-wrap:pretty}
+.name{font-weight:500;font-size:clamp(1.3rem,2.1vw,2rem);margin-top:22px;line-height:1.2}
+.when{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:16px;font-weight:500;font-size:clamp(1.15rem,1.6vw,1.5rem)}.pill{font-weight:700}
+.hero .lede{margin-top:18px}
+.plain-facts{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:16px;font-weight:500}.plain-facts li{display:flex;align-items:center;gap:10px}.plain-facts li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c,var(--r))}.plain-facts li:nth-child(2){--c:var(--g)}.plain-facts li:nth-child(3){--c:var(--b)}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:28px}.acts a:not(.cta){font-weight:500;padding:8px 0}
+.brackets{display:block;width:min(100%,344px);height:auto;margin:0 auto 20px;overflow:visible}.brackets g{transition:transform .5s cubic-bezier(.3,1.3,.5,1)}
+.busy .brackets .l{transform:translateX(-34px)}.busy .brackets .r{transform:translateX(34px)}
+.desk{min-width:0}.desk>p{text-align:center;font-weight:500;font-size:1.12rem}
+.jobs{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:12px}.jobs button,.chips button{border:1px solid #6b6b6b;background:var(--bg);border-radius:99px;min-height:44px;padding:0 17px;font-weight:500}.jobs button:hover,.chips button:hover{background:var(--up)}.jobs button[aria-pressed=true],.chips button[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--k)}
+.flow{margin-top:16px;border-radius:28px;background:#242424;border:1px solid var(--line);padding:22px 26px 24px;min-height:286px}
+.flow .in,.flow .out{width:fit-content;max-width:88%;border-radius:20px;padding:12px 18px}.flow .in{background:#363636;border-bottom-left-radius:5px}.flow .out{background:#2b3a52;border-bottom-right-radius:5px;margin-left:auto;transition:opacity .35s,transform .45s cubic-bezier(.2,1.2,.4,1)}
+.flow div span{display:block;font-size:.88rem;color:var(--soft)}.flow p{font-size:1.1rem;font-weight:500;line-height:1.35}
+#fSteps{margin:14px 6px;display:grid;gap:7px}#fSteps li{display:flex;align-items:center;gap:12px;font-size:1.04rem;transition:opacity .3s}
+#fSteps li::before{content:"";width:19px;height:19px;flex:none;border-radius:50%;background:#1e8e3e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 12.5l3.4 3.4L17 9'/%3E%3C/svg%3E")}
+#fSteps li.wait{opacity:.4}#fSteps li.wait::before,#fSteps li.go::before{background:none;border:2px solid #9aa0a6}#fSteps li.go::before{border-color:var(--b);border-right-color:transparent;animation:sp .7s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}.busy .flow .out{opacity:0;transform:translateY(12px)}
+/* shared */
+.big{font-weight:700;font-size:clamp(2.1rem,4.3vw,4rem);line-height:1.08;letter-spacing:-.022em;text-wrap:balance;max-width:20ch}
+#day .big{max-width:none}h3{font-weight:600;font-size:1.2rem;line-height:1.3}
+.headrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px 40px}
+.seg{display:flex;gap:4px;padding:5px;border-radius:99px;background:var(--card)}.seg button{border:0;background:none;border-radius:99px;min-height:44px;padding:0 20px;font-weight:500;color:var(--soft)}.seg button:hover{color:#fff}.seg button[aria-pressed=true]{background:#fff;color:var(--k)}
+#build .seg{align-self:flex-start;margin-top:22px}
+.sub,[data-vault]{flex:1;display:flex;flex-direction:column;min-width:0}.sub>p:first-child,.sub>[data-vault]>p:first-child:not(.opens){margin-top:clamp(18px,3vh,30px);max-width:76ch;font-size:1.14rem;color:var(--soft)}
+.nxt{align-self:flex-end;display:flex;align-items:baseline;gap:12px;text-decoration:none;margin-top:clamp(20px,4vh,40px);padding:10px 0}.nxt span{color:var(--soft)}.nxt b{font-size:1.24rem}.nxt b::after{content:" →";white-space:pre;display:inline-block;transition:transform .2s}.nxt:hover b::after{transform:translateX(6px)}
+.credit{padding:6px var(--pad) 18px;width:100%;max-width:1560px;margin:0 auto;font-size:.92rem;color:var(--soft);display:flex;gap:8px 24px;flex-wrap:wrap;justify-content:space-between}.credit a{color:#fff}
+.peek{position:absolute;top:18px;right:0;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid #555;background:var(--card);color:var(--soft);font-size:.92rem;font-weight:500}.peek:hover{color:#fff;background:var(--up)}[data-vault]{position:relative}
+/* what you get */
+.loot{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:clamp(20px,4vh,38px)}.loot li{border-radius:28px;padding:22px 28px 28px;min-height:clamp(0px,42vh,440px);display:flex;flex-direction:column;color:var(--k);background:var(--y)}.loot li:nth-child(2){background:#7fadf8}.loot li:nth-child(3){background:#6cc583}
+.loot .tag{font-weight:500}.loot .num{margin-top:clamp(4px,5vh,56px)}.num{display:block;font-weight:700;font-size:clamp(4.4rem,9.4vw,9.6rem);line-height:1.04;letter-spacing:-.04em;margin:4px 0 2px -.04em}.loot h3{font-size:1.44rem}.loot h3+p{margin-top:8px;max-width:38ch}
+.also{display:grid;grid-template-columns:repeat(5,1fr);gap:14px 28px;margin-top:26px;color:var(--soft)}.also b{color:#fff;display:block}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin-top:20px}.checks label{display:flex;gap:16px;height:100%;padding:16px 20px;border-radius:18px;background:var(--card);cursor:pointer;color:var(--soft);line-height:1.45}.checks li{min-width:0}.checks label:hover{background:var(--up)}.checks b,.checks a{color:#fff}
+.checks input{appearance:none;width:28px;height:28px;flex:none;margin:0;border:2px solid #a5a8a6;border-radius:9px;cursor:pointer}.checks input:checked{border-color:var(--g);background:var(--g) center/22px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231c1c1c' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.6 4.6L19 7.5'/%3E%3C/svg%3E")}
+.count{font-weight:600;font-variant-numeric:tabular-nums}#prepCount{margin-top:18px}
+/* courses */
+.how{max-width:56ch;color:var(--soft)}.how b,.how a{color:#fff}
+.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:clamp(20px,3.4vh,34px)}.picks li{background:var(--card);border-radius:24px;padding:22px 26px 24px}.who{display:flex;align-items:center;gap:10px;font-weight:500;color:var(--soft)}.who::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--y)}.picks li:nth-child(2) .who::before{background:var(--g)}.picks li:nth-child(3) .who::before{background:var(--b)}
+.picks h3{font-size:1.34rem;margin:8px 0 8px;text-wrap:balance}.picks p{color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:26px}.chips i{font-style:normal;margin-left:8px;opacity:.75}
+.paths{display:grid;grid-template-columns:repeat(3,1fr);gap:0 36px;margin-top:14px}.paths li{border-top:1px solid var(--line);padding:12px 0 14px}.paths a,.paths strong{font-weight:500;line-height:1.35;display:inline-block}.paths p{font-size:.95rem;color:var(--soft)}.small{color:var(--soft);margin-top:16px}
+/* the day */
+.where{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}.where li{background:var(--card);border-radius:20px;padding:16px 22px 18px;color:var(--soft)}.where b{display:block;color:#fff;font-size:1.1rem}.where a{color:#fff}
+.strip{margin-top:26px}.bar{display:flex;height:clamp(70px,12vh,112px);gap:5px}.bar button{border:0;min-width:0;padding:11px 0 0 14px;text-align:left;display:flex;align-items:flex-start;background:var(--up);border-radius:14px;font-weight:500;font-size:.95rem;overflow:hidden;white-space:nowrap;transition:transform .2s}
+.bar .build{background:var(--y);color:var(--k);font-size:1.3rem;font-weight:600}.bar .learn{background:#7fadf8;color:var(--k)}.bar .show{background:#6cc583;color:var(--k)}.bar button:hover,.bar button.sel{transform:translateY(-6px)}
+.hours{position:relative;height:28px;font-size:.92rem;line-height:32px;color:var(--soft);font-variant-numeric:tabular-nums}.hours span{position:absolute;transform:translateX(-50%)}.hours span:first-child{transform:none}.hours span:last-child{transform:translateX(-100%)}
+.day{columns:2;column-gap:56px;margin-top:12px}.day>li{break-inside:avoid;display:grid;grid-template-columns:64px 1fr auto;gap:0 12px;padding:10px 12px;border-top:1px solid var(--line)}.day time{font-weight:600;font-variant-numeric:tabular-nums}.day i{font-style:normal;color:var(--soft)}
+.cp{color:var(--soft);margin-top:4px}.cp time{color:var(--y);margin-right:4px}.cp b{color:#fff}.day>li.sel{background:var(--up);border-radius:12px}.day>li.now{background:var(--y);color:var(--k);border-radius:12px}.day>li.now i,.day>li.now .cp,.day>li.now .cp *{color:var(--k)}
+/* build and win */
+.locked{flex:1;display:grid;grid-template-columns:1.15fr 1fr;gap:30px 60px;align-items:center}.locked .brackets{margin:0 auto;width:min(100%,520px)}.locked>div{display:flex;flex-direction:column;align-items:flex-start}.locked .mean{order:9;margin-top:20px}.inside{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.inside li{background:var(--card);border-radius:99px;padding:8px 18px;font-weight:500}
+.opens{margin-top:clamp(20px,5vh,54px)}.opens span{display:block;font-weight:500;font-size:1.4rem;margin-bottom:12px}.opens strong{display:inline-block;background:var(--y);color:var(--k);font-weight:700;font-size:clamp(5rem,min(15vw,28vh),14rem);line-height:1;letter-spacing:-.03em;border-radius:.16em;padding:.02em .2em .06em;transform:rotate(-2.4deg);transform-origin:0 50%}
+.opens+.lede{margin-top:34px}.mean{margin-top:12px;font-weight:500}
+.cols{display:grid;grid-template-columns:1.25fr 1fr;gap:28px 64px;margin-top:clamp(18px,3vh,30px)}.cols h3{font-size:1.34rem;margin-bottom:10px}
+.steps{counter-reset:s}.steps li{counter-increment:s;display:grid;grid-template-columns:52px 1fr;padding:9px 0;color:var(--soft)}.steps b,.plain b,.times b{color:#fff}.steps li::before{content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--y);color:var(--k);display:grid;place-items:center;font-weight:600}.steps span{padding-top:4px}
+.plain li{border-top:1px solid var(--line);padding:12px 0;color:var(--soft)}.times li{padding:6px 0 18px;color:var(--soft)}.times time{display:block;font-weight:700;font-size:clamp(2.6rem,4.6vw,4.4rem);line-height:1.1;letter-spacing:-.03em;color:var(--y)}
+.verdict{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;margin-top:clamp(18px,3vh,30px);padding:18px 26px;border-radius:22px;background:var(--card)}.verdict b{font-size:1.6rem}.verdict p{flex-basis:100%;color:var(--soft)}.verdict.ok{background:#6cc583;color:var(--k)}.verdict.ok p{color:var(--k)}
+.link{align-self:flex-start;background:none;border:0;padding:12px 0;text-decoration:underline;text-underline-offset:4px;color:var(--soft)}
+.weights{display:flex;gap:8px;margin-top:26px;min-height:clamp(230px,38vh,400px)}.weights li{flex:var(--w) 1 0;min-width:0;background:var(--card);border-radius:22px;padding:18px 20px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}.weights li:first-child{background:var(--y);color:var(--k)}.weights b{font-weight:700;font-size:clamp(2rem,3.6vw,3.6rem);line-height:1;letter-spacing:-.03em}.weights p{color:var(--soft);margin-top:4px}.weights li:first-child p{color:var(--k)}.weights h3{font-size:1.1rem;overflow-wrap:anywhere}
+@media (prefers-reduced-motion:no-preference){.js .panel.on.moved,.js .sub.on.moved{animation:up .32s cubic-bezier(.2,.8,.3,1)}@keyframes up{from{transform:translateY(12px);opacity:0}}
+.poster mark{animation:tag .6s .25s cubic-bezier(.3,1.5,.5,1) both}@keyframes tag{from{transform:rotate(5deg) scale(.7);opacity:0}}}
+@media (max-width:1280px){.clock{display:none}.also{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:1060px){.hero{grid-template-columns:1fr}.brackets{width:224px}.paths{grid-template-columns:1fr 1fr}.brand span{display:none}}
+@media (max-width:880px){
+ .peek{position:static;order:-1;align-self:flex-end;margin-top:12px}
+ .locked{display:block}.locked .brackets{display:none}
+ body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}.top{padding:10px 18px;gap:8px}.right{margin-left:auto;gap:4px}.brand span{display:inline;font-size:.92rem}.cta.sm{padding:0 15px;font-size:.92rem}
+ .nav{position:fixed;z-index:30;left:0;right:0;bottom:0;background:#242424;border-top:1px solid var(--line);padding:7px 6px calc(7px + env(safe-area-inset-bottom))}.nav ul{justify-content:space-between;gap:0}.nav a{padding:11px 9px;font-size:.88rem}
+ .poster{font-size:19vw}.loot,.also,.checks,.picks,.paths,.cols,.where{grid-template-columns:1fr}.also{gap:12px}.num{font-size:27vw}
+ .jobs{justify-content:flex-start}.desk>p{text-align:left}.flow{padding:18px}.seg{width:100%}.seg button{flex:1;padding:4px 8px;font-size:.94rem;line-height:1.15}
+ .bar{gap:3px}.bar button span{display:none}.bar button{border-radius:8px}.hours span:nth-child(even){display:none}.day{columns:1}.day>li{grid-template-columns:54px 1fr auto;padding:11px 4px}
+ .weights{flex-direction:column}.weights li{flex:none;flex-direction:row;align-items:center;justify-content:flex-start}.weights b{width:86px;font-size:2.3rem}}
+@media (max-width:480px){.brand span{display:none}.nav a{padding:11px 7px;font-size:.84rem}}
+@media print{.js .panel,.js .sub{display:block!important}.top{position:static}}
 
-    main.paw { max-width: 920px; margin: 0 auto; padding: 0 20px 80px; }
-
-    .paw-hero { padding: 40px 0 8px; }
-    .paw-kicker { font-family: "Caveat", cursive; font-size: 1.5rem; color: var(--teal-ink, #17708c); margin: 0 0 6px; }
-    .paw-hero h1 { font-size: clamp(2.4rem, 7vw, 4.2rem); line-height: 1.02; margin: 0 0 6px; letter-spacing: -.01em; }
-    .paw-hero h1 b { font-style: italic; font-weight: 400; font-family: "Instrument Serif", serif; color: var(--teal-ink, #17708c); }
-    .paw-hero .sub { font-size: 1.2rem; font-weight: 700; margin: 0 0 20px; }
-    .paw-facts { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 0 0 22px; padding: 0; list-style: none; font-size: 1.02rem; }
-    .paw-facts li { display: inline-flex; align-items: center; gap: 8px; }
-    .paw-facts b { font-family: "Google Sans Code", monospace; }
-    .paw-cta-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-
-    .gdg-dots { display: inline-flex; gap: 6px; }
-    .gdg-dots i { width: 11px; height: 11px; border-radius: 999px; display: inline-block; }
-    .gdg-dots i:nth-child(1){ background:#4285F4;} .gdg-dots i:nth-child(2){ background:#EA4335;}
-    .gdg-dots i:nth-child(3){ background:#FBBC04;} .gdg-dots i:nth-child(4){ background:#34A853;}
-
-    .paw section.block { margin-top: 44px; }
-    .paw h2 { font-size: 1.7rem; margin: 0 0 12px; }
-    .paw h2 b { font-weight: 800; }
-    .paw p { line-height: 1.6; }
-    .paw .lead { font-size: 1.1rem; }
-
-    .task-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
-    .task-chips li { border: var(--stroke, 2px) solid var(--edge); border-radius: 999px; padding: 7px 14px; font-weight: 700; font-size: .95rem; background: var(--card); }
-
-    .paw-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 1rem; }
-    .paw-table th, .paw-table td { text-align: left; padding: 11px 12px; border-bottom: 1.5px solid color-mix(in srgb, var(--edge) 22%, transparent); vertical-align: top; }
-    .paw-table th { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--teal-ink, #17708c); }
-    .paw-table td.t { font-family: "Google Sans Code", monospace; font-weight: 700; white-space: nowrap; }
-    .paw-table td.d { font-family: "Google Sans Code", monospace; color: color-mix(in srgb, var(--ink,#221d19) 60%, transparent); white-space: nowrap; }
-    .paw-table tr.key td { background: color-mix(in srgb, var(--cyan, #55c9ea) 16%, transparent); }
-
-    .cards { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); margin-top: 8px; }
-    .card-b { border: var(--stroke, 2px) solid var(--edge); border-radius: 18px; padding: 16px 18px; background: var(--card); }
-    .card-b h3 { margin: 0 0 4px; font-size: 1.05rem; display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
-    .card-b .w { font-family: "Google Sans Code", monospace; color: var(--teal-ink, #17708c); font-weight: 700; }
-    .card-b p { margin: 0; font-size: .97rem; color: color-mix(in srgb, var(--ink,#221d19) 82%, transparent); }
-
-    .note { border-left: 4px solid var(--cyan, #55c9ea); background: color-mix(in srgb, var(--cyan, #55c9ea) 10%, transparent); border-radius: 0 14px 14px 0; padding: 14px 16px; margin-top: 14px; }
-    .note b { font-weight: 800; }
-
-    .paw-foot { margin-top: 56px; padding-top: 22px; border-top: var(--stroke, 2px) solid var(--edge); font-size: .95rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
-    .paw-foot a { color: var(--navy, #2b3767); }
-
-    /* ---- the steamed-glass lock ---- */
-    .glass { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 24px;
-      background: linear-gradient(135deg, rgba(232,244,255,.62), rgba(255,255,255,.52) 55%, rgba(236,248,246,.62));
-      -webkit-backdrop-filter: blur(17px) saturate(1.08) brightness(1.05);
-      backdrop-filter: blur(17px) saturate(1.08) brightness(1.05);
-      transition: opacity 1s ease, -webkit-backdrop-filter 1s ease, backdrop-filter 1s ease; }
-    .glass::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .55;
-      background-image:
-        radial-gradient(9px 9px at 18% 30%, rgba(255,255,255,.9), rgba(255,255,255,0) 60%),
-        radial-gradient(6px 6px at 32% 62%, rgba(255,255,255,.85), rgba(255,255,255,0) 60%),
-        radial-gradient(12px 12px at 70% 24%, rgba(255,255,255,.8), rgba(255,255,255,0) 60%),
-        radial-gradient(7px 7px at 82% 70%, rgba(255,255,255,.85), rgba(255,255,255,0) 60%),
-        radial-gradient(5px 5px at 54% 44%, rgba(255,255,255,.8), rgba(255,255,255,0) 60%),
-        radial-gradient(8px 8px at 46% 82%, rgba(255,255,255,.8), rgba(255,255,255,0) 60%); }
-    .glass.clear { opacity: 0; -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0); pointer-events: none; }
-    .lock-card { position: relative; width: min(520px, 100%); background: var(--surface, #fff); border: var(--stroke, 2px) solid var(--line, #221d19);
-      border-radius: 26px; padding: 30px 26px 26px; text-align: center; box-shadow: 10px 12px 0 rgba(43,55,103,.18); }
-    .lock-card .paw-kicker { font-size: 1.3rem; }
-    .lock-card h1 { font-size: clamp(2.2rem, 8vw, 3rem); margin: 2px 0 2px; }
-    .lock-card h1 b { font-style: italic; font-weight: 400; font-family: "Instrument Serif", serif; color: var(--teal-ink, #17708c); }
-    .lock-card .ls { font-weight: 700; margin: 0 0 18px; }
-    .lock-badge { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; background: var(--navy, #2b3767); color: #fff; border-radius: 999px; padding: 9px 16px; font-size: .98rem; }
-    .countdown { display: flex; justify-content: center; gap: 10px; margin: 20px 0 22px; }
-    .cd-unit { min-width: 66px; background: color-mix(in srgb, var(--cyan, #55c9ea) 16%, var(--surface, #fff)); border: 1.5px solid color-mix(in srgb, var(--line,#221d19) 30%, transparent); border-radius: 14px; padding: 10px 6px; }
-    .cd-unit b { display: block; font-family: "Google Sans Code", monospace; font-size: 1.9rem; line-height: 1; }
-    .cd-unit span { font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: color-mix(in srgb, var(--ink,#221d19) 60%, transparent); }
-    .lock-foot { font-size: .92rem; color: color-mix(in srgb, var(--ink,#221d19) 78%, transparent); margin: 16px 0 0; }
-    .lock-foot b { color: var(--ink, #221d19); }
-
-    .admin-wrap { margin-top: 12px; }
-    .admin-link { background: none; border: 0; color: color-mix(in srgb, var(--ink, #221d19) 55%, transparent); font: inherit; font-size: .82rem; text-decoration: underline; cursor: pointer; }
-    .admin-form { display: flex; gap: 8px; justify-content: center; margin-top: 10px; }
-    .admin-form input { font: inherit; width: 110px; text-align: center; letter-spacing: .3em; border: 1.5px solid color-mix(in srgb, var(--line, #221d19) 30%, transparent); border-radius: 10px; padding: 8px; background: var(--surface, #fff); color: var(--ink, #221d19); }
-    .shake { animation: paw-shake .32s; } @keyframes paw-shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
-    .org-bar { position: fixed; right: 14px; bottom: 14px; z-index: 40; display: inline-flex; align-items: center; gap: 7px; font-weight: 800; font-size: .9rem; text-decoration: none; background: var(--navy, #2b3767); color: #fff; border: 2px solid var(--line, #221d19); border-radius: 999px; padding: 9px 15px; box-shadow: 4px 5px 0 rgba(43, 55, 103, .2); }
-    .hide { display: none !important; }
-    @media (prefers-reduced-motion: reduce) { .glass { transition: none; } }
-
-    /* ---- get ready: open before the day (shown under the lock card while locked) ---- */
-    .glass { display: block; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; padding: 0; }
-    .lock-stage { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 24px; }
-    .prep-btn { margin-top: 12px; }
-    .glass .prep { width: min(920px, calc(100% - 32px)); margin: 0 auto 48px; background: var(--surface, #fff); border: var(--stroke, 2px) solid var(--line, #221d19); border-radius: 26px; padding: 8px 24px 28px; text-align: left; }
-    .glass .prep section.block:first-of-type { margin-top: 18px; }
-    .prep .prep-kicker { font-family: "Caveat", cursive; font-size: 1.5rem; color: var(--teal-ink, #17708c); margin: 26px 0 0; }
-    .glass .prep .prep-kicker { margin-top: 18px; }
-    .prep .prep-intro { margin: 2px 0 0; }
-    .prep section.block { margin-top: 44px; }
-    .prep h2 { font-size: 1.7rem; margin: 0 0 12px; }
-    .prep h2 b { font-weight: 800; }
-    .prep p, .prep li { line-height: 1.6; }
-    .prep h3 { font-size: 1.1rem; margin: 22px 0 6px; }
-    .prep a { color: var(--navy, #2b3767); }
-    @media (prefers-color-scheme: dark) { .prep a { color: #8ab4f8; } }
-
-    .paw-steps { margin: 8px 0 0; padding-left: 1.4em; }
-    .paw-steps li { margin: 0 0 10px; padding-left: 4px; }
-    .paw-steps li::marker { font-family: "Google Sans Code", monospace; font-weight: 700; color: var(--teal-ink, #17708c); }
-    .tips { margin: 6px 0 0; padding-left: 1.2em; }
-    .tips li { margin: 0 0 8px; }
-
-    .elig-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
-    .elig-list label { display: flex; gap: 12px; align-items: flex-start; border: 1.5px solid color-mix(in srgb, var(--line, #221d19) 28%, transparent); border-radius: 14px; padding: 12px 14px; cursor: pointer; background: var(--surface, #fff); }
-    .elig-list input { width: 22px; height: 22px; margin: 2px 0 0; flex: none; accent-color: var(--navy, #2b3767); cursor: pointer; }
-    .elig-list label:has(input:checked) { border-color: var(--navy, #2b3767); background: color-mix(in srgb, var(--cyan, #55c9ea) 12%, var(--surface, #fff)); }
-    .elig-list input:focus-visible { outline: 3px solid var(--cyan, #55c9ea); outline-offset: 2px; }
-    .elig-result { margin-top: 14px; border: var(--stroke, 2px) dashed color-mix(in srgb, var(--line, #221d19) 55%, transparent); border-radius: 16px; padding: 14px 16px; }
-    .elig-result .er-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
-    .elig-result .er-status { font-weight: 800; font-size: 1.25rem; margin: 0; }
-    .elig-result .er-count { font-family: "Google Sans Code", monospace; font-size: .92rem; }
-    .elig-result .er-missing { margin: 6px 0 0; font-size: .97rem; }
-    .elig-result.ok { border-style: solid; border-color: var(--navy, #2b3767); background: var(--navy, #2b3767); color: #fff; }
-    .elig-reset { background: none; border: 0; padding: 0; margin-top: 10px; font: inherit; font-size: .9rem; text-decoration: underline; cursor: pointer; color: color-mix(in srgb, var(--ink, #221d19) 70%, transparent); }
-
-    .judge-mini { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-    .judge-mini li { border: 1.5px solid color-mix(in srgb, var(--line, #221d19) 30%, transparent); border-radius: 999px; padding: 6px 12px; font-size: .95rem; }
-    .judge-mini b { font-family: "Google Sans Code", monospace; color: var(--teal-ink, #17708c); }
-    @media (prefers-color-scheme: dark) { .judge-mini b, .paw-steps li::marker { color: var(--cyan, #55c9ea); } }
-    @media (max-width: 520px) { .glass .prep { padding: 4px 16px 22px; } .lock-stage { padding: 16px 12px; } }
-    @media (prefers-color-scheme: dark) {
-      .elig-list input { accent-color: var(--cyan, #55c9ea); }
-      .elig-list label:has(input:checked) { border-color: var(--cyan, #55c9ea); }
-    }
-  </style>
+.crew{margin-top:clamp(20px,3vw,44px)}.crew canvas{display:block;width:100%;height:clamp(230px,25vw,360px);touch-action:manipulation}.crewbar{display:flex;gap:10px 28px;justify-content:space-between;align-items:center;width:100%;max-width:1560px;margin:0 auto;padding:18px var(--pad) 6px;color:var(--soft)}.crewbar p{margin:0;max-width:90ch}.crewbar b{color:var(--ink)}.crewbar button{flex:none;background:none;border:1px solid #6b6b6b;color:var(--ink);font:inherit;font-weight:600;border-radius:99px;min-height:44px;padding:8px 18px;cursor:pointer}.crewbar button:hover{background:var(--up)}
+@media print{.crew{display:none}}
+</style>
 </head>
-<body class="paw">
-  <a class="skip" href="#brief">Skip to content</a>
+<body>
+<a class="skip" href="#main" data-t="skip">Skip to content</a>
+<header class="top"><a class="brand" href="/" aria-label="aivancity Tech Club"><img src="assets/gdg-mark.svg" alt=""><span>GDG on Campus &amp; Tech Club aivancity</span></a>
+<nav class="nav" aria-label="Hackathon"><ul><li><a href="#start" data-nav="start" data-t="n_start">Start</a></li><li><a href="#get" data-nav="get" data-t="n_get">You get</a></li><li><a href="#courses" data-nav="courses" data-t="n_courses">Courses</a></li><li><a href="#day" data-nav="day" data-t="n_day">The day</a></li><li><a href="#build" data-nav="build" data-t="n_build">Build</a></li><li><a href="#win" data-nav="win" data-t="n_win">Win</a></li></ul></nav>
+<div class="right"><p class="clock" id="clock"></p><button type="button" class="lang needs-js" id="lang" aria-label="Afficher en français">FR</button><a class="cta sm" href="https://gdg.community.dev/events/details/google-gdg-on-campus-aivancity-villejuif-france-presents-put-ai-to-work-aivancity-ai-hackathon/" target="_blank" rel="noopener" data-t="register">Register on GDG ↗</a></div></header>
+<main id="main">
 
-  <header class="paw-header">
-    <div class="wrap">
-      <a class="paw-brand" href="/"><img src="assets/tech-club-logo.svg" alt=""> <span>aivancity Tech Club</span></a>
-      <div class="paw-top-actions">
-        <button type="button" class="paw-lang" id="lang" aria-label="Afficher en français">FR</button>
-      </div>
-    </div>
-  </header>
+<section class="panel" id="start" tabindex="-1">
+  <div class="hero"><div>
+  <h1 class="poster" data-t="ttl">Put AI to<br><mark>Work</mark></h1>
+  <p class="name">aivancity AI Hackathon</p>
+  <p class="when" data-t="facts"><span class="pill">Sat 30 January</span> 9:00 to 19:00</p>
+  <p class="lede" data-t="st_p">In one day, your team builds an AI agent that does a real job for a business, from start to end. Free, with meals and snacks all day.</p>
+  <ul class="plain-facts"><li data-t="pf1">Teams of 3 or 4</li><li data-t="pf2">On your own? Find a team at the start</li><li data-t="pf3">aivancity, Villejuif</li></ul>
+  <div class="acts"><a class="cta" href="https://gdg.community.dev/events/details/google-gdg-on-campus-aivancity-villejuif-france-presents-put-ai-to-work-aivancity-ai-hackathon/" target="_blank" rel="noopener" data-t="register">Register on GDG ↗</a><a href="#get/ready" data-t="already">Already registered? Get ready</a></div></div>
+  <div class="desk needs-js" id="desk"><svg class="brackets" viewBox="205 150 670 232" aria-hidden="true"><g stroke-width="59" stroke-linecap="round" fill="none"><g class="l"><path stroke="#ea4335" d="M362 190 265 256"/><path stroke="#4285f4" d="M264 270l101 73"/></g><g class="r"><path stroke="#f9ab00" d="M718 343l97-70"/><path stroke="#34a853" d="M715 190l100 72"/></g></g><clipPath id="nj"><circle cx="540" cy="265" r="98"/></clipPath><image href="assets/tech-club-logo.svg" x="436" y="161" width="208" height="208" clip-path="url(#nj)"/><circle cx="540" cy="265" r="99" fill="none" stroke="#e8eaed" stroke-width="6"/></svg>
+  <p data-t="dk">Pick a job. Watch an agent do it.</p><div class="jobs" role="group"><button type="button" data-job="0" aria-pressed="true" data-t="chip1">Answer customer emails</button><button type="button" data-job="1" aria-pressed="false" data-t="chip2">Book appointments</button><button type="button" data-job="2" aria-pressed="false" data-t="chip3">Chase invoices</button><button type="button" data-job="3" aria-pressed="false" data-t="chip4">Sort CVs</button><button type="button" data-job="4" aria-pressed="false" data-t="chip5">Answer questions</button></div>
+  <div class="flow" id="flow" aria-live="polite"><div class="in"><span data-t="dk_in">What comes in</span><p id="fIn"></p></div><ol id="fSteps"></ol><div class="out"><span data-t="dk_out">Job done</span><p id="fOut"></p></div></div></div></div>
+  <a class="nxt" href="#get"><span data-t="nxt">Next</span><b data-t="nx_get">What you get</b></a>
+</section>
 
-  <main class="paw" id="brief">
-    <section class="paw-hero">
-      <p class="paw-kicker" data-t="kicker">GDG on Campus aivancity × Tech Club</p>
-      <h1 data-t="title">Put AI <b>to Work</b></h1>
-      <p class="sub" data-t="sub">A one-day AI hackathon. From a blank screen to a working AI agent, in a day.</p>
-      <ul class="paw-facts">
-        <li>📅 <b data-t="f_date">Sat 30 Jan 2027</b></li>
-        <li>🕘 <b>9:00 – 19:00</b></li>
-        <li>📍 <span data-t="f_loc">aivancity, Villejuif</span></li>
-        <li>👥 <span data-t="f_team">Teams of 3–4</span></li>
-      </ul>
-      <div class="paw-cta-row">
-        <a class="btn btn-primary" href="https://gdg.community.dev/events/details/google-gdg-on-campus-aivancity-villejuif-france-presents-put-ai-to-work-aivancity-ai-hackathon/" target="_blank" rel="noopener" data-t="register">Register on GDG ↗</a>
-        <span class="gdg-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-      </div>
-    </section>
+<section class="panel" id="get" tabindex="-1">
+  <div class="headrow"><h2 class="big" data-t="g_h">Yours when you register</h2><div class="seg needs-js" role="group"><button type="button" data-sub="get/offer" aria-pressed="true" data-t="sg_offer">What you get</button><button type="button" data-sub="get/ready" aria-pressed="false" data-t="sg_ready">After you register</button></div></div>
+  <div class="sub" id="get/offer"><ol class="loot">
+   <li><p class="tag" data-t="ph1">When you register</p><strong class="num">29</strong><h3 data-t="l1">Google learning paths</h3><p data-t="l1d">AI agents, Gemini, cloud, data and security, free until 30 July 2027. We invite you by email. <a href="#courses">See all 29</a></p></li>
+   <li><p class="tag" data-t="ph2">On the day</p><strong class="num">100</strong><h3 data-t="l3">Lovable credits each</h3><p data-t="l3d">Describe your app and Lovable builds it with you. You get the code in the room.</p></li>
+   <li><p class="tag" data-t="ph2b">On the day</p><strong class="num">$5</strong><h3 data-t="l4">of Google Cloud each</h3><p data-t="l4d">It runs Gemini inside your agent, with no bank card. Bring your phone to claim it.</p></li></ol>
+   <ul class="also"><li data-t="al0"><b>Meals and snacks</b> all day, on us.</li><li data-t="al1"><b>A workshop</b> before you build. Mentors are announced in January.</li><li data-t="al2"><b>A place to find a team:</b> the Tech Club WhatsApp group, or at the start of the day.</li><li data-t="al3"><b>A project that stays online</b> on its lovable.app link, with the free plan.</li><li data-t="al4"><b>Prizes,</b> announced before the event.</li></ul></div>
+  <div class="sub" id="get/ready"><p class="lede" data-t="rd">Eight things to do before 30 January. Your ticks stay on this device.</p><ul class="checks" id="prepList"><li><label><input type="checkbox" value="p1"><span data-t="p1"><b>Register on <a href="https://gdg.community.dev/events/details/google-gdg-on-campus-aivancity-villejuif-france-presents-put-ai-to-work-aivancity-ai-hackathon/" target="_blank" rel="noopener">GDG</a>.</b> Keep your ticket QR code for check-in.</span></label></li><li><label><input type="checkbox" value="p2"><span data-t="p2"><b><a href="https://www.skills.google/users/sign_up" target="_blank" rel="noopener">Create a free Google Skills account</a></b> with the email you used on GDG, so we can invite you.</span></label></li><li><label><input type="checkbox" value="p3"><span data-t="p3"><b>Accept our invite.</b> The email is called "Your invitation to join DevEcosystem Communities". Check your spam too.</span></label></li><li><label><input type="checkbox" value="p4"><span data-t="p4"><b>Make a free account on <a href="https://lovable.dev" target="_blank" rel="noopener">lovable.dev</a>.</b> You add your credits on the day.</span></label></li><li><label><input type="checkbox" value="p5"><span data-t="p5"><b>Find your team of 3 or 4.</b> Use the Tech Club WhatsApp group, or find one at the start of the day.</span></label></li><li><label><input type="checkbox" value="p6"><span data-t="p6"><b>One teammate does the Gemini warm-up lab.</b> It takes 1 h 30. <a href="#courses">See the courses</a></span></label></li><li><label><input type="checkbox" value="p7"><span data-t="p7"><b>Pack your bag.</b> Laptop, charger and your phone for the credits. An extension lead helps.</span></label></li><li><label><input type="checkbox" value="p8"><span data-t="p8"><b>Know the way.</b> <a href="#day">Address and timetable</a></span></label></li></ul><p class="count" id="prepCount"></p></div>
+  <a class="nxt" href="#courses"><span data-t="nxt">Next</span><b data-t="nx_courses">Free courses</b></a>
+</section>
 
-    <section class="block">
-      <h2 data-t="h_about">The <b>idea</b></h2>
-      <p class="lead" data-t="p_about">Teams build an AI agent that finishes a real task from start to end for a business or an organisation. You pick from a short list of task briefs, or a partner company brings a real problem of its own. Every team must have at least one aivancity student or alum, and every project must use both sponsor tools: Lovable to build it and Google Cloud (Gemini) for the AI. Other AI tools are allowed too.</p>
-      <ul class="task-chips" aria-label="Example task briefs">
-        <li data-t="chip1">Answer customer emails</li>
-        <li data-t="chip2">Book appointments</li>
-        <li data-t="chip3">Chase invoices</li>
-        <li data-t="chip4">Sort CVs</li>
-        <li data-t="chip5">Answer questions</li>
-      </ul>
-    </section>
+<section class="panel" id="courses" tabindex="-1">
+  <div class="headrow"><h2 class="big" data-t="c_h">29 paths. Start with one.</h2><p class="how" data-t="c_how"><b>To get access:</b> register on GDG, <a href="https://www.skills.google/users/sign_up" target="_blank" rel="noopener">create a free Google Skills account</a> with the same email, then accept our invite. Wait for the invite before you start, or Google may charge you.</p></div>
+  <ul class="picks"><li><span class="who" data-t="pk1w">One teammate who codes</span><h3 lang="en">Develop with Gemini 3</h3><p data-t="pk1d">1 h 30, basic Python. You call Gemini from code, which your project needs. It's in the DevFest 26 path, and you can't pause it.</p></li><li><span class="who" data-t="pk2w">Anyone, no code needed</span><h3 lang="en">Introduction to Agents and Google’s Agent Ecosystem</h3><p data-t="pk2d">5 courses. What an agent is, where companies use them, and your first Gemini app. You earn a skill badge.</p></li><li><span class="who" data-t="pk3w">To go further</span><h3 lang="en">Build and Modernize Applications With Generative AI</h3><p data-t="pk3d">7 courses, including one on vibe coding and MCP and one on putting an AI app online with Cloud Run.</p></li></ul>
+  <div class="chips needs-js" id="chips" role="group" aria-label="Topics"></div>
+  <ul class="paths" id="paths" lang="en"></ul>
+  <p class="small" data-t="c_n">The courses are in English. Certification exam fees aren't included.</p>
+  <a class="nxt" href="#day"><span data-t="nxt">Next</span><b data-t="nx_day">The day</b></a>
+</section>
 
-    <section class="block">
-      <h2 data-t="h_day">The <b>day</b></h2>
-      <table class="paw-table">
-        <thead><tr><th data-t="th_time">Time</th><th data-t="th_act">What happens</th><th data-t="th_dur">Length</th></tr></thead>
-        <tbody>
-          <tr><td class="t">9:00</td><td data-t="a1">Doors open and check-in</td><td class="d">1h</td></tr>
-          <tr><td class="t">10:00</td><td data-t="a2">Opening: welcome, rules, theme, tools, how judging works</td><td class="d">20 min</td></tr>
-          <tr class="key"><td class="t">10:20</td><td data-t="a3">Credits setup: everyone redeems Lovable and Google Cloud credits and checks access</td><td class="d">20 min</td></tr>
-          <tr><td class="t">10:40</td><td data-t="a4">Workshop</td><td class="d">45 min</td></tr>
-          <tr><td class="t">11:25</td><td data-t="a5">Building, phase 1</td><td class="d">1h 45</td></tr>
-          <tr><td class="t">13:10</td><td data-t="a6">Lunch &amp; networking</td><td class="d">1h</td></tr>
-          <tr><td class="t">14:10</td><td data-t="a7">Building, phase 2</td><td class="d">2h 35</td></tr>
-          <tr><td class="t">16:45</td><td data-t="a8">Building freeze. Teams get ready to demo</td><td class="d">30 min</td></tr>
-          <tr><td class="t">17:15</td><td data-t="a9">Demos to the judges</td><td class="d">1h 10</td></tr>
-          <tr><td class="t">18:25</td><td data-t="a10">Judges vote</td><td class="d">15 min</td></tr>
-          <tr><td class="t">18:40</td><td data-t="a11">Winners, prizes, photos</td><td class="d">20 min</td></tr>
-          <tr><td class="t">19:00</td><td data-t="a12">Event ends</td><td class="d"></td></tr>
-        </tbody>
-      </table>
-    </section>
+<section class="panel" id="day" tabindex="-1">
+  <h2 class="big" data-t="d_h">Ten hours. Five of them to build.</h2>
+  <ul class="where"><li data-t="wh1"><b>Where</b> <a href="https://www.google.com/maps/search/?api=1&amp;query=aivancity+151+Boulevard+Maxime+Gorki+94800+Villejuif" target="_blank" rel="noopener">151 Boulevard Maxime Gorki, 94800 Villejuif</a></li><li data-t="wh2"><b>Bring</b> Your ticket QR code, laptop, charger and phone</li><li data-t="wh3"><b>Food</b> Lunch and snacks are free</li></ul>
+  <div class="strip needs-js"><div class="bar" id="bar"><button type="button" class="" style="flex:60 1 0" data-i="0"></button><button type="button" class="" style="flex:20 1 0" data-i="1"></button><button type="button" class="learn" style="flex:20 1 0" data-i="2"></button><button type="button" class="learn" style="flex:20 1 0" data-i="3"></button><button type="button" class="build" style="flex:130 1 0" data-i="4"><span data-t="bl_a5">Build</span></button><button type="button" class="" style="flex:40 1 0" data-i="5"><span data-t="bl_a6">Lunch</span></button><button type="button" class="build" style="flex:175 1 0" data-i="6"><span data-t="bl_a7">Build again</span></button><button type="button" class="" style="flex:30 1 0" data-i="7"></button><button type="button" class="show" style="flex:70 1 0" data-i="8"><span data-t="bl_a9">Demos</span></button><button type="button" class="" style="flex:15 1 0" data-i="9"></button><button type="button" class="show" style="flex:20 1 0" data-i="10"></button></div><div class="hours" aria-hidden="true"><span style="left:0%">9h</span><span style="left:10%">10h</span><span style="left:20%">11h</span><span style="left:30%">12h</span><span style="left:40%">13h</span><span style="left:50%">14h</span><span style="left:60%">15h</span><span style="left:70%">16h</span><span style="left:80%">17h</span><span style="left:90%">18h</span><span style="left:100%">19h</span></div></div>
+  <ol class="day" id="dayList"><li data-i="0"><time>9:00</time><div><span data-t="a1">Doors open and check-in</span></div><i>1h</i></li><li data-i="1"><time>10:00</time><div><span data-t="a2">Opening: welcome, rules, theme, tools, how judging works</span></div><i>20 min</i></li><li data-i="2"><time>10:20</time><div><span data-t="a3">Credits setup: everyone redeems Lovable and Google Cloud credits and checks access</span></div><i>20 min</i></li><li data-i="3"><time>10:40</time><div><span data-t="a4">Workshop</span></div><i>20 min</i></li><li data-i="4"><time>11:00</time><div><span data-t="a5">Building, phase 1</span></div><i>2h 10</i></li><li data-i="5"><time>13:10</time><div><span data-t="a6">Lunch &amp; networking</span></div><i>40 min</i></li><li data-i="6"><time>13:50</time><div><span data-t="a7">Building, phase 2</span> <div class="cp"><time>15:45</time> <span data-t="s8"><b>Checkpoint.</b> Stop adding new features. Make what you have work.</span></div><div class="cp"><time>16:30</time> <span data-t="s9"><b>Checkpoint.</b> Publish your final version. Test the live link on another device.</span></div></div><i>2h 55</i></li><li data-i="7"><time>16:45</time><div><span data-t="a8">Building freeze. Teams get ready to demo</span></div><i>30 min</i></li><li data-i="8"><time>17:15</time><div><span data-t="a9">Demos to the judges</span></div><i>1h 10</i></li><li data-i="9"><time>18:25</time><div><span data-t="a10">Judges vote</span></div><i>15 min</i></li><li data-i="10"><time>18:40</time><div><span data-t="a11">Winners, prizes, photos</span></div><i>20 min</i></li><li><time>19:00</time><div><span data-t="a12">Event ends</span></div><i></i></li></ol>
+  <a class="nxt" href="#build"><span data-t="nxt">Next</span><b data-t="nx_build">Build</b></a>
+</section>
 
-    <section class="block">
-      <h2 data-t="h_judge">How you're <b>judged</b></h2>
-      <p data-t="p_judge">Every team that has finished demos its product: 3 minutes, then 2 minutes of questions. The judges vote and the winners are announced on stage. Judges and mentors are announced in January.</p>
-      <div class="cards">
-        <div class="card-b"><h3><span data-t="j1">Technical execution</span> <span class="w">30%</span></h3><p data-t="j1d">Does it work? Bonus if it is deployed live.</p></div>
-        <div class="card-b"><h3><span data-t="j2">Innovation &amp; creativity</span> <span class="w">20%</span></h3><p data-t="j2d">Is the idea original?</p></div>
-        <div class="card-b"><h3><span data-t="j3">Use of the tools</span> <span class="w">20%</span></h3><p data-t="j3d">Good use of the tools provided.</p></div>
-        <div class="card-b"><h3><span data-t="j4">Presentation</span> <span class="w">20%</span></h3><p data-t="j4d">Clear pitch and demo.</p></div>
-        <div class="card-b"><h3><span data-t="j5">User impact</span> <span class="w">10%</span></h3><p data-t="j5d">Would someone really use it?</p></div>
-      </div>
-    </section>
+<section class="panel" id="build" tabindex="-1">
+  <h2 class="big" data-t="b_h">Lovable builds it. Gemini thinks.</h2>
+  <div data-vault="build"><div class="locked"><div><p class="opens"><span data-t="v_o">Opens on 30 January at</span><strong>9:00</strong></p><p class="lede" data-t="v_p">The guide opens here when the hackathon starts, at the same time for every team.</p><p class="mean"><a href="#get/ready" data-t="v_a">Get ready while you wait</a></p><ul class="inside"><li data-t="in1">Lovable, step by step</li><li data-t="in2">Gemini with your Google credit</li><li data-t="in3">When to stop building</li></ul></div><svg class="brackets" viewBox="205 150 670 232" aria-hidden="true"><g stroke-width="59" stroke-linecap="round" fill="none"><g class="l"><path stroke="#ea4335" d="M362 190 265 256"/><path stroke="#4285f4" d="M264 270l101 73"/></g><g class="r"><path stroke="#f9ab00" d="M718 343l97-70"/><path stroke="#34a853" d="M715 190l100 72"/></g></g><clipPath id="nj2"><circle cx="540" cy="265" r="98"/></clipPath><image href="assets/tech-club-logo.svg" x="436" y="161" width="208" height="208" clip-path="url(#nj2)"/><circle cx="540" cy="265" r="99" fill="none" stroke="#e8eaed" stroke-width="6"/></svg></div></div>
+  <a class="nxt" href="#win"><span data-t="nxt">Next</span><b data-t="nx_win">Win</b></a>
+</section>
 
-    <section class="block">
-      <h2 data-t="h_prizes">Prizes</h2>
-      <p data-t="p_prizes">Prize details are announced before the event.</p>
-    </section>
-
-    <section class="block">
-      <h2 data-t="h_credits">Your Google Cloud <b>credit</b></h2>
-      <p data-t="p_credits">Google is backing the event with Google Cloud credits, one per participant. You get your claim link at check-in and at the Credits setup slot at 10:20, so you can use Google tools while you build. The claim window is open during the event only.</p>
-      <div class="note"><b data-t="elig_t">To be eligible to win:</b> <span data-t="elig">you must register on GDG and check in on the day. If you did not register and did not check in, your team can't win. Check-in is how we know you took part.</span></div>
-    </section>
-
-    <!-- get ready: open before the day. While the page is locked, this block is moved under the lock card. -->
-    <div class="prep" id="prep">
-      <p class="prep-kicker" data-t="prep_k">Get ready</p>
-      <p class="prep-intro" data-t="prep_i">You can read this part now. It shows how to check your project counts, how to set up Lovable, when to stop building and how to demo.</p>
-
-      <section class="block" aria-labelledby="h-elig">
-        <h2 id="h-elig" data-t="h_elig">Is my project <b>eligible?</b></h2>
-        <p data-t="p_elig">Tick every line that is true for your team. When all of them are ticked, your project is eligible.</p>
-        <ul class="elig-list" id="eligList">
-          <li><label><input type="checkbox" value="e1"> <span data-t="e1">I registered on the <a href="https://gdg.community.dev/events/details/google-gdg-on-campus-aivancity-villejuif-france-presents-put-ai-to-work-aivancity-ai-hackathon/" target="_blank" rel="noopener">GDG event page</a> and I'll check in on the day with my ticket QR code.</span></label></li>
-          <li><label><input type="checkbox" value="e2"> <span data-t="e2">My team has 3 or 4 people.</span></label></li>
-          <li><label><input type="checkbox" value="e3"> <span data-t="e3">At least one person in my team is an aivancity student or alum.</span></label></li>
-          <li><label><input type="checkbox" value="e4"> <span data-t="e4">Our project is an AI agent that does a real job for a business or organisation, from start to end.</span></label></li>
-          <li><label><input type="checkbox" value="e5"> <span data-t="e5">We build our project in Lovable.</span></label></li>
-          <li><label><input type="checkbox" value="e8"> <span data-t="e8">Our agent uses Google Cloud (Gemini) for its AI.</span></label></li>
-          <li><label><input type="checkbox" value="e6"> <span data-t="e6">We have a live link to our project to show at the demo.</span></label></li>
-          <li><label><input type="checkbox" value="e7"> <span data-t="e7">We're ready to demo at 5:15 PM: 3 minutes of demo + 2 minutes of questions.</span></label></li>
-        </ul>
-        <div class="elig-result" id="eligResult" aria-live="polite">
-          <div class="er-head"><p class="er-status" id="eligStatus">Not eligible yet</p><span class="er-count" id="eligCount">0 / 8</span></div>
-          <p class="er-missing" id="eligMissing"></p>
-        </div>
-        <button type="button" class="elig-reset" id="eligReset" data-t="elig_reset">Untick all</button>
-      </section>
-
-      <section class="block" aria-labelledby="h-lov">
-        <h2 id="h-lov" data-t="h_lov">Building with <b>Lovable</b></h2>
-        <p data-t="p_lov">Supported by Lovable: every participant gets 100 free Lovable credits. Lovable is the event's only vibe-coding sponsor. You can still use other coding tools if you prefer.</p>
-        <ol class="paw-steps">
-          <li data-t="ls1"><b>Before the day:</b> make a free account at <a href="https://lovable.dev" target="_blank" rel="noopener">lovable.dev</a>.</li>
-          <li data-t="ls2"><b>At 10:20, Credits setup:</b> we give out the event code in the room. It is never posted online. Go to Settings, then Plans &amp; Credits. Pick Pro Plan 1 (monthly). Check that the checkout currency is the one we tell you in the room, then enter the code.</li>
-          <li data-t="ls3"><b>Already paying for Lovable?</b> Make a new workspace first, then redeem the code there.</li>
-          <li data-t="ls4"><b>Work as a team:</b> one teammate creates the project and invites the others as collaborators by email. Everyone can prompt. Prompts wait in a queue and run in order.</li>
-          <li data-t="ls5"><b>Publish:</b> click Publish, choose a URL name, fix anything the security check flags, then publish.</li>
-          <li data-t="ls6"><b>Republish after every real change.</b> The preview and the published link are not the same thing. Your published link is what you show at the demo.</li>
-          <li data-t="ls7"><b>Stuck?</b> Ask Lovable itself, or grab a mentor.</li>
-        </ol>
-        <h3 data-t="h_ltips">Quick tips</h3>
-        <ul class="tips">
-          <li data-t="lt1"><b>Plan first, build second.</b> Lovable has a Plan mode, which thinks it through and changes nothing, and a Build mode, which makes the change.</li>
-          <li data-t="lt2"><b>Saving data, accounts or server steps?</b> Ask Lovable to "enable Lovable Cloud". It adds a database, accounts and server functions inside your project.</li>
-          <li data-t="lt3"><b>Going in circles after many prompts?</b> Write down the exact error. Ask Lovable to explain the cause before it changes anything. If the last version worked, restore it from the project history and try one smaller change.</li>
-          <li data-t="lt4"><b>Before the freeze, test it like a stranger.</b> Open your published link in a private window. Try each form empty, then with real values. Refresh to check your data stays. Open it on your phone.</li>
-          <li data-t="lt5"><b>After the event:</b> projects on the default lovable.app link stay live on the free plan.</li>
-        </ul>
-        <div class="note" data-t="lov_brain">Building your agent's brain with Google ADK or other APIs is fine. For Gemini, see the next part.</div>
-      </section>
-
-      <section class="block" aria-labelledby="h-gem">
-        <h2 id="h-gem" data-t="h_gem">Using <b>Gemini</b> with your Google credit</h2>
-        <p data-t="p_gem">Every project uses Gemini on Google Cloud for its AI. Your $5 Google Cloud credit pays for it, so you don't need a bank card.</p>
-        <ol class="paw-steps">
-          <li data-t="gs1"><b>Bring your phone.</b> Claiming the credit asks you to scan a QR code.</li>
-          <li data-t="gs2"><b>At 10:20, claim your credit</b> with the link we give in the room. It is never posted online, so don't share it. Use a personal Gmail account. If you don't have a Google Developer profile yet, it asks you to make one. The credit shows up in the Google Cloud console, under Billing, within 5 minutes.</li>
-          <li data-t="gs3"><b>Make an API key in Google Cloud,</b> in the project that uses that billing account: turn on the Vertex AI API, then create a key under APIs &amp; Services, Credentials.</li>
-          <li data-t="gs4"><b>Connect it to your app.</b> In Lovable, add the key as a secret and ask Lovable to call Gemini on Google Cloud (Vertex AI) from a server function. Never paste the key into the page itself.</li>
-        </ol>
-        <ul class="tips">
-          <li data-t="gw1"><b>A Google AI Studio key won't use your credit.</b> The credit only works through Google Cloud, so make your key there.</li>
-          <li data-t="gw2"><b>Pick Gemini 3.8 Flash.</b> Right now the newest Gemini 4 models (Neon, Carbon, Hydrogen) fail with event credits in Antigravity, while Gemini 3.8 Flash works. It's fast and cheap, so $5 goes a long way.</li>
-          <li data-t="gw3"><b>The credit only lasts the day.</b> Your project isn't deleted afterwards: only the billing stops.</li>
-        </ul>
-        <div class="note" data-t="gem_docs">Want to try it before the day? Google's guide to calling Gemini on Google Cloud: <a href="https://docs.cloud.google.com/gemini/platform/models/sdks" target="_blank" rel="noopener">Google Gen AI SDK</a>.</div>
-      </section>
-
-      <section class="block" aria-labelledby="h-stop">
-        <h2 id="h-stop" data-t="h_stop">When to stop <b>building</b></h2>
-        <p data-t="p_stop">Many teams build until the last minute and then rush their demo. Follow these checkpoints instead. If things run late, finish at least one core flow, from start to end, and publish it.</p>
-        <table class="paw-table">
-          <thead><tr><th data-t="th_time">Time</th><th data-t="th_team">What your team does</th></tr></thead>
-          <tbody>
-            <tr><td class="t">9:00</td><td data-t="s1">Check-in</td></tr>
-            <tr><td class="t">10:00</td><td data-t="s2">Opening</td></tr>
-            <tr><td class="t">10:20</td><td data-t="s3">Credits setup: Lovable and Google Cloud</td></tr>
-            <tr><td class="t">10:40</td><td data-t="s4">Workshop</td></tr>
-            <tr><td class="t">11:25</td><td data-t="s5">Building, phase 1</td></tr>
-            <tr><td class="t">13:10</td><td data-t="s6">Lunch &amp; networking</td></tr>
-            <tr><td class="t">14:10</td><td data-t="s7">Building, phase 2</td></tr>
-            <tr class="key"><td class="t">15:45</td><td data-t="s8"><b>Checkpoint.</b> Stop adding new features. Make what you have work.</td></tr>
-            <tr class="key"><td class="t">16:30</td><td data-t="s9"><b>Checkpoint.</b> Publish your final version. Test the live link on another device.</td></tr>
-            <tr class="key"><td class="t">16:45</td><td data-t="s10"><b>Build freeze.</b> Hands off. Prepare your demo.</td></tr>
-            <tr><td class="t">17:15</td><td data-t="s11">Demos: 3 minutes + 2 minutes of questions</td></tr>
-            <tr><td class="t">18:25</td><td data-t="s12">Judges vote</td></tr>
-            <tr><td class="t">18:40</td><td data-t="s13">Winners, prizes, photos</td></tr>
-            <tr><td class="t">19:00</td><td data-t="s14">End</td></tr>
-          </tbody>
-        </table>
-      </section>
-
-      <section class="block" aria-labelledby="h-demo">
-        <h2 id="h-demo" data-t="h_demo">Your <b>demo</b></h2>
-        <p data-t="p_demo">You get 3 minutes to demo, then 2 minutes of questions. A simple plan:</p>
-        <ol class="paw-steps">
-          <li data-t="d1">Say in one line which business you help and which job your agent does.</li>
-          <li data-t="d2">Show the agent finishing the job live, from your published link. Show the product, not slides.</li>
-          <li data-t="d3">Say which tools you used: Lovable, Gemini or Google Cloud, and any other APIs.</li>
-          <li data-t="d4">End with who would really use it.</li>
-        </ol>
-        <h3 data-t="h_dtips">Tips</h3>
-        <ul class="tips">
-          <li data-t="dt1">One person drives the laptop, one person talks.</li>
-          <li data-t="dt2">Have a backup screen recording, in case the Wi-Fi drops.</li>
-          <li data-t="dt3">Rehearse once during the build freeze.</li>
-        </ul>
-        <h3 data-t="h_djudge">How you're judged</h3>
-        <ul class="judge-mini">
-          <li><span data-t="jm1">Technical execution: does it work? Bonus if deployed live</span> <b>30%</b></li>
-          <li><span data-t="jm2">Innovation &amp; creativity</span> <b>20%</b></li>
-          <li><span data-t="jm3">Use of sponsor tools</span> <b>20%</b></li>
-          <li><span data-t="jm4">Presentation</span> <b>20%</b></li>
-          <li><span data-t="jm5">User impact</span> <b>10%</b></li>
-        </ul>
-      </section>
-    </div>
-
-    <section class="block">
-      <h2 data-t="h_before">Before the <b>day</b></h2>
-      <p data-t="p_before">Registration is open on our GDG event page. Once you register, join the Tech Club WhatsApp group, where you can form a team before the day and where we share any extra information.</p>
-      <div class="paw-cta-row" style="margin-top:14px">
-        <a class="btn btn-primary" href="https://gdg.community.dev/events/details/google-gdg-on-campus-aivancity-villejuif-france-presents-put-ai-to-work-aivancity-ai-hackathon/" target="_blank" rel="noopener" data-t="register2">Register on GDG ↗</a>
-      </div>
-    </section>
-
-    <div class="paw-foot">
-      <span data-t="org">Organised by the Tech Club aivancity &amp; GDG on Campus aivancity · Victoria Alajemba &amp; Chris Tahan</span>
-      <a href="/" data-t="home">← aivancity Tech Club</a>
-    </div>
-  </main>
-
-  <a class="org-bar hide" id="orgBar" href="/hackathon-awards">🏆 <span data-t="awards_link">Awards ceremony</span></a>
-
-  <!-- the steamed-glass lock -->
-  <div class="glass" id="glass" role="dialog" aria-label="Locked until the hackathon starts">
-    <div class="lock-stage">
-    <div class="lock-card">
-      <p class="paw-kicker" data-t="kicker">GDG on Campus aivancity × Tech Club</p>
-      <h1 data-t="title">Put AI <b>to Work</b></h1>
-      <p class="ls" data-t="locksub">aivancity AI Hackathon · Saturday 30 January 2027</p>
-      <span class="lock-badge">🔒 <span data-t="lockedtill">Locked until Sat 30 Jan, 9:00 AM</span></span>
-      <div class="countdown" id="cd" aria-live="off">
-        <div class="cd-unit"><b id="cd-d">00</b><span data-t="u_days">days</span></div>
-        <div class="cd-unit"><b id="cd-h">00</b><span data-t="u_hrs">hrs</span></div>
-        <div class="cd-unit"><b id="cd-m">00</b><span data-t="u_min">min</span></div>
-        <div class="cd-unit"><b id="cd-s">00</b><span data-t="u_sec">sec</span></div>
-      </div>
-      <div class="paw-cta-row" style="justify-content:center">
-        <a class="btn btn-primary" href="https://gdg.community.dev/events/details/google-gdg-on-campus-aivancity-villejuif-france-presents-put-ai-to-work-aivancity-ai-hackathon/" target="_blank" rel="noopener" data-t="register">Register on GDG ↗</a>
-      </div>
-      <p class="lock-foot"><b data-t="lf1">Already registered?</b> <span data-t="lf2">See you Saturday. The full brief opens at 9:00. You must register and check in on the day to be eligible to win.</span></p>
-      <a class="btn btn-ghost prep-btn" href="#prep" id="prepBtn" data-t="prep_btn">Get ready now: eligibility, Lovable, demo ↓</a>
-      <div class="admin-wrap">
-        <button type="button" class="admin-link" id="adminBtn" data-t="admin">Organiser preview</button>
-        <form class="admin-form hide" id="adminForm" autocomplete="off">
-          <input type="password" id="adminPw" inputmode="numeric" maxlength="8" aria-label="Organiser password" placeholder="••••">
-          <button type="submit" class="btn btn-primary" id="adminGo">OK</button>
-        </form>
-      </div>
-    </div>
-    </div>
-    <div id="prepSlot"></div>
-  </div>
-
-  <script>
-  (() => {
-    // unlock moment: 30 January 2027, 09:00, Paris (UTC+1 in winter)
-    const TARGET = new Date('2027-01-30T09:00:00+01:00').getTime();
-    const q = new URLSearchParams(location.search).get('preview'); // 'open' | 'locked' | null
-    const glass = document.getElementById('glass');
-    const pad = (n) => String(n).padStart(2, '0');
-
-    const ADMIN = '5501';
-    if (new URLSearchParams(location.search).get('admin') === ADMIN) { try { localStorage.setItem('paw-admin', '1'); } catch (e) {} }
-    const adminOK = () => { try { return localStorage.getItem('paw-admin') === '1'; } catch (e) { return false; } };
-    function unlocked() {
-      if (q === 'locked') return false;   // explicit test override wins, even for organisers
-      if (q === 'open') return true;
-      if (adminOK()) return true;         // organiser preview (password 5501)
-      return Date.now() >= TARGET;
-    }
-    // "Get ready" block: lives in the page, but sits under the lock card while the page is locked
-    const prep = document.getElementById('prep');
-    const prepHome = document.createComment('prep home');
-    prep.before(prepHome);
-    const prepToGlass = () => document.getElementById('prepSlot').appendChild(prep);
-    const prepToPage = () => { if (prep.parentNode !== prepHome.parentNode) prepHome.after(prep); };
-    document.getElementById('prepBtn').addEventListener('click', (e) => {
-      e.preventDefault();
-      const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      prep.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
-    });
-
-    function reveal() { glass.classList.add('clear'); setTimeout(() => { glass.classList.add('hide'); prepToPage(); }, 1100); }
-
-    let timer = null;
-    function tick() {
-      if (unlocked()) { if (timer) clearInterval(timer); reveal(); return; }
-      let left = Math.max(0, TARGET - Date.now());
-      const d = Math.floor(left / 86400000); left -= d * 86400000;
-      const h = Math.floor(left / 3600000); left -= h * 3600000;
-      const m = Math.floor(left / 60000); left -= m * 60000;
-      const s = Math.floor(left / 1000);
-      document.getElementById('cd-d').textContent = pad(d);
-      document.getElementById('cd-h').textContent = pad(h);
-      document.getElementById('cd-m').textContent = pad(m);
-      document.getElementById('cd-s').textContent = pad(s);
-    }
-    if (unlocked()) { glass.classList.add('clear', 'hide'); }
-    else { prepToGlass(); tick(); timer = setInterval(tick, 1000); }
-
-    // ---- organiser preview (password) ----
-    const adminBtn = document.getElementById('adminBtn'), adminForm = document.getElementById('adminForm'), adminPw = document.getElementById('adminPw');
-    adminBtn.addEventListener('click', () => { adminForm.classList.toggle('hide'); if (!adminForm.classList.contains('hide')) adminPw.focus(); });
-    adminForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      if (adminPw.value.trim() === ADMIN) { try { localStorage.setItem('paw-admin', '1'); } catch (x) {} if (timer) clearInterval(timer); reveal(); showOrg(); }
-      else { adminForm.classList.add('shake'); adminPw.value = ''; setTimeout(() => adminForm.classList.remove('shake'), 350); }
-    });
-    function showOrg() { const b = document.getElementById('orgBar'); if (b && adminOK()) b.classList.remove('hide'); }
-    showOrg();
-
-    // ---- FR / EN toggle ----
-    const FR = {
-      kicker: "GDG on Campus aivancity × Tech Club",
-      title: "L'IA <b>au travail</b>",
-      sub: "Un hackathon IA d'une journée. D'un écran blanc à un agent IA qui marche, en un jour.",
-      f_date: "Sam. 30 janv. 2027", f_loc: "aivancity, Villejuif", f_team: "Équipes de 3 à 4",
-      register: "S'inscrire sur GDG ↗", register2: "S'inscrire sur GDG ↗",
-      h_about: "L'<b>idée</b>",
-      p_about: "Les équipes construisent un agent IA qui réalise une vraie tâche du début à la fin pour une entreprise ou une organisation. Vous choisissez parmi une courte liste de sujets, ou une entreprise partenaire apporte son propre problème. Chaque équipe doit compter au moins un étudiant ou ancien d'aivancity, et chaque projet doit utiliser les deux outils sponsors : Lovable pour le construire et Google Cloud (Gemini) pour l'IA. Les autres outils d'IA sont aussi autorisés.",
-      chip1: "Répondre aux emails clients", chip2: "Prendre des rendez-vous", chip3: "Relancer les factures", chip4: "Trier les CV", chip5: "Répondre aux questions",
-      h_day: "La <b>journée</b>", th_time: "Heure", th_act: "Au programme", th_dur: "Durée",
-      a1: "Ouverture des portes et accueil", a2: "Ouverture : accueil, règles, thème, outils, déroulé du jury",
-      a3: "Mise en route des crédits : chacun récupère ses crédits Lovable et Google Cloud et vérifie ses accès",
-      a4: "Atelier", a5: "Construction, phase 1", a6: "Déjeuner & networking", a7: "Construction, phase 2",
-      a8: "Gel du code. Les équipes préparent leur démo", a9: "Démos devant le jury", a10: "Vote du jury", a11: "Gagnants, prix, photos", a12: "Fin de l'événement",
-      h_judge: "Comment vous êtes <b>jugés</b>",
-      p_judge: "Chaque équipe qui a terminé présente son produit : 3 minutes, puis 2 minutes de questions. Le jury vote et les gagnants sont annoncés sur scène. Le jury et les mentors sont annoncés en janvier.",
-      j1: "Exécution technique", j1d: "Est-ce que ça marche ? Bonus si c'est déployé en ligne.",
-      j2: "Innovation & créativité", j2d: "L'idée est-elle originale ?",
-      j3: "Usage des outils", j3d: "Bon usage des outils fournis.",
-      j4: "Présentation", j4d: "Un pitch et une démo clairs.",
-      j5: "Impact utilisateur", j5d: "Quelqu'un l'utiliserait-il vraiment ?",
-      h_prizes: "Prix", p_prizes: "Les détails des prix sont annoncés avant l'événement.",
-      h_credits: "Votre crédit Google <b>Cloud</b>",
-      p_credits: "Google soutient l'événement avec des crédits Google Cloud, un par participant. Vous recevez votre lien de récupération à l'accueil et au créneau « Mise en route des crédits » à 10h20, pour utiliser les outils Google pendant que vous construisez. La fenêtre de récupération n'est ouverte que pendant l'événement.",
-      elig_t: "Pour pouvoir gagner :", elig: "vous devez vous inscrire sur GDG et faire le check-in le jour même. Sans inscription et sans check-in, votre équipe ne peut pas gagner. Le check-in, c'est ainsi qu'on sait que vous avez participé.",
-      h_before: "Avant le <b>jour J</b>",
-      p_before: "Les inscriptions sont ouvertes sur notre page d'événement GDG. Une fois inscrit, rejoignez le groupe WhatsApp du Tech Club, où vous pouvez former une équipe avant le jour J et où nous partageons toute information supplémentaire.",
-      org: "Organisé par le Tech Club aivancity & GDG on Campus aivancity · Victoria Alajemba & Chris Tahan",
-      home: "← aivancity Tech Club", admin: "Aperçu organisateur", awards_link: "Cérémonie des prix",
-      locksub: "aivancity AI Hackathon · Samedi 30 janvier 2027",
-      lockedtill: "Verrouillé jusqu'au sam. 30 janv., 9h00",
-      u_days: "jours", u_hrs: "h", u_min: "min", u_sec: "s",
-      lf1: "Déjà inscrit ?", lf2: "À samedi. Le programme complet s'ouvre à 9h00. Vous devez vous inscrire et faire le check-in le jour même pour pouvoir gagner.",
-      // get ready
-      prep_btn: "Préparez-vous dès maintenant : éligibilité, Lovable, démo ↓",
-      prep_k: "Pour vous préparer",
-      prep_i: "Vous pouvez lire cette partie dès maintenant. Elle explique comment vérifier que votre projet compte, comment préparer Lovable, quand arrêter de construire et comment faire votre démo.",
-      h_elig: "Mon projet est-il <b>éligible ?</b>",
-      p_elig: "Cochez chaque ligne vraie pour votre équipe. Quand toutes sont cochées, votre projet est éligible.",
-      e1: "J'ai fait mon inscription sur la <a href=\"https://gdg.community.dev/events/details/google-gdg-on-campus-aivancity-villejuif-france-presents-put-ai-to-work-aivancity-ai-hackathon/\" target=\"_blank\" rel=\"noopener\">page de l'événement GDG</a> et je ferai le check-in le jour J avec le QR code de mon billet.",
-      e2: "Mon équipe compte 3 ou 4 personnes.",
-      e3: "Au moins une personne de mon équipe étudie à aivancity ou en est diplômée.",
-      e4: "Notre projet est un agent IA qui fait un vrai travail pour une entreprise ou une organisation, du début à la fin.",
-      e5: "Nous construisons notre projet dans Lovable.",
-      e8: "Notre agent utilise Google Cloud (Gemini) pour son IA.",
-      e6: "Nous avons un lien en ligne vers notre projet à montrer pendant la démo.",
-      e7: "Notre équipe est prête pour la démo à 17h15 : 3 minutes de démo + 2 minutes de questions.",
-      elig_reset: "Tout décocher",
-      h_lov: "Construire avec <b>Lovable</b>",
-      p_lov: "Avec le soutien de Lovable : chaque personne qui participe reçoit 100 crédits Lovable gratuits. Lovable est le seul sponsor vibe-coding de l'événement. Vous pouvez quand même utiliser d'autres outils de code si vous préférez.",
-      ls1: "<b>Avant le jour J :</b> créez un compte gratuit sur <a href=\"https://lovable.dev\" target=\"_blank\" rel=\"noopener\">lovable.dev</a>.",
-      ls2: "<b>À 10h20, mise en route des crédits :</b> nous donnons le code de l'événement dans la salle. Il n'est jamais publié en ligne. Allez dans Settings, puis Plans &amp; Credits. Choisissez Pro Plan 1 (mensuel). Vérifiez que la devise du paiement est celle que nous vous indiquons dans la salle, puis entrez le code.",
-      ls3: "<b>Vous payez déjà Lovable ?</b> Créez d'abord un nouvel espace de travail (workspace), puis utilisez le code dans celui-ci.",
-      ls4: "<b>En équipe :</b> une personne crée le projet et invite les autres comme collaborateurs par email. Tout le monde peut écrire des prompts. Ils attendent dans une file et passent dans l'ordre.",
-      ls5: "<b>Publier :</b> cliquez sur Publish, choisissez un nom d'URL, corrigez ce que le contrôle de sécurité signale, puis publiez.",
-      ls6: "<b>Republiez après chaque vrai changement.</b> L'aperçu et le lien publié ne sont pas la même chose. C'est votre lien publié que vous montrez à la démo.",
-      ls7: "<b>Un blocage ?</b> Demandez à Lovable directement, ou appelez un mentor.",
-      h_ltips: "Astuces rapides",
-      lt1: "<b>D'abord planifier, ensuite construire.</b> Lovable a un mode Plan, qui réfléchit sans rien changer, et un mode Build, qui fait le changement.",
-      lt2: "<b>Des données à enregistrer, des comptes ou des étapes côté serveur ?</b> Demandez à Lovable « enable Lovable Cloud ». Cela ajoute une base de données, des comptes et des fonctions serveur dans votre projet.",
-      lt3: "<b>Ça bloque après beaucoup de prompts ?</b> Notez l'erreur exacte. Demandez à Lovable d'en expliquer la cause avant de changer quoi que ce soit. Si la version précédente marchait, restaurez-la depuis l'historique du projet et essayez un changement plus petit.",
-      lt4: "<b>Avant le gel, testez comme une personne qui découvre le projet.</b> Ouvrez votre lien publié dans une fenêtre privée. Essayez chaque formulaire vide, puis avec de vraies valeurs. Rechargez la page pour vérifier que vos données restent. Ouvrez-le sur votre téléphone.",
-      lt5: "<b>Après l'événement :</b> les projets sur le lien lovable.app par défaut restent en ligne avec l'offre gratuite.",
-      lov_brain: "Construire le cerveau de votre agent avec Google ADK ou d'autres API, c'est permis. Pour Gemini, voir la partie suivante.",
-      h_gem: "Utiliser <b>Gemini</b> avec votre crédit Google",
-      p_gem: "Chaque projet utilise Gemini sur Google Cloud pour son IA. Votre crédit Google Cloud de 5 $ le paie, donc pas besoin de carte bancaire.",
-      gs1: "<b>Apportez votre téléphone.</b> Pour récupérer le crédit, il faut scanner un QR code.",
-      gs2: "<b>À 10h20, récupérez votre crédit</b> avec le lien donné dans la salle. Il n'est jamais publié en ligne, ne le partagez pas. Utilisez un compte Gmail personnel. Si vous n'avez pas encore de profil Google Developer, on vous demande d'en créer un. Le crédit apparaît dans la console Google Cloud, rubrique Facturation, en moins de 5 minutes.",
-      gs3: "<b>Créez une clé API dans Google Cloud,</b> dans le projet qui utilise ce compte de facturation : activez l'API Vertex AI, puis créez une clé dans API et services, Identifiants.",
-      gs4: "<b>Branchez-la à votre app.</b> Dans Lovable, ajoutez la clé comme secret et demandez à Lovable d'appeler Gemini sur Google Cloud (Vertex AI) depuis une fonction serveur. Ne collez jamais la clé dans la page elle-même.",
-      gw1: "<b>Une clé Google AI Studio n'utilise pas votre crédit.</b> Le crédit ne marche que via Google Cloud, donc créez votre clé là-bas.",
-      gw2: "<b>Choisissez Gemini 3.8 Flash.</b> En ce moment, les nouveaux modèles Gemini 4 (Neon, Carbon, Hydrogen) ne marchent pas avec les crédits d'événement dans Antigravity, alors que Gemini 3.8 Flash fonctionne. Il est rapide et pas cher, donc 5 $ suffisent largement.",
-      gw3: "<b>Le crédit ne dure que la journée.</b> Votre projet n'est pas supprimé ensuite : seule la facturation s'arrête.",
-      gem_docs: "Envie d'essayer avant le jour J ? Le guide de Google pour appeler Gemini sur Google Cloud : <a href=\"https://docs.cloud.google.com/gemini/platform/models/sdks\" target=\"_blank\" rel=\"noopener\">Google Gen AI SDK</a>.",
-      h_stop: "Quand arrêter de <b>construire</b>",
-      p_stop: "Beaucoup d'équipes construisent jusqu'à la dernière minute, puis bâclent leur démo. Suivez plutôt ces étapes. Si vous êtes en retard, terminez au moins un parcours principal, du début à la fin, et publiez-le.",
-      th_team: "Ce que fait votre équipe",
-      s1: "Accueil et check-in", s2: "Ouverture", s3: "Mise en route des crédits : Lovable et Google Cloud", s4: "Atelier",
-      s5: "Construction, phase 1", s6: "Déjeuner & networking", s7: "Construction, phase 2",
-      s8: "<b>Point d'étape.</b> Arrêtez d'ajouter des fonctionnalités. Faites marcher ce que vous avez.",
-      s9: "<b>Point d'étape.</b> Publiez votre version finale. Testez le lien en ligne sur un autre appareil.",
-      s10: "<b>Gel du code.</b> On ne touche plus à rien. Préparez votre démo.",
-      s11: "Démos : 3 minutes + 2 minutes de questions", s12: "Vote du jury", s13: "Gagnants, prix, photos", s14: "Fin",
-      h_demo: "Votre <b>démo</b>",
-      p_demo: "Vous avez 3 minutes de démo, puis 2 minutes de questions. Un plan simple :",
-      d1: "Dites en une phrase quelle entreprise vous aidez et quel travail fait votre agent.",
-      d2: "Montrez l'agent qui termine ce travail en direct, depuis votre lien publié. Montrez le produit, pas des slides.",
-      d3: "Dites quels outils vous avez utilisés : Lovable, Gemini ou Google Cloud, et toute autre API.",
-      d4: "Terminez par qui l'utiliserait vraiment.",
-      h_dtips: "Conseils",
-      dt1: "Une personne tient l'ordinateur, une autre parle.",
-      dt2: "Gardez un enregistrement d'écran de secours, au cas où le Wi-Fi coupe.",
-      dt3: "Répétez une fois pendant le gel du code.",
-      h_djudge: "Comment vous êtes jugés",
-      jm1: "Exécution technique : est-ce que ça marche ? Bonus si c'est en ligne", jm2: "Innovation & créativité", jm3: "Usage des outils sponsors", jm4: "Présentation", jm5: "Impact utilisateur"
-    };
-    // texts the eligibility checker writes itself
-    const CHK = {
+<section class="panel" id="win" tabindex="-1">
+  <div class="headrow"><h2 class="big" data-t="w_h">Make it count. Then show it.</h2><div class="seg needs-js" role="group"><button type="button" data-sub="win/eligible" aria-pressed="true" data-t="sg_eligible">Are we eligible?</button><button type="button" data-sub="win/demo" aria-pressed="false" data-t="sg_demo">Your demo</button><button type="button" data-sub="win/judging" aria-pressed="false" data-t="sg_judging">Judging</button></div></div>
+  <div class="sub" id="win/eligible"><div class="verdict" id="verdict" aria-live="polite"><b id="eligStatus"></b><span class="count" id="eligCount"></span><p id="eligMissing"></p></div><ul class="checks" id="eligList"><li><label><input type="checkbox" value="e1"><span data-t="e1">I registered on the <a href="https://gdg.community.dev/events/details/google-gdg-on-campus-aivancity-villejuif-france-presents-put-ai-to-work-aivancity-ai-hackathon/" target="_blank" rel="noopener">GDG event page</a> and I'll check in on the day with my ticket QR code.</span></label></li><li><label><input type="checkbox" value="e2"><span data-t="e2">My team has 3 or 4 people.</span></label></li><li><label><input type="checkbox" value="e3"><span data-t="e3">At least one person in my team is an aivancity student or alum.</span></label></li><li><label><input type="checkbox" value="e4"><span data-t="e4">Our project is an AI agent that does a real job for a business or organisation, from start to end.</span></label></li><li><label><input type="checkbox" value="e5"><span data-t="e5">We build our project in Lovable.</span></label></li><li><label><input type="checkbox" value="e8"><span data-t="e8">Our agent uses Google Cloud (Gemini) for its AI.</span></label></li><li><label><input type="checkbox" value="e6"><span data-t="e6">We have a live link to our project to show at the demo.</span></label></li><li><label><input type="checkbox" value="e7"><span data-t="e7">We're ready to demo at 5:15 PM: 3 minutes of demo + 2 minutes of questions.</span></label></li></ul><button type="button" class="link needs-js" id="eligReset" data-t="elig_reset">Untick all</button></div>
+  <div class="sub" id="win/demo"><div data-vault="demo"><p class="opens"><span data-t="v_o">Opens on 30 January at</span><strong>9:00</strong></p><p class="lede" data-t="v_p">The guide opens here when the hackathon starts, at the same time for every team.</p><p class="mean"><a href="#get/ready" data-t="v_a">Get ready while you wait</a></p></div></div>
+  <div class="sub" id="win/judging"><p data-t="p_judge">Every team that has finished demos its product: 3 minutes, then 2 minutes of questions. The judges vote and the winners are announced on stage. Judges and mentors are announced in January.</p><ul class="weights"><li style="--w:30"><b>30%</b><div><h3 data-t="j1">Technical execution</h3><p data-t="j1d">Does it work? Bonus if it is deployed live.</p></div></li><li style="--w:20"><b>20%</b><div><h3 data-t="j2">Innovation &amp; creativity</h3><p data-t="j2d">Is the idea original?</p></div></li><li style="--w:20"><b>20%</b><div><h3 data-t="j3">Use of the tools</h3><p data-t="j3d">Good use of the tools provided.</p></div></li><li style="--w:20"><b>20%</b><div><h3 data-t="j4">Presentation</h3><p data-t="j4d">Clear pitch and demo.</p></div></li><li style="--w:10"><b>10%</b><div><h3 data-t="j5">User impact</h3><p data-t="j5d">Would someone really use it?</p></div></li></ul><p class="small" data-t="w_z">To win, you must register on GDG and check in on the day. Prize details are announced before the event.</p></div>
+  <a class="nxt" href="#start"><span data-t="nxt">Next</span><b data-t="nx_start">Back to the start</b></a>
+</section>
+</main>
+<section class="crew" id="crew"><canvas role="img"></canvas><div class="crewbar"><p data-crew-text></p><button type="button"></button></div></section>
+<footer class="credit"><span data-t="org">Organised by the Tech Club aivancity &amp; GDG on Campus aivancity · Victoria Alajemba &amp; Chris Tahan</span><a href="https://www.instagram.com/aivancity_tech.club/" target="_blank" rel="noopener" data-t="ask">A question? Message us on Instagram</a></footer>
+<script src="assets/platform/config.js?v=20261222b"></script>
+<script src="assets/hackathon-organizer.js?v=20261223a"></script>
+<script src="assets/hackathon-crew.js?v=20261223a" defer></script>
+<script>
+(()=>{
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const qs=new URLSearchParams(location.search),still=matchMedia('(prefers-reduced-motion: reduce)');
+// ?now=2027-01-30T11:40 shows the page as it looks at that moment (Paris time)
+const shift=qs.get('now')?Date.parse(qs.get('now')+':00+01:00')-Date.now():0,now=()=>Date.now()+(shift||0);
+const OPEN=Date.parse('2027-01-30T09:00:00+01:00'),END=Date.parse('2027-01-30T19:00:00+01:00'),STARTS=[540,600,620,640,660,790,830,1005,1035,1105,1120];
+const PATHS=[[4656, "DevFest 26", 6, "gem", "x"], [1282, "Build and Modernize Applications With Generative AI", 7, "gem", ""], [183, "Generative AI for Developers", 12, "gem", ""], [2184, "New Gemini Learning Paths for Build with AI", 2, "gem", "x"], [1281, "Integrate Generative AI Into Your Data Workflow", 4, "gem", ""], [1283, "Deploy and Manage Generative AI Models", 7, "gem", ""], [441, "Labs for Build with AI", 4, "gem", "x"], [3546, "Introduction to Agents and Google’s Agent Ecosystem", 5, "agents", ""], [3545, "Develop Agents with Agent Development Kit (ADK)", 6, "agents", ""], [2658, "Develop Intelligent Agents with the ADK", 1, "agents", ""], [2522, "Deploying Agents on Google Cloud", 1, "agents", ""], [3802, "Deploy Production Ready Agents", 5, "agents", ""], [4459, "Build High-Performance Multi-Agent Systems", 6, "agents", ""], [3980, "Scale Agents Across the Enterprise", 5, "agents", ""], [4461, "Govern and Secure Enterprise Agents", 6, "agents", ""], [118, "Introduction to Generative AI", 4, "basics", ""], [1951, "Generative AI Leader", 5, "basics", "c"], [1284, "Generate Smarter Generative AI Outputs", 4, "basics", ""], [36, "Google Cloud Computing Foundations Certificate", 8, "cloud", ""], [1336, "Associate Data Practitioner", 7, "cloud", "c"], [17, "Professional Machine Learning Engineer", 17, "cloud", "c"], [16, "Professional Data Engineer", 13, "cloud", "c"], [12, "Professional Cloud Architect", 24, "cloud", "c"], [20, "Professional Cloud DevOps Engineer", 15, "cloud", "c"], [14, "Professional Network Engineer", 13, "cloud", "c"], [1588, "Getting Started with Pub/Sub", 3, "cloud", ""], [419, "Google Cloud Cybersecurity Certificate", 5, "sec", ""], [15, "Professional Security Engineer", 24, "sec", "c"], [2150, "Professional Security Operations Engineer", 12, "sec", "c"]];
+const FR={
+"n_start": "Accueil",
+"n_get": "Offert",
+"n_courses": "Cours",
+"n_day": "Jour J",
+"n_build": "Créer",
+"n_win": "Gagner",
+"bl_a5": "Construire",
+"bl_a6": "Déjeuner",
+"bl_a7": "Construire encore",
+"bl_a9": "Démos",
+"a1": "Ouverture des portes et accueil",
+"a2": "Ouverture : accueil, règles, thème, outils, déroulé du jury",
+"a3": "Mise en route des crédits : chacun récupère ses crédits Lovable et Google Cloud et vérifie ses accès",
+"a4": "Atelier",
+"a5": "Construction, phase 1",
+"a6": "Déjeuner & networking",
+"a7": "Construction, phase 2",
+"s8": "<b>Point d'étape.</b> Arrêtez d'ajouter des fonctionnalités. Faites marcher ce que vous avez.",
+"s9": "<b>Point d'étape.</b> Publiez votre version finale. Testez le lien en ligne sur un autre appareil.",
+"a8": "Gel du code. Les équipes préparent leur démo",
+"a9": "Démos devant le jury",
+"a10": "Vote du jury",
+"a11": "Gagnants, prix, photos",
+"a12": "Fin de l'événement",
+"pk1w": "Une personne qui code",
+"pk1d": "1 h 30, bases de Python. Vous appelez Gemini depuis du code, ce dont votre projet a besoin. Dans le parcours DevFest 26, sans pause possible.",
+"pk2w": "Tout le monde, sans code",
+"pk2d": "5 cours. Ce qu'est un agent, où les entreprises s'en servent, et votre première app Gemini. Vous gagnez un badge.",
+"pk3w": "Pour aller plus loin",
+"pk3d": "7 cours, dont un sur le vibe coding et MCP et un sur la mise en ligne d'une app IA avec Cloud Run.",
+"j1": "Exécution technique",
+"j1d": "Est-ce que ça marche ? Bonus si c'est déployé en ligne.",
+"j2": "Innovation & créativité",
+"j2d": "L'idée est-elle originale ?",
+"j3": "Usage des outils",
+"j3d": "Bon usage des outils fournis.",
+"j4": "Présentation",
+"j4d": "Un pitch et une démo clairs.",
+"j5": "Impact utilisateur",
+"j5d": "Quelqu'un l'utiliserait-il vraiment ?",
+"chip1": "Répondre aux emails clients",
+"chip2": "Prendre des rendez-vous",
+"chip3": "Relancer les factures",
+"chip4": "Trier les CV",
+"chip5": "Répondre aux questions",
+"v_o": "Ouvre le 30 janvier à",
+"v_p": "Le guide ouvre ici au début du hackathon, en même temps pour toutes les équipes.",
+"v_a": "Préparez-vous en attendant",
+"skip": "Aller au contenu",
+"register": "S'inscrire sur GDG ↗",
+"ttl": "L'IA au<br><mark>travail</mark>",
+"facts": "<span class=\"pill\">Sam. 30 janvier</span> 9h00 à 19h00",
+"st_p": "En une journée, votre équipe construit un agent IA qui fait un vrai travail pour une entreprise, du début à la fin. Gratuit, repas et snacks offerts toute la journée.",
+"pf1": "Équipes de 3 ou 4",
+"pf2": "En solo ? Trouvez une équipe au début",
+"pf3": "aivancity, Villejuif",
+"already": "Déjà inscrit ? Préparez-vous",
+"dk": "Choisissez un travail. Regardez un agent le faire.",
+"dk_in": "Ce qui arrive",
+"dk_out": "Travail terminé",
+"nxt": "Suite",
+"nx_get": "Ce que vous recevez",
+"g_h": "À vous dès l'inscription",
+"sg_offer": "Ce que vous recevez",
+"sg_ready": "Après l'inscription",
+"ph1": "À l'inscription",
+"l1": "parcours Google",
+"l1d": "Agents IA, Gemini, cloud, données et sécurité, gratuits jusqu'au 30 juillet 2027. Nous vous invitons par email. <a href=\"#courses\">Voir les 29</a>",
+"ph2": "Le jour J",
+"l3": "crédits Lovable par personne",
+"l3d": "Décrivez votre app et Lovable la construit avec vous. Le code est donné dans la salle.",
+"ph2b": "Le jour J",
+"l4": "de Google Cloud par personne",
+"l4d": "Pour faire tourner Gemini dans votre agent, sans carte bancaire. Apportez votre téléphone.",
+"al0": "<b>Repas et snacks</b> offerts toute la journée.",
+"al1": "<b>Un atelier</b> avant de construire. Les mentors sont annoncés en janvier.",
+"al2": "<b>Un endroit pour trouver une équipe :</b> le groupe WhatsApp du Tech Club, ou au début de la journée.",
+"al3": "<b>Un projet qui reste en ligne</b> sur son lien lovable.app, avec l'offre gratuite.",
+"al4": "<b>Des prix,</b> annoncés avant l'événement.",
+"rd": "Huit choses à faire avant le 30 janvier. Vos coches restent sur cet appareil.",
+"p1": "<b>Inscrivez-vous sur <a href=\"https://gdg.community.dev/events/details/google-gdg-on-campus-aivancity-villejuif-france-presents-put-ai-to-work-aivancity-ai-hackathon/\" target=\"_blank\" rel=\"noopener\">GDG</a>.</b> Gardez le QR code de votre billet pour le check-in.",
+"p2": "<b><a href=\"https://www.skills.google/users/sign_up\" target=\"_blank\" rel=\"noopener\">Créez un compte Google Skills gratuit</a></b> avec l'email utilisé sur GDG, pour que nous puissions vous inviter.",
+"p3": "<b>Acceptez notre invitation.</b> L'email s'appelle « Your invitation to join DevEcosystem Communities ». Regardez aussi dans les spams.",
+"p4": "<b>Créez un compte gratuit sur <a href=\"https://lovable.dev\" target=\"_blank\" rel=\"noopener\">lovable.dev</a>.</b> Vous ajoutez vos crédits le jour J.",
+"p5": "<b>Trouvez votre équipe de 3 ou 4.</b> Dans le groupe WhatsApp du Tech Club, ou au début de la journée.",
+"p6": "<b>Une personne de l'équipe fait le lab d'échauffement Gemini.</b> Il dure 1 h 30. <a href=\"#courses\">Voir les cours</a>",
+"p7": "<b>Préparez votre sac.</b> Ordinateur, chargeur et téléphone pour les crédits. Une rallonge peut servir.",
+"p8": "<b>Repérez le trajet.</b> <a href=\"#day\">Adresse et horaires</a>",
+"nx_courses": "Cours gratuits",
+"c_h": "29 parcours. Commencez par un.",
+"c_how": "<b>Pour y accéder :</b> inscrivez-vous sur GDG, <a href=\"https://www.skills.google/users/sign_up\" target=\"_blank\" rel=\"noopener\">créez un compte Google Skills gratuit</a> avec le même email, puis acceptez notre invitation. Attendez-la avant de commencer, sinon Google peut vous faire payer.",
+"c_n": "Les cours sont en anglais. Les frais des examens de certification ne sont pas inclus.",
+"nx_day": "La journée",
+"d_h": "Dix heures, dont cinq pour construire.",
+"wh1": "<b>Lieu</b> <a href=\"https://www.google.com/maps/search/?api=1&amp;query=aivancity+151+Boulevard+Maxime+Gorki+94800+Villejuif\" target=\"_blank\" rel=\"noopener\">151 Boulevard Maxime Gorki, 94800 Villejuif</a>",
+"wh2": "<b>À apporter</b> QR code du billet, ordinateur, chargeur et téléphone",
+"wh3": "<b>Repas</b> Déjeuner et snacks offerts",
+"nx_build": "Construire",
+"b_h": "Lovable construit. Gemini réfléchit.",
+"in1": "Lovable, étape par étape",
+"in2": "Gemini avec votre crédit Google",
+"in3": "Quand arrêter de construire",
+"nx_win": "Gagner",
+"w_h": "Faites-le compter. Puis montrez-le.",
+"sg_eligible": "Éligible ?",
+"sg_demo": "Votre démo",
+"sg_judging": "Le jury",
+"e1": "J'ai fait mon inscription sur la <a href=\"https://gdg.community.dev/events/details/google-gdg-on-campus-aivancity-villejuif-france-presents-put-ai-to-work-aivancity-ai-hackathon/\" target=\"_blank\" rel=\"noopener\">page de l'événement GDG</a> et je ferai le check-in le jour J avec le QR code de mon billet.",
+"e2": "Mon équipe compte 3 ou 4 personnes.",
+"e3": "Au moins une personne de mon équipe étudie à aivancity ou en est diplômée.",
+"e4": "Notre projet est un agent IA qui fait un vrai travail pour une entreprise ou une organisation, du début à la fin.",
+"e5": "Nous construisons notre projet dans Lovable.",
+"e8": "Notre agent utilise Google Cloud (Gemini) pour son IA.",
+"e6": "Nous avons un lien en ligne vers notre projet à montrer pendant la démo.",
+"e7": "Notre équipe est prête pour la démo à 17h15 : 3 minutes de démo + 2 minutes de questions.",
+"elig_reset": "Tout décocher",
+"p_judge": "Chaque équipe qui a terminé présente son produit : 3 minutes, puis 2 minutes de questions. Le jury vote et les gagnants sont annoncés sur scène. Le jury et les mentors sont annoncés en janvier.",
+"w_z": "Pour gagner, il faut s'inscrire sur GDG et faire le check-in le jour J. Les détails des prix sont annoncés avant l'événement.",
+"nx_start": "Retour au début",
+"org": "Organisé par le Tech Club aivancity & GDG on Campus aivancity · Victoria Alajemba & Chris Tahan",
+"ask": "Une question ? Écrivez-nous sur Instagram"
+};
+const CHK = {
       en: { ok: "Eligible ✓", no: "Not eligible yet", missing: "Still missing: ", all: "All set. Keep your live link ready for 5:15 PM.",
             short: { e1: "GDG registration and check-in", e2: "a team of 3 or 4", e3: "an aivancity student or alum", e4: "an AI agent that does a real job", e5: "a project built in Lovable", e8: "Google Cloud (Gemini) for the AI", e6: "a live link", e7: "ready to demo at 5:15 PM" } },
       fr: { ok: "Éligible ✓", no: "Pas encore éligible", missing: "Il manque encore : ", all: "C'est bon. Gardez votre lien en ligne prêt pour 17h15.",
             short: { e1: "inscription GDG et check-in", e2: "une équipe de 3 ou 4", e3: "une personne d'aivancity (étudiante ou diplômée)", e4: "un agent IA qui fait un vrai travail", e5: "un projet construit dans Lovable", e8: "Google Cloud (Gemini) pour l'IA", e6: "un lien en ligne", e7: "une démo prête pour 17h15" } }
     };
-    const EN = {}; // English is the markup default
-    document.querySelectorAll('[data-t]').forEach(el => EN[el.dataset.t] = el.innerHTML);
-    let lang = (navigator.language || 'en').toLowerCase().startsWith('fr') ? 'fr' : 'en';
-    const btn = document.getElementById('lang');
-    function apply() {
-      const dict = lang === 'fr' ? FR : EN;
-      document.querySelectorAll('[data-t]').forEach(el => { const v = dict[el.dataset.t]; if (v != null) el.innerHTML = v; });
-      document.documentElement.lang = lang;
-      btn.textContent = lang === 'fr' ? 'EN' : 'FR';
-      btn.setAttribute('aria-label', lang === 'fr' ? 'Show in English' : 'Afficher en français');
-      renderElig();
-    }
+const UI={en:{all:'All',gem:'Build with Gemini',agents:'AI agents',basics:'AI basics',cloud:'Cloud and data',sec:'Security',n:n=>n===1?'1 course':n+' courses and labs',c:'certification prep',x:'opens after our invite',left:'before we start',d:'d',h:'h',m:'m',until:'until ',over:'Thank you!',prep:(a,b)=>a+' of '+b+' done'},
+fr:{all:'Tous',gem:'Créer avec Gemini',agents:'Agents IA',basics:"Bases de l'IA",cloud:'Cloud et données',sec:'Sécurité',n:n=>n===1?'1 cours':n+' cours et labs',c:'prépare une certification',x:'ouvert après notre invitation',left:'avant le départ',d:'j',h:'h',m:'m',until:"jusqu'à ",over:'Merci !',prep:(a,b)=>a+' sur '+b}};
+// the little agent on the first screen: made-up examples of the five jobs
+const JOBS={en:[['"My parcel hasn\'t arrived. It\'s order 4182."',['Reads the email','Looks up order 4182','Writes the reply'],'"Sorry about the wait! It arrives tomorrow before noon."'],['"Can I come in on Thursday afternoon?"',['Checks the calendar','Finds a free slot','Books it'],'Booked for Thursday, 15:30. Reminder set for Wednesday.'],['Three invoices are more than 30 days late.',['Finds who owes what','Writes each reminder','Sends them and keeps track'],'Three polite reminders sent. Next check on Monday.'],['48 CVs for one sales job.',['Reads every CV','Compares it with the job','Explains each choice'],'6 people to call first, with the reason for each.'],['"Are you open this Sunday?"',['Finds the opening hours','Checks for holidays','Answers'],'"Yes, from 10:00 to 13:00. See you Sunday!"']],
+fr:[['« Mon colis n\'est pas arrivé. Commande 4182. »',['Lit l\'email','Cherche la commande 4182','Écrit la réponse'],'« Désolés pour l\'attente ! Il arrive demain avant midi. »'],['« Je peux passer jeudi après-midi ? »',['Regarde l\'agenda','Trouve un créneau libre','Réserve'],'Réservé jeudi à 15h30. Rappel prévu mercredi.'],['Trois factures ont plus de 30 jours de retard.',['Trouve qui doit quoi','Écrit chaque relance','Envoie et garde la trace'],'Trois relances polies envoyées. Prochain point lundi.'],['48 CV pour un poste de vente.',['Lit chaque CV','Le compare au poste','Explique chaque choix'],'6 personnes à appeler d\'abord, avec la raison pour chacune.'],['« Vous êtes ouverts ce dimanche ? »',['Trouve les horaires','Vérifie les jours fériés','Répond'],'« Oui, de 10h à 13h. À dimanche ! »']]};
+const EN={};$$('[data-t]').forEach(e=>EN[e.dataset.t]=e.innerHTML);
+let lang=store.get('paw-lang',null)||((navigator.language||'en').toLowerCase().startsWith('fr')?'fr':'en'),cat='gem',job=0,run=0;
 
-    // ---- "Is my project eligible?" checker (state kept in this browser only) ----
-    const boxes = Array.from(document.querySelectorAll('#eligList input[type=checkbox]'));
-    try { const saved = JSON.parse(localStorage.getItem('paw-elig') || '[]'); boxes.forEach(b => { b.checked = saved.includes(b.value); }); } catch (e) {}
-    function renderElig() {
-      const t = CHK[lang];
-      const missing = boxes.filter(b => !b.checked).map(b => t.short[b.value]);
-      const ok = missing.length === 0;
-      document.getElementById('eligResult').classList.toggle('ok', ok);
-      document.getElementById('eligStatus').textContent = ok ? t.ok : t.no;
-      document.getElementById('eligCount').textContent = (boxes.length - missing.length) + ' / ' + boxes.length;
-      document.getElementById('eligMissing').textContent = ok ? t.all : t.missing + missing.join(', ') + '.';
-    }
-    boxes.forEach(b => b.addEventListener('change', () => {
-      try { localStorage.setItem('paw-elig', JSON.stringify(boxes.filter(x => x.checked).map(x => x.value))); } catch (e) {}
-      renderElig();
-    }));
-    document.getElementById('eligReset').addEventListener('click', () => {
-      boxes.forEach(b => { b.checked = false; });
-      try { localStorage.removeItem('paw-elig'); } catch (e) {}
-      renderElig();
-    });
+/* the agent */
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function work(i,animate){job=i;const me=++run,[a,steps,z]=JOBS[lang][i],go=animate&&!still.matches,f=$('#desk');
+  $$('[data-job]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.job===i));f.classList.toggle('busy',go);
+  $('#fIn').textContent=a;$('#fOut').textContent=z;$('#fSteps').innerHTML=steps.map(()=>'<li'+(go?' class="wait"':'')+'></li>').join('');
+  const li=$$('#fSteps li');li.forEach((l,n)=>l.textContent=steps[n]);if(!go)return;
+  await wait(450);for(const l of li){if(me!==run)return;l.className='go';await wait(620);if(me!==run)return;l.className=''}
+  f.classList.remove('busy')}
+$$('[data-job]').forEach(b=>b.addEventListener('click',()=>work(+b.dataset.job,true)));
 
-    btn.addEventListener('click', () => { lang = lang === 'fr' ? 'en' : 'fr'; apply(); });
-    if (lang === 'fr') apply(); else renderElig();
-  })();
-  </script>
+/* every category has its own address (#courses, #build/gemini), so links and the Back button work */
+const views=['start','get','courses','day','build','win'],lastSub={get:'offer',build:'lovable',win:'eligible'};let current=null;
+function show(v,first,changed){current=v;document.documentElement.dataset.view=v;
+  $$('.panel').forEach(p=>{p.classList.toggle('on',p.id===v);p.classList.toggle('moved',!first&&changed)});
+  $$('[data-nav]').forEach(a=>a.dataset.nav===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  if(lastSub[v]){const id=v+'/'+lastSub[v];$$('.sub',document.getElementById(v)).forEach(x=>{x.classList.toggle('on',x.id===id);x.classList.toggle('moved',!first&&!changed)});$$('[data-sub^="'+v+'/"]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sub===id))}
+  const m=$('meta[name=theme-color]');if(m)m.content='#1c1c1c';
+  if(changed){scrollTo(0,0);if(!first)document.getElementById(v).focus({preventScroll:true})}}
+function route(first){let [v,s]=location.hash.slice(1).split('/');if(v==='main')return;if(!views.includes(v))v='start';
+  if(v==='get'&&['offer','ready'].includes(s)||v==='build'&&['lovable','gemini','track'].includes(s)||v==='win'&&['eligible','demo','judging'].includes(s))lastSub[v]=s;const changed=v!==current;
+  show(v,first,changed);
+  if(v==='start'&&changed)setTimeout(()=>work(job,true),first?900:350);if(first)requestAnimationFrame(()=>scrollTo(0,0))}
+addEventListener('hashchange',()=>route(false));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(!b)return;history.replaceState(null,'','#'+b.dataset.sub);route(false)});
+// left and right arrows move between categories, like slides
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;const n=views[views.indexOf(current)+d];if(n)location.hash=n});
+
+/* tick lists, kept in this browser only */
+function ticks(id,key,render){const boxes=$$('#'+id+' input'),saved=store.get(key,[]);boxes.forEach(b=>{b.checked=saved.includes(b.value);b.addEventListener('change',()=>{store.set(key,boxes.filter(x=>x.checked).map(x=>x.value));render()})});return boxes}
+const prep=ticks('prepList','paw-prep',()=>drawPrep()),elig=ticks('eligList','paw-elig',()=>drawElig());
+function drawPrep(){$('#prepCount').textContent=UI[lang].prep(prep.filter(b=>b.checked).length,prep.length)}
+function drawElig(){const t=CHK[lang],miss=elig.filter(b=>!b.checked).map(b=>t.short[b.value]),ok=!miss.length;
+  $('#verdict').classList.toggle('ok',ok);$('#eligStatus').textContent=ok?t.ok:t.no;$('#eligCount').textContent=(elig.length-miss.length)+' / '+elig.length;$('#eligMissing').textContent=ok?t.all:t.missing+miss.join(', ')+'.'}
+$('#eligReset').addEventListener('click',()=>{elig.forEach(b=>b.checked=false);store.set('paw-elig',[]);drawElig()});
+
+/* learning paths */
+function drawPaths(){const u=UI[lang];
+  $('#chips').innerHTML=['gem','agents','basics','cloud','sec','all'].map(c=>'<button type="button" data-c="'+c+'" aria-pressed="'+(c===cat)+'">'+u[c]+'<i>'+(c==='all'?PATHS.length:PATHS.filter(p=>p[3]===c).length)+'</i></button>').join('');
+  $('#paths').innerHTML=PATHS.filter(p=>cat==='all'||p[3]===cat).map(([id,t,n,,f])=>'<li>'+'<a href="https://www.skills.google/paths/'+id+'" target="_blank" rel="noopener">'+t+'</a>'+'<p lang="'+lang+'">'+u.n(n)+(f?', '+u[f]:'')+'</p></li>').join('')}
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;drawPaths();$('#chips [data-c="'+cat+'"]').focus()});
+
+/* the day: pick a block to find its line. On 30 January the current line lights up */
+$$('#bar button').forEach((b,n)=>b.style.setProperty('--n',n));
+$('#bar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#bar button,#dayList>li').forEach(l=>l.classList.toggle('sel',l.dataset.i===b.dataset.i));
+  const l=$('#dayList>li[data-i="'+b.dataset.i+'"]'),r=l.getBoundingClientRect();if(r.bottom>innerHeight-70||r.top<80)l.scrollIntoView({block:'center',behavior:still.matches?'auto':'smooth'})});
+function tick(){if(now()>=OPEN)getGuides();const u=UI[lang],t=now(),c=$('#clock');let i=-1,a,b;
+  if(t<OPEN){const m=Math.floor((OPEN-t)/60000);a=Math.floor(m/1440)+u.d+' '+Math.floor(m%1440/60)+u.h+' '+m%60+u.m;b=u.left}
+  else if(t<END){const min=540+Math.floor((t-OPEN)/60000);i=STARTS.filter(s=>s<=min).length-1;const e=STARTS[i+1]||1140;a=$('#dayList>li[data-i="'+i+'"] [data-t]').textContent.split(/ ?[:.]/)[0];b=u.until+Math.floor(e/60)+':'+String(e%60).padStart(2,'0')}
+  else{a=u.over;b=''}
+  c.textContent=a;const sm=document.createElement('small');sm.textContent=b;c.append(sm);
+  $$('#dayList>li').forEach(l=>l.classList.toggle('now',l.dataset.i===String(i)))}
+
+const btn=$('#lang');
+function draw(){const d=lang==='fr'?FR:EN;$$('[data-t]').forEach(e=>{const v=d[e.dataset.t];if(v!=null)e.innerHTML=v});document.documentElement.lang=lang;
+  btn.textContent=lang==='fr'?'EN':'FR';btn.setAttribute('aria-label',lang==='fr'?'Show in English':'Afficher en français');
+  $$('#bar button').forEach(b=>{const l=$('#dayList>li[data-i="'+b.dataset.i+'"]'),x=$('time',l).textContent+' '+$('[data-t]',l).textContent;b.title=x;b.setAttribute('aria-label',x)});
+  drawPrep();drawElig();drawPaths();tick();work(job,false);drawGuides()}
+btn.addEventListener('click',()=>{lang=lang==='fr'?'en':'fr';store.set('paw-lang',lang);draw()});
+
+/* the Build and demo guides: closed until 9:00 on 30 January. They aren't in this page at all: the database hands them out
+   when the hackathon starts (organisers can preview them before). */
+let guides=null,org=false,asking=false;const peek={};
+const shutHTML={};$$('[data-vault]').forEach(v=>shutHTML[v.dataset.vault]=v.innerHTML);
+function drawGuides(){const early=now()<OPEN,fr=lang==='fr';
+  $$('[data-vault]').forEach(v=>{const k=v.dataset.vault,open=!!guides&&(!early||org&&!!peek[k]),btn=org&&early&&!!guides,is=lang+open+btn;if(v.dataset.shown===is)return;
+    v.innerHTML=open?guides[lang][k]:shutHTML[k];v.dataset.shown=is;if(!open)$$('[data-t]',v).forEach(e=>e.innerHTML=(fr?FR:EN)[e.dataset.t]);
+    // organisers see the locked page like everyone else, plus this small button
+    if(btn){const b=document.createElement('button');b.type='button';b.className='peek';b.textContent=open?(fr?'Revenir à la version fermée':'Back to locked'):(fr?'Aperçu':'Preview');b.addEventListener('click',()=>{peek[k]=!peek[k];drawGuides();$('.peek',v).focus({preventScroll:true})});v.append(b)}});
+  const a=$('#orgLink');if(a)a.textContent=fr?'Cérémonie des prix':'Awards ceremony';
+  if(current)show(current,true,false)}
+async function getGuides(){if(guides||asking)return;asking=true;guides=await PAW.guides();asking=false;if(guides)drawGuides()}
+// only a signed-in organiser gets the awards link and the preview buttons; for everyone else they're never created
+PAW.organizer().then(yes=>{org=yes===true;if(!org)return;const a=document.createElement('a');a.id='orgLink';a.href='/hackathon-awards'+(location.search.includes('organizer')?'.html?organizer':'');$('.credit').append(a);drawGuides();getGuides()});
+draw();route(true);if(location.hash)addEventListener('load',()=>setTimeout(()=>scrollTo(0,0),0));setInterval(tick,20000);
+})();
+
+</script>
 </body>
 </html>

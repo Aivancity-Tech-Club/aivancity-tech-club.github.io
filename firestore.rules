@@ -49,6 +49,13 @@ service cloud.firestore {
     // Public profile inside the club: name, GitHub username, accessories. Roles are set by an owner in the console.
     // getting-started steps with no other trace: looked at the Village board, opened a mission
     function tourOk(t) { return t is map && t.keys().hasOnly(['village', 'mission']) && t.get('village', true) == true && t.get('mission', true) == true; }
+    // Put AI to Work (30 January 2027): the Build and demo guides, in hackathon/day.
+    // Closed to everyone until 9:00 in Paris (8:00 UTC) that day; organizers can read and edit them before.
+    match /hackathon/{id} {
+      allow get: if isOrganizer() || request.time >= timestamp.value(1801296000000);
+      allow write: if isOrganizer();
+    }
+
     match /members/{uid} {
       allow read: if isMember();
       // anyone signed in can check their own profile, even before it exists (first visit)
