@@ -284,7 +284,24 @@
           <li data-t="lt4"><b>Before the freeze, test it like a stranger.</b> Open your published link in a private window. Try each form empty, then with real values. Refresh to check your data stays. Open it on your phone.</li>
           <li data-t="lt5"><b>After the event:</b> projects on the default lovable.app link stay live on the free plan.</li>
         </ul>
-        <div class="note" data-t="lov_brain">Building your agent's brain with Google ADK, Gemini or other APIs is fine. Google Cloud credits are provided too: you get the claim link on the day.</div>
+        <div class="note" data-t="lov_brain">Building your agent's brain with Google ADK or other APIs is fine. For Gemini, see the next part.</div>
+      </section>
+
+      <section class="block" aria-labelledby="h-gem">
+        <h2 id="h-gem" data-t="h_gem">Using <b>Gemini</b> with your Google credit</h2>
+        <p data-t="p_gem">Every project uses Gemini on Google Cloud for its AI. Your $5 Google Cloud credit pays for it, so you don't need a bank card.</p>
+        <ol class="paw-steps">
+          <li data-t="gs1"><b>Bring your phone.</b> Claiming the credit asks you to scan a QR code.</li>
+          <li data-t="gs2"><b>At 10:20, claim your credit</b> with the link we give in the room. It is never posted online, so don't share it. Use a personal Gmail account. If you don't have a Google Developer profile yet, it asks you to make one. The credit shows up in the Google Cloud console, under Billing, within 5 minutes.</li>
+          <li data-t="gs3"><b>Make an API key in Google Cloud,</b> in the project that uses that billing account: turn on the Vertex AI API, then create a key under APIs &amp; Services, Credentials.</li>
+          <li data-t="gs4"><b>Connect it to your app.</b> In Lovable, add the key as a secret and ask Lovable to call Gemini on Google Cloud (Vertex AI) from a server function. Never paste the key into the page itself.</li>
+        </ol>
+        <ul class="tips">
+          <li data-t="gw1"><b>A Google AI Studio key won't use your credit.</b> The credit only works through Google Cloud, so make your key there.</li>
+          <li data-t="gw2"><b>Pick Gemini 3.8 Flash.</b> Right now the newest Gemini 4 models (Neon, Carbon, Hydrogen) fail with event credits in Antigravity, while Gemini 3.8 Flash works. It's fast and cheap, so $5 goes a long way.</li>
+          <li data-t="gw3"><b>The credit only lasts the day.</b> Your project isn't deleted afterwards: only the billing stops.</li>
+        </ul>
+        <div class="note" data-t="gem_docs">Want to try it before the day? Google's guide to calling Gemini on Google Cloud: <a href="https://docs.cloud.google.com/gemini/platform/models/sdks" target="_blank" rel="noopener">Google Gen AI SDK</a>.</div>
       </section>
 
       <section class="block" aria-labelledby="h-stop">
@@ -507,7 +524,17 @@
       lt3: "<b>Ça bloque après beaucoup de prompts ?</b> Notez l'erreur exacte. Demandez à Lovable d'en expliquer la cause avant de changer quoi que ce soit. Si la version précédente marchait, restaurez-la depuis l'historique du projet et essayez un changement plus petit.",
       lt4: "<b>Avant le gel, testez comme une personne qui découvre le projet.</b> Ouvrez votre lien publié dans une fenêtre privée. Essayez chaque formulaire vide, puis avec de vraies valeurs. Rechargez la page pour vérifier que vos données restent. Ouvrez-le sur votre téléphone.",
       lt5: "<b>Après l'événement :</b> les projets sur le lien lovable.app par défaut restent en ligne avec l'offre gratuite.",
-      lov_brain: "Construire le cerveau de votre agent avec Google ADK, Gemini ou d'autres API, c'est permis. Des crédits Google Cloud sont aussi fournis : vous recevez le lien le jour J.",
+      lov_brain: "Construire le cerveau de votre agent avec Google ADK ou d'autres API, c'est permis. Pour Gemini, voir la partie suivante.",
+      h_gem: "Utiliser <b>Gemini</b> avec votre crédit Google",
+      p_gem: "Chaque projet utilise Gemini sur Google Cloud pour son IA. Votre crédit Google Cloud de 5 $ le paie, donc pas besoin de carte bancaire.",
+      gs1: "<b>Apportez votre téléphone.</b> Pour récupérer le crédit, il faut scanner un QR code.",
+      gs2: "<b>À 10h20, récupérez votre crédit</b> avec le lien donné dans la salle. Il n'est jamais publié en ligne, ne le partagez pas. Utilisez un compte Gmail personnel. Si vous n'avez pas encore de profil Google Developer, on vous demande d'en créer un. Le crédit apparaît dans la console Google Cloud, rubrique Facturation, en moins de 5 minutes.",
+      gs3: "<b>Créez une clé API dans Google Cloud,</b> dans le projet qui utilise ce compte de facturation : activez l'API Vertex AI, puis créez une clé dans API et services, Identifiants.",
+      gs4: "<b>Branchez-la à votre app.</b> Dans Lovable, ajoutez la clé comme secret et demandez à Lovable d'appeler Gemini sur Google Cloud (Vertex AI) depuis une fonction serveur. Ne collez jamais la clé dans la page elle-même.",
+      gw1: "<b>Une clé Google AI Studio n'utilise pas votre crédit.</b> Le crédit ne marche que via Google Cloud, donc créez votre clé là-bas.",
+      gw2: "<b>Choisissez Gemini 3.8 Flash.</b> En ce moment, les nouveaux modèles Gemini 4 (Neon, Carbon, Hydrogen) ne marchent pas avec les crédits d'événement dans Antigravity, alors que Gemini 3.8 Flash fonctionne. Il est rapide et pas cher, donc 5 $ suffisent largement.",
+      gw3: "<b>Le crédit ne dure que la journée.</b> Votre projet n'est pas supprimé ensuite : seule la facturation s'arrête.",
+      gem_docs: "Envie d'essayer avant le jour J ? Le guide de Google pour appeler Gemini sur Google Cloud : <a href=\"https://docs.cloud.google.com/gemini/platform/models/sdks\" target=\"_blank\" rel=\"noopener\">Google Gen AI SDK</a>.",
       h_stop: "Quand arrêter de <b>construire</b>",
       p_stop: "Beaucoup d'équipes construisent jusqu'à la dernière minute, puis bâclent leur démo. Suivez plutôt ces étapes. Si vous êtes en retard, terminez au moins un parcours principal, du début à la fin, et publiez-le.",
       th_team: "Ce que fait votre équipe",
