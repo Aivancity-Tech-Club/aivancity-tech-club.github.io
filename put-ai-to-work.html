@@ -184,7 +184,7 @@
 
     <section class="block">
       <h2 data-t="h_about">The <b>idea</b></h2>
-      <p class="lead" data-t="p_about">Teams build an AI agent that finishes a real task from start to end for a business or an organisation. You pick from a short list of task briefs, or a partner company brings a real problem of its own. Every team must have at least one aivancity student or alum, and every project must use at least one sponsor tool: Lovable or Google Cloud (Gemini). Any AI tools are allowed.</p>
+      <p class="lead" data-t="p_about">Teams build an AI agent that finishes a real task from start to end for a business or an organisation. You pick from a short list of task briefs, or a partner company brings a real problem of its own. Every team must have at least one aivancity student or alum, and every project must use both sponsor tools: Lovable to build it and Google Cloud (Gemini) for the AI. Other AI tools are allowed too.</p>
       <ul class="task-chips" aria-label="Example task briefs">
         <li data-t="chip1">Answer customer emails</li>
         <li data-t="chip2">Book appointments</li>
@@ -251,12 +251,13 @@
           <li><label><input type="checkbox" value="e2"> <span data-t="e2">My team has 3 or 4 people.</span></label></li>
           <li><label><input type="checkbox" value="e3"> <span data-t="e3">At least one person in my team is an aivancity student or alum.</span></label></li>
           <li><label><input type="checkbox" value="e4"> <span data-t="e4">Our project is an AI agent that does a real job for a business or organisation, from start to end.</span></label></li>
-          <li><label><input type="checkbox" value="e5"> <span data-t="e5">We use at least one sponsor tool: Lovable or Google Cloud (Gemini).</span></label></li>
+          <li><label><input type="checkbox" value="e5"> <span data-t="e5">We build our project in Lovable.</span></label></li>
+          <li><label><input type="checkbox" value="e8"> <span data-t="e8">Our agent uses Google Cloud (Gemini) for its AI.</span></label></li>
           <li><label><input type="checkbox" value="e6"> <span data-t="e6">We have a live link to our project to show at the demo.</span></label></li>
           <li><label><input type="checkbox" value="e7"> <span data-t="e7">We're ready to demo at 5:15 PM: 3 minutes of demo + 2 minutes of questions.</span></label></li>
         </ul>
         <div class="elig-result" id="eligResult" aria-live="polite">
-          <div class="er-head"><p class="er-status" id="eligStatus">Not eligible yet</p><span class="er-count" id="eligCount">0 / 7</span></div>
+          <div class="er-head"><p class="er-status" id="eligStatus">Not eligible yet</p><span class="er-count" id="eligCount">0 / 8</span></div>
           <p class="er-missing" id="eligMissing"></p>
         </div>
         <button type="button" class="elig-reset" id="eligReset" data-t="elig_reset">Untick all</button>
@@ -449,7 +450,7 @@
       f_date: "Sam. 30 janv. 2027", f_loc: "aivancity, Villejuif", f_team: "Équipes de 3 à 4",
       register: "S'inscrire sur GDG ↗", register2: "S'inscrire sur GDG ↗",
       h_about: "L'<b>idée</b>",
-      p_about: "Les équipes construisent un agent IA qui réalise une vraie tâche du début à la fin pour une entreprise ou une organisation. Vous choisissez parmi une courte liste de sujets, ou une entreprise partenaire apporte son propre problème. Chaque équipe doit compter au moins un étudiant ou ancien d'aivancity, et chaque projet doit utiliser au moins un outil sponsor : Lovable ou Google Cloud (Gemini). Tous les outils d'IA sont autorisés.",
+      p_about: "Les équipes construisent un agent IA qui réalise une vraie tâche du début à la fin pour une entreprise ou une organisation. Vous choisissez parmi une courte liste de sujets, ou une entreprise partenaire apporte son propre problème. Chaque équipe doit compter au moins un étudiant ou ancien d'aivancity, et chaque projet doit utiliser les deux outils sponsors : Lovable pour le construire et Google Cloud (Gemini) pour l'IA. Les autres outils d'IA sont aussi autorisés.",
       chip1: "Répondre aux emails clients", chip2: "Prendre des rendez-vous", chip3: "Relancer les factures", chip4: "Trier les CV", chip5: "Répondre aux questions",
       h_day: "La <b>journée</b>", th_time: "Heure", th_act: "Au programme", th_dur: "Durée",
       a1: "Ouverture des portes et accueil", a2: "Ouverture : accueil, règles, thème, outils, déroulé du jury",
@@ -485,7 +486,8 @@
       e2: "Mon équipe compte 3 ou 4 personnes.",
       e3: "Au moins une personne de mon équipe étudie à aivancity ou en est diplômée.",
       e4: "Notre projet est un agent IA qui fait un vrai travail pour une entreprise ou une organisation, du début à la fin.",
-      e5: "Nous utilisons au moins un outil sponsor : Lovable ou Google Cloud (Gemini).",
+      e5: "Nous construisons notre projet dans Lovable.",
+      e8: "Notre agent utilise Google Cloud (Gemini) pour son IA.",
       e6: "Nous avons un lien en ligne vers notre projet à montrer pendant la démo.",
       e7: "Notre équipe est prête pour la démo à 17h15 : 3 minutes de démo + 2 minutes de questions.",
       elig_reset: "Tout décocher",
@@ -531,9 +533,9 @@
     // texts the eligibility checker writes itself
     const CHK = {
       en: { ok: "Eligible ✓", no: "Not eligible yet", missing: "Still missing: ", all: "All set. Keep your live link ready for 5:15 PM.",
-            short: { e1: "GDG registration and check-in", e2: "a team of 3 or 4", e3: "an aivancity student or alum", e4: "an AI agent that does a real job", e5: "a sponsor tool (Lovable or Google Cloud)", e6: "a live link", e7: "ready to demo at 5:15 PM" } },
+            short: { e1: "GDG registration and check-in", e2: "a team of 3 or 4", e3: "an aivancity student or alum", e4: "an AI agent that does a real job", e5: "a project built in Lovable", e8: "Google Cloud (Gemini) for the AI", e6: "a live link", e7: "ready to demo at 5:15 PM" } },
       fr: { ok: "Éligible ✓", no: "Pas encore éligible", missing: "Il manque encore : ", all: "C'est bon. Gardez votre lien en ligne prêt pour 17h15.",
-            short: { e1: "inscription GDG et check-in", e2: "une équipe de 3 ou 4", e3: "une personne d'aivancity (étudiante ou diplômée)", e4: "un agent IA qui fait un vrai travail", e5: "un outil sponsor (Lovable ou Google Cloud)", e6: "un lien en ligne", e7: "une démo prête pour 17h15" } }
+            short: { e1: "inscription GDG et check-in", e2: "une équipe de 3 ou 4", e3: "une personne d'aivancity (étudiante ou diplômée)", e4: "un agent IA qui fait un vrai travail", e5: "un projet construit dans Lovable", e8: "Google Cloud (Gemini) pour l'IA", e6: "un lien en ligne", e7: "une démo prête pour 17h15" } }
     };
     const EN = {}; // English is the markup default
     document.querySelectorAll('[data-t]').forEach(el => EN[el.dataset.t] = el.innerHTML);
