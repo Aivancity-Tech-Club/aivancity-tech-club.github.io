@@ -105,6 +105,52 @@
     .org-bar { position: fixed; right: 14px; bottom: 14px; z-index: 40; display: inline-flex; align-items: center; gap: 7px; font-weight: 800; font-size: .9rem; text-decoration: none; background: var(--navy, #2b3767); color: #fff; border: 2px solid var(--line, #221d19); border-radius: 999px; padding: 9px 15px; box-shadow: 4px 5px 0 rgba(43, 55, 103, .2); }
     .hide { display: none !important; }
     @media (prefers-reduced-motion: reduce) { .glass { transition: none; } }
+
+    /* ---- get ready: open before the day (shown under the lock card while locked) ---- */
+    .glass { display: block; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; padding: 0; }
+    .lock-stage { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 24px; }
+    .prep-btn { margin-top: 12px; }
+    .glass .prep { width: min(920px, calc(100% - 32px)); margin: 0 auto 48px; background: var(--surface, #fff); border: var(--stroke, 2px) solid var(--line, #221d19); border-radius: 26px; padding: 8px 24px 28px; text-align: left; }
+    .glass .prep section.block:first-of-type { margin-top: 18px; }
+    .prep .prep-kicker { font-family: "Caveat", cursive; font-size: 1.5rem; color: var(--teal-ink, #17708c); margin: 26px 0 0; }
+    .glass .prep .prep-kicker { margin-top: 18px; }
+    .prep .prep-intro { margin: 2px 0 0; }
+    .prep section.block { margin-top: 44px; }
+    .prep h2 { font-size: 1.7rem; margin: 0 0 12px; }
+    .prep h2 b { font-weight: 800; }
+    .prep p, .prep li { line-height: 1.6; }
+    .prep h3 { font-size: 1.1rem; margin: 22px 0 6px; }
+    .prep a { color: var(--navy, #2b3767); }
+    @media (prefers-color-scheme: dark) { .prep a { color: #8ab4f8; } }
+
+    .paw-steps { margin: 8px 0 0; padding-left: 1.4em; }
+    .paw-steps li { margin: 0 0 10px; padding-left: 4px; }
+    .paw-steps li::marker { font-family: "Google Sans Code", monospace; font-weight: 700; color: var(--teal-ink, #17708c); }
+    .tips { margin: 6px 0 0; padding-left: 1.2em; }
+    .tips li { margin: 0 0 8px; }
+
+    .elig-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+    .elig-list label { display: flex; gap: 12px; align-items: flex-start; border: 1.5px solid color-mix(in srgb, var(--line, #221d19) 28%, transparent); border-radius: 14px; padding: 12px 14px; cursor: pointer; background: var(--surface, #fff); }
+    .elig-list input { width: 22px; height: 22px; margin: 2px 0 0; flex: none; accent-color: var(--navy, #2b3767); cursor: pointer; }
+    .elig-list label:has(input:checked) { border-color: var(--navy, #2b3767); background: color-mix(in srgb, var(--cyan, #55c9ea) 12%, var(--surface, #fff)); }
+    .elig-list input:focus-visible { outline: 3px solid var(--cyan, #55c9ea); outline-offset: 2px; }
+    .elig-result { margin-top: 14px; border: var(--stroke, 2px) dashed color-mix(in srgb, var(--line, #221d19) 55%, transparent); border-radius: 16px; padding: 14px 16px; }
+    .elig-result .er-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+    .elig-result .er-status { font-weight: 800; font-size: 1.25rem; margin: 0; }
+    .elig-result .er-count { font-family: "Google Sans Code", monospace; font-size: .92rem; }
+    .elig-result .er-missing { margin: 6px 0 0; font-size: .97rem; }
+    .elig-result.ok { border-style: solid; border-color: var(--navy, #2b3767); background: var(--navy, #2b3767); color: #fff; }
+    .elig-reset { background: none; border: 0; padding: 0; margin-top: 10px; font: inherit; font-size: .9rem; text-decoration: underline; cursor: pointer; color: color-mix(in srgb, var(--ink, #221d19) 70%, transparent); }
+
+    .judge-mini { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+    .judge-mini li { border: 1.5px solid color-mix(in srgb, var(--line, #221d19) 30%, transparent); border-radius: 999px; padding: 6px 12px; font-size: .95rem; }
+    .judge-mini b { font-family: "Google Sans Code", monospace; color: var(--teal-ink, #17708c); }
+    @media (prefers-color-scheme: dark) { .judge-mini b, .paw-steps li::marker { color: var(--cyan, #55c9ea); } }
+    @media (max-width: 520px) { .glass .prep { padding: 4px 16px 22px; } .lock-stage { padding: 16px 12px; } }
+    @media (prefers-color-scheme: dark) {
+      .elig-list input { accent-color: var(--cyan, #55c9ea); }
+      .elig-list label:has(input:checked) { border-color: var(--cyan, #55c9ea); }
+    }
   </style>
 </head>
 <body class="paw">
@@ -138,7 +184,7 @@
 
     <section class="block">
       <h2 data-t="h_about">The <b>idea</b></h2>
-      <p class="lead" data-t="p_about">Teams build an AI agent that finishes a real task from start to end for a business or an organisation. You pick from a short list of task briefs, or a partner company brings a real problem of its own. Every team must have at least one aivancity student or alum, and every project must use at least one Google tool. Any AI tools are allowed.</p>
+      <p class="lead" data-t="p_about">Teams build an AI agent that finishes a real task from start to end for a business or an organisation. You pick from a short list of task briefs, or a partner company brings a real problem of its own. Every team must have at least one aivancity student or alum, and every project must use at least one sponsor tool: Lovable or Google Cloud (Gemini). Any AI tools are allowed.</p>
       <ul class="task-chips" aria-label="Example task briefs">
         <li data-t="chip1">Answer customer emails</li>
         <li data-t="chip2">Book appointments</li>
@@ -155,7 +201,7 @@
         <tbody>
           <tr><td class="t">9:00</td><td data-t="a1">Doors open and check-in</td><td class="d">1h</td></tr>
           <tr><td class="t">10:00</td><td data-t="a2">Opening: welcome, rules, theme, tools, how judging works</td><td class="d">20 min</td></tr>
-          <tr class="key"><td class="t">10:20</td><td data-t="a3">Credits setup: everyone redeems Google Cloud credits and checks access</td><td class="d">20 min</td></tr>
+          <tr class="key"><td class="t">10:20</td><td data-t="a3">Credits setup: everyone redeems Lovable and Google Cloud credits and checks access</td><td class="d">20 min</td></tr>
           <tr><td class="t">10:40</td><td data-t="a4">Workshop</td><td class="d">45 min</td></tr>
           <tr><td class="t">11:25</td><td data-t="a5">Building, phase 1</td><td class="d">1h 45</td></tr>
           <tr><td class="t">13:10</td><td data-t="a6">Lunch &amp; networking</td><td class="d">1h</td></tr>
@@ -192,6 +238,104 @@
       <div class="note"><b data-t="elig_t">To be eligible to win:</b> <span data-t="elig">you must register on GDG and check in on the day. If you did not register and did not check in, your team can't win. Check-in is how we know you took part.</span></div>
     </section>
 
+    <!-- get ready: open before the day. While the page is locked, this block is moved under the lock card. -->
+    <div class="prep" id="prep">
+      <p class="prep-kicker" data-t="prep_k">Get ready</p>
+      <p class="prep-intro" data-t="prep_i">You can read this part now. It shows how to check your project counts, how to set up Lovable, when to stop building and how to demo.</p>
+
+      <section class="block" aria-labelledby="h-elig">
+        <h2 id="h-elig" data-t="h_elig">Is my project <b>eligible?</b></h2>
+        <p data-t="p_elig">Tick every line that is true for your team. When all of them are ticked, your project is eligible.</p>
+        <ul class="elig-list" id="eligList">
+          <li><label><input type="checkbox" value="e1"> <span data-t="e1">I registered on the <a href="https://gdg.community.dev/events/details/google-gdg-on-campus-aivancity-villejuif-france-presents-put-ai-to-work-aivancity-ai-hackathon/" target="_blank" rel="noopener">GDG event page</a> and I'll check in on the day with my ticket QR code.</span></label></li>
+          <li><label><input type="checkbox" value="e2"> <span data-t="e2">My team has 3 or 4 people.</span></label></li>
+          <li><label><input type="checkbox" value="e3"> <span data-t="e3">At least one person in my team is an aivancity student or alum.</span></label></li>
+          <li><label><input type="checkbox" value="e4"> <span data-t="e4">Our project is an AI agent that does a real job for a business or organisation, from start to end.</span></label></li>
+          <li><label><input type="checkbox" value="e5"> <span data-t="e5">We use at least one sponsor tool: Lovable or Google Cloud (Gemini).</span></label></li>
+          <li><label><input type="checkbox" value="e6"> <span data-t="e6">We have a live link to our project to show at the demo.</span></label></li>
+          <li><label><input type="checkbox" value="e7"> <span data-t="e7">We're ready to demo at 5:15 PM: 3 minutes of demo + 2 minutes of questions.</span></label></li>
+        </ul>
+        <div class="elig-result" id="eligResult" aria-live="polite">
+          <div class="er-head"><p class="er-status" id="eligStatus">Not eligible yet</p><span class="er-count" id="eligCount">0 / 7</span></div>
+          <p class="er-missing" id="eligMissing"></p>
+        </div>
+        <button type="button" class="elig-reset" id="eligReset" data-t="elig_reset">Untick all</button>
+        <div class="note"><b data-t="lov_prize_t">Going for a Lovable prize?</b> <span data-t="lov_prize">Your project must be built in Lovable.</span></div>
+      </section>
+
+      <section class="block" aria-labelledby="h-lov">
+        <h2 id="h-lov" data-t="h_lov">Building with <b>Lovable</b></h2>
+        <p data-t="p_lov">Supported by Lovable: every participant gets 100 free Lovable credits. Lovable is the event's only vibe-coding sponsor. You can still use other coding tools if you prefer.</p>
+        <ol class="paw-steps">
+          <li data-t="ls1"><b>Before the day:</b> make a free account at <a href="https://lovable.dev" target="_blank" rel="noopener">lovable.dev</a>.</li>
+          <li data-t="ls2"><b>At 10:20, Credits setup:</b> we give out the event code in the room. It is never posted online. Go to Settings, then Plans &amp; Credits. Pick Pro Plan 1 (monthly). Check that the checkout currency is the one we tell you in the room, then enter the code.</li>
+          <li data-t="ls3"><b>Already paying for Lovable?</b> Make a new workspace first, then redeem the code there.</li>
+          <li data-t="ls4"><b>Work as a team:</b> one teammate creates the project and invites the others as collaborators by email. Everyone can prompt. Prompts wait in a queue and run in order.</li>
+          <li data-t="ls5"><b>Publish:</b> click Publish, choose a URL name, fix anything the security check flags, then publish.</li>
+          <li data-t="ls6"><b>Republish after every real change.</b> The preview and the published link are not the same thing. Your published link is what you show at the demo.</li>
+          <li data-t="ls7"><b>Stuck?</b> Ask Lovable itself, or grab a mentor.</li>
+        </ol>
+        <h3 data-t="h_ltips">Quick tips</h3>
+        <ul class="tips">
+          <li data-t="lt1"><b>Plan first, build second.</b> Lovable has a Plan mode, which thinks it through and changes nothing, and a Build mode, which makes the change.</li>
+          <li data-t="lt2"><b>Saving data, accounts or server steps?</b> Ask Lovable to "enable Lovable Cloud". It adds a database, accounts and server functions inside your project.</li>
+          <li data-t="lt3"><b>Going in circles after many prompts?</b> Write down the exact error. Ask Lovable to explain the cause before it changes anything. If the last version worked, restore it from the project history and try one smaller change.</li>
+          <li data-t="lt4"><b>Before the freeze, test it like a stranger.</b> Open your published link in a private window. Try each form empty, then with real values. Refresh to check your data stays. Open it on your phone.</li>
+          <li data-t="lt5"><b>After the event:</b> projects on the default lovable.app link stay live on the free plan.</li>
+        </ul>
+        <div class="note" data-t="lov_brain">Building your agent's brain with Google ADK, Gemini or other APIs is fine. Google Cloud credits are provided too: you get the claim link on the day.</div>
+      </section>
+
+      <section class="block" aria-labelledby="h-stop">
+        <h2 id="h-stop" data-t="h_stop">When to stop <b>building</b></h2>
+        <p data-t="p_stop">Many teams build until the last minute and then rush their demo. Follow these checkpoints instead. If things run late, finish at least one core flow, from start to end, and publish it.</p>
+        <table class="paw-table">
+          <thead><tr><th data-t="th_time">Time</th><th data-t="th_team">What your team does</th></tr></thead>
+          <tbody>
+            <tr><td class="t">9:00</td><td data-t="s1">Check-in</td></tr>
+            <tr><td class="t">10:00</td><td data-t="s2">Opening</td></tr>
+            <tr><td class="t">10:20</td><td data-t="s3">Credits setup: Lovable and Google Cloud</td></tr>
+            <tr><td class="t">10:40</td><td data-t="s4">Workshop</td></tr>
+            <tr><td class="t">11:25</td><td data-t="s5">Building, phase 1</td></tr>
+            <tr><td class="t">13:10</td><td data-t="s6">Lunch &amp; networking</td></tr>
+            <tr><td class="t">14:10</td><td data-t="s7">Building, phase 2</td></tr>
+            <tr class="key"><td class="t">15:45</td><td data-t="s8"><b>Checkpoint.</b> Stop adding new features. Make what you have work.</td></tr>
+            <tr class="key"><td class="t">16:30</td><td data-t="s9"><b>Checkpoint.</b> Publish your final version. Test the live link on another device.</td></tr>
+            <tr class="key"><td class="t">16:45</td><td data-t="s10"><b>Build freeze.</b> Hands off. Prepare your demo.</td></tr>
+            <tr><td class="t">17:15</td><td data-t="s11">Demos: 3 minutes + 2 minutes of questions</td></tr>
+            <tr><td class="t">18:25</td><td data-t="s12">Judges vote</td></tr>
+            <tr><td class="t">18:40</td><td data-t="s13">Winners, prizes, photos</td></tr>
+            <tr><td class="t">19:00</td><td data-t="s14">End</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="block" aria-labelledby="h-demo">
+        <h2 id="h-demo" data-t="h_demo">Your <b>demo</b></h2>
+        <p data-t="p_demo">You get 3 minutes to demo, then 2 minutes of questions. A simple plan:</p>
+        <ol class="paw-steps">
+          <li data-t="d1">Say in one line which business you help and which job your agent does.</li>
+          <li data-t="d2">Show the agent finishing the job live, from your published link. Show the product, not slides.</li>
+          <li data-t="d3">Say which tools you used: Lovable, Gemini or Google Cloud, and any other APIs.</li>
+          <li data-t="d4">End with who would really use it.</li>
+        </ol>
+        <h3 data-t="h_dtips">Tips</h3>
+        <ul class="tips">
+          <li data-t="dt1">One person drives the laptop, one person talks.</li>
+          <li data-t="dt2">Have a backup screen recording, in case the Wi-Fi drops.</li>
+          <li data-t="dt3">Rehearse once during the build freeze.</li>
+        </ul>
+        <h3 data-t="h_djudge">How you're judged</h3>
+        <ul class="judge-mini">
+          <li><span data-t="jm1">Technical execution: does it work? Bonus if deployed live</span> <b>30%</b></li>
+          <li><span data-t="jm2">Innovation &amp; creativity</span> <b>20%</b></li>
+          <li><span data-t="jm3">Use of sponsor tools</span> <b>20%</b></li>
+          <li><span data-t="jm4">Presentation</span> <b>20%</b></li>
+          <li><span data-t="jm5">User impact</span> <b>10%</b></li>
+        </ul>
+      </section>
+    </div>
+
     <section class="block">
       <h2 data-t="h_before">Before the <b>day</b></h2>
       <p data-t="p_before">Registration is open on our GDG event page. Once you register, join the Tech Club WhatsApp group, where you can form a team before the day and where we share any extra information.</p>
@@ -210,6 +354,7 @@
 
   <!-- the steamed-glass lock -->
   <div class="glass" id="glass" role="dialog" aria-label="Locked until the hackathon starts">
+    <div class="lock-stage">
     <div class="lock-card">
       <p class="paw-kicker" data-t="kicker">GDG on Campus aivancity × Tech Club</p>
       <h1 data-t="title">Put AI <b>to Work</b></h1>
@@ -225,6 +370,7 @@
         <a class="btn btn-primary" href="https://gdg.community.dev/events/details/google-gdg-on-campus-aivancity-villejuif-france-presents-put-ai-to-work-aivancity-ai-hackathon/" target="_blank" rel="noopener" data-t="register">Register on GDG ↗</a>
       </div>
       <p class="lock-foot"><b data-t="lf1">Already registered?</b> <span data-t="lf2">See you Saturday. The full brief opens at 9:00. You must register and check in on the day to be eligible to win.</span></p>
+      <a class="btn btn-ghost prep-btn" href="#prep" id="prepBtn" data-t="prep_btn">Get ready now: eligibility, Lovable, demo ↓</a>
       <div class="admin-wrap">
         <button type="button" class="admin-link" id="adminBtn" data-t="admin">Organiser preview</button>
         <form class="admin-form hide" id="adminForm" autocomplete="off">
@@ -233,6 +379,8 @@
         </form>
       </div>
     </div>
+    </div>
+    <div id="prepSlot"></div>
   </div>
 
   <script>
@@ -252,7 +400,19 @@
       if (adminOK()) return true;         // organiser preview (password 5501)
       return Date.now() >= TARGET;
     }
-    function reveal() { glass.classList.add('clear'); setTimeout(() => glass.classList.add('hide'), 1100); }
+    // "Get ready" block: lives in the page, but sits under the lock card while the page is locked
+    const prep = document.getElementById('prep');
+    const prepHome = document.createComment('prep home');
+    prep.before(prepHome);
+    const prepToGlass = () => document.getElementById('prepSlot').appendChild(prep);
+    const prepToPage = () => { if (prep.parentNode !== prepHome.parentNode) prepHome.after(prep); };
+    document.getElementById('prepBtn').addEventListener('click', (e) => {
+      e.preventDefault();
+      const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      prep.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
+    });
+
+    function reveal() { glass.classList.add('clear'); setTimeout(() => { glass.classList.add('hide'); prepToPage(); }, 1100); }
 
     let timer = null;
     function tick() {
@@ -268,7 +428,7 @@
       document.getElementById('cd-s').textContent = pad(s);
     }
     if (unlocked()) { glass.classList.add('clear', 'hide'); }
-    else { tick(); timer = setInterval(tick, 1000); }
+    else { prepToGlass(); tick(); timer = setInterval(tick, 1000); }
 
     // ---- organiser preview (password) ----
     const adminBtn = document.getElementById('adminBtn'), adminForm = document.getElementById('adminForm'), adminPw = document.getElementById('adminPw');
@@ -289,11 +449,11 @@
       f_date: "Sam. 30 janv. 2027", f_loc: "aivancity, Villejuif", f_team: "Équipes de 3 à 4",
       register: "S'inscrire sur GDG ↗", register2: "S'inscrire sur GDG ↗",
       h_about: "L'<b>idée</b>",
-      p_about: "Les équipes construisent un agent IA qui réalise une vraie tâche du début à la fin pour une entreprise ou une organisation. Vous choisissez parmi une courte liste de sujets, ou une entreprise partenaire apporte son propre problème. Chaque équipe doit compter au moins un étudiant ou ancien d'aivancity, et chaque projet doit utiliser au moins un outil Google. Tous les outils d'IA sont autorisés.",
+      p_about: "Les équipes construisent un agent IA qui réalise une vraie tâche du début à la fin pour une entreprise ou une organisation. Vous choisissez parmi une courte liste de sujets, ou une entreprise partenaire apporte son propre problème. Chaque équipe doit compter au moins un étudiant ou ancien d'aivancity, et chaque projet doit utiliser au moins un outil sponsor : Lovable ou Google Cloud (Gemini). Tous les outils d'IA sont autorisés.",
       chip1: "Répondre aux emails clients", chip2: "Prendre des rendez-vous", chip3: "Relancer les factures", chip4: "Trier les CV", chip5: "Répondre aux questions",
       h_day: "La <b>journée</b>", th_time: "Heure", th_act: "Au programme", th_dur: "Durée",
       a1: "Ouverture des portes et accueil", a2: "Ouverture : accueil, règles, thème, outils, déroulé du jury",
-      a3: "Mise en route des crédits : chacun récupère ses crédits Google Cloud et vérifie ses accès",
+      a3: "Mise en route des crédits : chacun récupère ses crédits Lovable et Google Cloud et vérifie ses accès",
       a4: "Atelier", a5: "Construction, phase 1", a6: "Déjeuner & networking", a7: "Construction, phase 2",
       a8: "Gel du code. Les équipes préparent leur démo", a9: "Démos devant le jury", a10: "Vote du jury", a11: "Gagnants, prix, photos", a12: "Fin de l'événement",
       h_judge: "Comment vous êtes <b>jugés</b>",
@@ -314,7 +474,66 @@
       locksub: "aivancity AI Hackathon · Samedi 30 janvier 2027",
       lockedtill: "Verrouillé jusqu'au sam. 30 janv., 9h00",
       u_days: "jours", u_hrs: "h", u_min: "min", u_sec: "s",
-      lf1: "Déjà inscrit ?", lf2: "À samedi. Le programme complet s'ouvre à 9h00. Vous devez vous inscrire et faire le check-in le jour même pour pouvoir gagner."
+      lf1: "Déjà inscrit ?", lf2: "À samedi. Le programme complet s'ouvre à 9h00. Vous devez vous inscrire et faire le check-in le jour même pour pouvoir gagner.",
+      // get ready
+      prep_btn: "Préparez-vous dès maintenant : éligibilité, Lovable, démo ↓",
+      prep_k: "Pour vous préparer",
+      prep_i: "Vous pouvez lire cette partie dès maintenant. Elle explique comment vérifier que votre projet compte, comment préparer Lovable, quand arrêter de construire et comment faire votre démo.",
+      h_elig: "Mon projet est-il <b>éligible ?</b>",
+      p_elig: "Cochez chaque ligne vraie pour votre équipe. Quand toutes sont cochées, votre projet est éligible.",
+      e1: "J'ai fait mon inscription sur la <a href=\"https://gdg.community.dev/events/details/google-gdg-on-campus-aivancity-villejuif-france-presents-put-ai-to-work-aivancity-ai-hackathon/\" target=\"_blank\" rel=\"noopener\">page de l'événement GDG</a> et je ferai le check-in le jour J avec le QR code de mon billet.",
+      e2: "Mon équipe compte 3 ou 4 personnes.",
+      e3: "Au moins une personne de mon équipe étudie à aivancity ou en est diplômée.",
+      e4: "Notre projet est un agent IA qui fait un vrai travail pour une entreprise ou une organisation, du début à la fin.",
+      e5: "Nous utilisons au moins un outil sponsor : Lovable ou Google Cloud (Gemini).",
+      e6: "Nous avons un lien en ligne vers notre projet à montrer pendant la démo.",
+      e7: "Notre équipe est prête pour la démo à 17h15 : 3 minutes de démo + 2 minutes de questions.",
+      elig_reset: "Tout décocher",
+      lov_prize_t: "Vous visez un prix Lovable ?", lov_prize: "Votre projet doit être construit dans Lovable.",
+      h_lov: "Construire avec <b>Lovable</b>",
+      p_lov: "Avec le soutien de Lovable : chaque personne qui participe reçoit 100 crédits Lovable gratuits. Lovable est le seul sponsor vibe-coding de l'événement. Vous pouvez quand même utiliser d'autres outils de code si vous préférez.",
+      ls1: "<b>Avant le jour J :</b> créez un compte gratuit sur <a href=\"https://lovable.dev\" target=\"_blank\" rel=\"noopener\">lovable.dev</a>.",
+      ls2: "<b>À 10h20, mise en route des crédits :</b> nous donnons le code de l'événement dans la salle. Il n'est jamais publié en ligne. Allez dans Settings, puis Plans &amp; Credits. Choisissez Pro Plan 1 (mensuel). Vérifiez que la devise du paiement est celle que nous vous indiquons dans la salle, puis entrez le code.",
+      ls3: "<b>Vous payez déjà Lovable ?</b> Créez d'abord un nouvel espace de travail (workspace), puis utilisez le code dans celui-ci.",
+      ls4: "<b>En équipe :</b> une personne crée le projet et invite les autres comme collaborateurs par email. Tout le monde peut écrire des prompts. Ils attendent dans une file et passent dans l'ordre.",
+      ls5: "<b>Publier :</b> cliquez sur Publish, choisissez un nom d'URL, corrigez ce que le contrôle de sécurité signale, puis publiez.",
+      ls6: "<b>Republiez après chaque vrai changement.</b> L'aperçu et le lien publié ne sont pas la même chose. C'est votre lien publié que vous montrez à la démo.",
+      ls7: "<b>Un blocage ?</b> Demandez à Lovable directement, ou appelez un mentor.",
+      h_ltips: "Astuces rapides",
+      lt1: "<b>D'abord planifier, ensuite construire.</b> Lovable a un mode Plan, qui réfléchit sans rien changer, et un mode Build, qui fait le changement.",
+      lt2: "<b>Des données à enregistrer, des comptes ou des étapes côté serveur ?</b> Demandez à Lovable « enable Lovable Cloud ». Cela ajoute une base de données, des comptes et des fonctions serveur dans votre projet.",
+      lt3: "<b>Ça bloque après beaucoup de prompts ?</b> Notez l'erreur exacte. Demandez à Lovable d'en expliquer la cause avant de changer quoi que ce soit. Si la version précédente marchait, restaurez-la depuis l'historique du projet et essayez un changement plus petit.",
+      lt4: "<b>Avant le gel, testez comme une personne qui découvre le projet.</b> Ouvrez votre lien publié dans une fenêtre privée. Essayez chaque formulaire vide, puis avec de vraies valeurs. Rechargez la page pour vérifier que vos données restent. Ouvrez-le sur votre téléphone.",
+      lt5: "<b>Après l'événement :</b> les projets sur le lien lovable.app par défaut restent en ligne avec l'offre gratuite.",
+      lov_brain: "Construire le cerveau de votre agent avec Google ADK, Gemini ou d'autres API, c'est permis. Des crédits Google Cloud sont aussi fournis : vous recevez le lien le jour J.",
+      h_stop: "Quand arrêter de <b>construire</b>",
+      p_stop: "Beaucoup d'équipes construisent jusqu'à la dernière minute, puis bâclent leur démo. Suivez plutôt ces étapes. Si vous êtes en retard, terminez au moins un parcours principal, du début à la fin, et publiez-le.",
+      th_team: "Ce que fait votre équipe",
+      s1: "Accueil et check-in", s2: "Ouverture", s3: "Mise en route des crédits : Lovable et Google Cloud", s4: "Atelier",
+      s5: "Construction, phase 1", s6: "Déjeuner & networking", s7: "Construction, phase 2",
+      s8: "<b>Point d'étape.</b> Arrêtez d'ajouter des fonctionnalités. Faites marcher ce que vous avez.",
+      s9: "<b>Point d'étape.</b> Publiez votre version finale. Testez le lien en ligne sur un autre appareil.",
+      s10: "<b>Gel du code.</b> On ne touche plus à rien. Préparez votre démo.",
+      s11: "Démos : 3 minutes + 2 minutes de questions", s12: "Vote du jury", s13: "Gagnants, prix, photos", s14: "Fin",
+      h_demo: "Votre <b>démo</b>",
+      p_demo: "Vous avez 3 minutes de démo, puis 2 minutes de questions. Un plan simple :",
+      d1: "Dites en une phrase quelle entreprise vous aidez et quel travail fait votre agent.",
+      d2: "Montrez l'agent qui termine ce travail en direct, depuis votre lien publié. Montrez le produit, pas des slides.",
+      d3: "Dites quels outils vous avez utilisés : Lovable, Gemini ou Google Cloud, et toute autre API.",
+      d4: "Terminez par qui l'utiliserait vraiment.",
+      h_dtips: "Conseils",
+      dt1: "Une personne tient l'ordinateur, une autre parle.",
+      dt2: "Gardez un enregistrement d'écran de secours, au cas où le Wi-Fi coupe.",
+      dt3: "Répétez une fois pendant le gel du code.",
+      h_djudge: "Comment vous êtes jugés",
+      jm1: "Exécution technique : est-ce que ça marche ? Bonus si c'est en ligne", jm2: "Innovation & créativité", jm3: "Usage des outils sponsors", jm4: "Présentation", jm5: "Impact utilisateur"
+    };
+    // texts the eligibility checker writes itself
+    const CHK = {
+      en: { ok: "Eligible ✓", no: "Not eligible yet", missing: "Still missing: ", all: "All set. Keep your live link ready for 5:15 PM.",
+            short: { e1: "GDG registration and check-in", e2: "a team of 3 or 4", e3: "an aivancity student or alum", e4: "an AI agent that does a real job", e5: "a sponsor tool (Lovable or Google Cloud)", e6: "a live link", e7: "ready to demo at 5:15 PM" } },
+      fr: { ok: "Éligible ✓", no: "Pas encore éligible", missing: "Il manque encore : ", all: "C'est bon. Gardez votre lien en ligne prêt pour 17h15.",
+            short: { e1: "inscription GDG et check-in", e2: "une équipe de 3 ou 4", e3: "une personne d'aivancity (étudiante ou diplômée)", e4: "un agent IA qui fait un vrai travail", e5: "un outil sponsor (Lovable ou Google Cloud)", e6: "un lien en ligne", e7: "une démo prête pour 17h15" } }
     };
     const EN = {}; // English is the markup default
     document.querySelectorAll('[data-t]').forEach(el => EN[el.dataset.t] = el.innerHTML);
@@ -326,9 +545,33 @@
       document.documentElement.lang = lang;
       btn.textContent = lang === 'fr' ? 'EN' : 'FR';
       btn.setAttribute('aria-label', lang === 'fr' ? 'Show in English' : 'Afficher en français');
+      renderElig();
     }
+
+    // ---- "Is my project eligible?" checker (state kept in this browser only) ----
+    const boxes = Array.from(document.querySelectorAll('#eligList input[type=checkbox]'));
+    try { const saved = JSON.parse(localStorage.getItem('paw-elig') || '[]'); boxes.forEach(b => { b.checked = saved.includes(b.value); }); } catch (e) {}
+    function renderElig() {
+      const t = CHK[lang];
+      const missing = boxes.filter(b => !b.checked).map(b => t.short[b.value]);
+      const ok = missing.length === 0;
+      document.getElementById('eligResult').classList.toggle('ok', ok);
+      document.getElementById('eligStatus').textContent = ok ? t.ok : t.no;
+      document.getElementById('eligCount').textContent = (boxes.length - missing.length) + ' / ' + boxes.length;
+      document.getElementById('eligMissing').textContent = ok ? t.all : t.missing + missing.join(', ') + '.';
+    }
+    boxes.forEach(b => b.addEventListener('change', () => {
+      try { localStorage.setItem('paw-elig', JSON.stringify(boxes.filter(x => x.checked).map(x => x.value))); } catch (e) {}
+      renderElig();
+    }));
+    document.getElementById('eligReset').addEventListener('click', () => {
+      boxes.forEach(b => { b.checked = false; });
+      try { localStorage.removeItem('paw-elig'); } catch (e) {}
+      renderElig();
+    });
+
     btn.addEventListener('click', () => { lang = lang === 'fr' ? 'en' : 'fr'; apply(); });
-    if (lang === 'fr') apply();
+    if (lang === 'fr') apply(); else renderElig();
   })();
   </script>
 </body>
