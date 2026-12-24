@@ -383,7 +383,7 @@
       typing = setInterval(() => { n = Math.min(text.length, n + 2); cap.innerHTML = head + text.slice(0, n).replace(/</g, '&lt;'); if (n >= text.length) clearInterval(typing); }, still.matches ? 0 : 28);
       talkT = setTimeout(talk, 4200 + text.length * 45);
     }
-    const say = () => { const fr = document.documentElement.lang === 'fr'; btn.textContent = paused ? (fr ? 'Relancer' : 'Play') : 'Pause'; };
+    const say = () => { if (!btn) return; const fr = document.documentElement.lang === 'fr'; btn.textContent = paused ? (fr ? 'Relancer' : 'Play') : 'Pause'; };
     cv.setAttribute('aria-label', 'The Tech Club crew building the three hackathon trophies');
     let paused = still.matches, near = false; const sync = () => S.run(!paused && near && !document.hidden);
     S.size();
@@ -392,7 +392,7 @@
     if (still.matches) { let n = 60; while (n--) S.tick(.05); }
     say(); talk(); S.paint(); addEventListener('resize', () => { S.size(); for (const w of S.crew) if (!w.y0) w.y = G(); S.paint(); });
     new IntersectionObserver(e => { near = e[0].isIntersecting; sync(); }, { rootMargin: '80px' }).observe(cv); document.addEventListener('visibilitychange', sync);
-    new MutationObserver(() => { say(); talk(); }).observe(document.documentElement, { attributeFilter: ['lang'] }); btn.addEventListener('click', () => { paused = !paused; say(); sync(); });
+    new MutationObserver(() => { say(); talk(); }).observe(document.documentElement, { attributeFilter: ['lang'] });
     setInterval(() => { if (isDone() && !done) { done = true; goal = seen = N * 3; fly = null; pile = 0; } else if (!done) goal = Math.max(goal, built()); say(); }, 20000);
     // say hello: each answers in their own way
     function poke(w) {
