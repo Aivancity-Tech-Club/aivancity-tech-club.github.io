@@ -53,11 +53,9 @@
       : `<span class="sc-logo sc-letter" style="background:${esc(/^#[0-9a-f]{3,8}$/i.test(a.color || '') ? a.color : '#2b3767')}" aria-hidden="true">${esc(a.name.trim()[0].toUpperCase())}</span>`;
   }
   function voteBar(a) {
-    const c = tally[a.id] || { up: 0, down: 0 }, m = mine[a.id] || 0;
-    const b = (v, icon, n, key) => `<button type="button" class="sc-v" data-vote="${v}" data-app="${esc(a.id)}" aria-pressed="${m === v}"
-      aria-label="${esc(T(key, { name: a.name, n }))}"><span aria-hidden="true">${icon}</span> <span class="sc-n" aria-hidden="true">${n}</span></button>`;
-    return `<div class="sc-foot"><div class="sc-vote">${b(1, '👍', c.up, 'sc.like')}${b(-1, '👎', c.down, 'sc.dislike')}</div>
-      ${isOrg ? `<button type="button" class="link-btn sc-hide" data-hide="${esc(a.id)}">${esc(T(hidden.has(a.id) ? 'sc.unhide' : 'sc.hide'))}</button>` : ''}</div>`;
+    // like/dislike removed (Victoria, 25 Dec 2026); keep the organizers' hide control only
+    if (!isOrg) return '';
+    return `<div class="sc-foot"><button type="button" class="link-btn sc-hide" data-hide="${esc(a.id)}">${esc(T(hidden.has(a.id) ? 'sc.unhide' : 'sc.hide'))}</button></div>`;
   }
   function card(a) {
     const cat = catOf(a.category), link = safeUrl(a.link), repo = safeUrl(a.repo), off = hidden.has(a.id);
@@ -210,7 +208,6 @@
     redraw(`[data-hide="${app}"]`);
   }
   grid.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-vote]'); if (b) { vote(b.dataset.app, Number(b.dataset.vote)); return; }
     const h = e.target.closest('[data-hide]'); if (h) toggleHide(h.dataset.hide);
   });
 
@@ -252,8 +249,4 @@
   };
   listDocs('showcaseHidden').then(ds => { hidden = new Set(ds.map(d => d.id)); redraw(); }).catch(() => {}).finally(first);
   setTimeout(first, 1200);
-  listDocs('showcaseVotes').then(ds => {
-    ds.forEach(d => { const app = d.f.app && d.f.app.stringValue, v = Number(d.f.v && d.f.v.integerValue); if (app && (v === 1 || v === -1)) voteDocs.set(d.id, { app, v }); });
-    recount(); redraw();
-  }).catch(() => {});
 })();
