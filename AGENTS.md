@@ -184,6 +184,8 @@ assets/
   world/world.js      the Mountain renderer (PixiJS): peaks, ninjas, labels, camera
   world/world-data.js ninja and accessory artwork data
   ninjas/ accessories/ team/ icons/ qr/   images
+  hackathon/          the Put AI to Work page (/put-ai-to-work and its tabs, 3D rooftops): rooftops.js scene, content.js English text,
+                      fr.js French text, tutor-prompt.js the AI tutor prompt, three-0.170.0 library. Same HTML in every put-ai-to-work file
 rules/rules.yaml      THE OFFICIAL RULEBOOK (source of truth for points and bandanas)
 rules/GOVERNANCE.md   how the rulebook may change
 firestore.rules       Firebase security rules (must be published by hand, see §6)
